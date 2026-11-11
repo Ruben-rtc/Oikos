@@ -1,0 +1,19 @@
+/**
+ * Fichier     : backend/src/app.js
+ * Auteur      : Ruben ten Cate
+ * Date        : 11.11.2026
+ * Description : Configuration de l'application Express : middlewares, routes et gestion des erreurs.
+ */
+
+// TODO : créer l'application Express
+// TODO : activer la lecture du JSON (express.json())
+// TODO : monter les routes :
+//   /auth        -> routes/authRoutes
+//   /users       -> routes/userRoutes
+//   /categories  -> routes/categoryRoutes
+//   /charges     -> routes/chargeRoutes
+//   /objectifs   -> routes/objectifRoutes
+//   /budget      -> routes/budgetRoutes
+// TODO : réponse 404 pour les routes inconnues
+// TODO : brancher le middleware de gestion des erreurs (en dernier)
+// TODO : exporter l'application

@@ -1,0 +1,14 @@
+/**
+ * Fichier     : frontend/src/assets/styles/base.css
+ * Auteur      : Ruben ten Cate
+ * Date        : 11.11.2026
+ * Description : Styles globaux : reset, typographie de base, texture, focus, mouvement réduit.
+ */
+
+/* TODO : reset (box-sizing, marges)
+   TODO : body : police var(--font-sans), 16px / 1.5, couleur var(--text), fond var(--bg)
+   TODO : classe .num (Inter, chiffres tabulaires) pour les montants (docs/design.md 3.4)
+   TODO : échelle typographique (docs/design.md 3.2)
+   TODO : texture : grain mat + papier en thème clair (docs/design.md 2.6)
+   TODO : :focus-visible (docs/design.md 6.2)
+   TODO : @media (prefers-reduced-motion: reduce) (docs/design.md 5.4) */

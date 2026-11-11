@@ -1,0 +1,447 @@
+<!--
+  Fichier     : docs/maquettes/maquette-charte.html
+  Auteur      : Ruben ten Cate
+  Date        : 11.11.2026
+  Description : Maquette statique du tableau de bord selon docs/design.md (couleurs, typo, espacements, composants).
+-->
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oikos · Maquette charte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange-brand: #EA5202; --orange-600: #D34500; --orange-700: #B23A00; --orange-50: #FFF3EB;
+    --green-600: #1A8641; --green-700: #146C34; --green-50: #EAF8EF;
+    --yellow-400: #FFD60A; --yellow-50: #FFF7D1; --red-600: #C2272D; --red-50: #FDEDED;
+    --gray-900: #1F1F1F; --gray-600: #717173; --gray-500: #8E8E93; --gray-300: #C9C9CD;
+    --gray-200: #E5E5EA; --gray-50: #F8F8FA; --white: #FFFFFF;
+    --data-orange: #FC8731; --data-yellow: #FFD60A; --data-green: #30D158;
+    --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-full: 9999px;
+    --shadow-sm: 0 1px 2px rgb(31 31 31 / .06), 0 4px 12px rgb(31 31 31 / .06);
+    --ease: cubic-bezier(.2, 0, 0, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font); font-size: 16px; line-height: 24px;
+    color: var(--gray-900); background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p { margin: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--gray-600); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* En-tête */
+  header { border-bottom: 1px solid var(--gray-200); }
+  .bar { display: flex; align-items: center; gap: 32px; height: 72px; }
+  .logo { font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -.04em; color: var(--orange-brand); }
+  nav { display: flex; gap: 4px; flex: 1; }
+  nav a {
+    font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gray-600);
+    text-decoration: none; padding: 8px 16px; border-radius: var(--radius-full);
+    transition: background 150ms var(--ease), color 150ms var(--ease);
+  }
+  nav a:hover { background: var(--gray-50); color: var(--gray-900); }
+  nav a[aria-current] { background: var(--gray-50); color: var(--gray-900); font-weight: 600; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--orange-50);
+    color: var(--orange-700); display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+
+  /* Titres */
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 48px 0 32px; flex-wrap: wrap; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; }
+  h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+  .label { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .caption { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .01em; }
+  .amount-xl { font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px;
+    border-radius: var(--radius-full); border: 1px solid transparent;
+    font: 600 16px/24px var(--font); cursor: pointer; text-decoration: none;
+    transition: background 150ms var(--ease);
+  }
+  .btn:focus-visible, nav a:focus-visible, input:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
+  .btn-primary { background: var(--orange-600); color: var(--white); }
+  .btn-primary:hover { background: var(--orange-700); }
+  .btn-secondary { background: var(--white); color: var(--gray-900); border-color: var(--gray-300); }
+  .btn-secondary:hover { background: var(--gray-50); }
+  .btn-ghost { background: transparent; color: var(--orange-600); }
+  .btn-ghost:hover { background: var(--orange-50); color: var(--orange-700); }
+  .btn-danger { background: var(--red-600); color: var(--white); }
+  .btn-disabled { background: var(--gray-200); color: var(--gray-500); cursor: not-allowed; }
+  .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+
+  /* Grille et cartes */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-bottom: 24px; }
+  .col-7 { grid-column: span 7; } .col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; } .col-12 { grid-column: span 12; }
+  .card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 24px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+
+  /* Carte coût mensuel */
+  .split { display: flex; gap: 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--gray-200); flex-wrap: wrap; }
+  .split > div { display: flex; flex-direction: column; gap: 4px; }
+  .pos { color: var(--green-700); }
+
+  /* Carte objectif pleine */
+  .goal {
+    background: var(--green-600); color: var(--white); border-radius: var(--radius-xl); padding: 32px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  }
+  .goal .caption { opacity: .9; }
+  .goal-year { font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -.02em; }
+  .track { height: 12px; border-radius: var(--radius-full); background: rgb(255 255 255 / .25); overflow: hidden; }
+  .fill { height: 100%; border-radius: var(--radius-full); background: var(--data-green); animation: grow 600ms var(--ease) both; }
+  @keyframes grow { from { width: 0; } }
+  .goal-foot { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; }
+
+  /* Échéances */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--gray-200); }
+  .list li:first-child { border-top: 0; padding-top: 0; }
+  .list .grow { flex: 1; display: flex; flex-direction: column; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: var(--radius-full);
+    font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; color: var(--gray-900);
+  }
+  .b-yellow { background: var(--yellow-400); }
+  .b-red { background: var(--red-600); color: var(--white); }
+  .b-orange { background: var(--data-orange); }
+  .b-green { background: var(--data-green); }
+  .b-neutral { background: var(--gray-50); color: var(--gray-600); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+
+  /* Répartition */
+  .stack { position: relative; margin: 8px 0 40px; }
+  .stack-bar { display: flex; height: 40px; border-radius: var(--radius-md); overflow: hidden; gap: 2px; }
+  .stack-bar > div { display: flex; align-items: center; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .ideal-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--gray-900); }
+  .ideal-mark span { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .legend > div { display: flex; flex-direction: column; gap: 2px; }
+  .legend .label { display: flex; align-items: center; gap: 8px; }
+
+  /* Graphique */
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+  /* Tableau */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--gray-600); padding: 0 12px 12px; }
+  td { padding: 12px; border-top: 1px solid var(--gray-200); font-size: 14px; line-height: 20px; }
+  tr:hover td { background: var(--gray-50); }
+  .r { text-align: right; }
+  td:first-child, th:first-child { padding-left: 0; } td:last-child, th:last-child { padding-right: 0; }
+
+  /* Charte */
+  .section-title { padding: 64px 0 8px; border-top: 1px solid var(--gray-200); margin-top: 48px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 24px 0 48px; }
+  .sw { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--gray-200); }
+  .sw-color { height: 80px; padding: 12px; display: flex; align-items: flex-end; font-weight: 600; font-size: 14px; }
+  .sw-info { padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0 32px; }
+  .field { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; }
+  .field input {
+    height: 48px; border: 1px solid var(--gray-500); border-radius: var(--radius-md); padding: 0 16px;
+    font: 400 16px/24px var(--font); color: var(--gray-900); background: var(--white);
+  }
+  .field.error input { border-color: var(--red-600); }
+  .field .msg { font-size: 14px; line-height: 20px; color: var(--red-600); display: flex; gap: 6px; align-items: center; }
+  .alerts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 32px; }
+  .alert { border-radius: var(--radius-lg); padding: 16px 20px; display: flex; gap: 12px; }
+  .alert strong { display: block; font-weight: 600; }
+  .alert p { font-size: 14px; line-height: 20px; }
+  .a-ok { background: var(--green-50); } .a-ok strong { color: var(--green-700); }
+  .a-warn { background: var(--yellow-50); }
+  .a-err { background: var(--red-50); } .a-err strong { color: var(--red-600); }
+  .typescale > div { display: flex; align-items: baseline; gap: 24px; padding: 12px 0; border-top: 1px solid var(--gray-200); }
+  .typescale .caption { width: 160px; flex: none; color: var(--gray-600); }
+  footer { padding: 48px 0 80px; }
+
+  @media (max-width: 1023px) {
+    .col-7, .col-5, .col-6 { grid-column: span 12; }
+    .alerts { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 639px) {
+    .container { padding: 0 16px; }
+    nav { display: none; }
+    .bar { justify-content: space-between; }
+    h1 { font-size: 28px; line-height: 36px; }
+    .amount-xl, .goal-year { font-size: 40px; line-height: 44px; }
+    .card { padding: 20px; }
+    .grid { gap: 16px; }
+    .hide-sm { display: none; }
+    .legend { grid-template-columns: 1fr; }
+    .typescale .caption { width: 100px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <div class="logo">oikos.</div>
+    <nav aria-label="Navigation principale">
+      <a href="#" aria-current="page">Tableau de bord</a>
+      <a href="#">Charges</a>
+      <a href="#">Catégories</a>
+      <a href="#">Objectifs</a>
+    </nav>
+    <div class="avatar" aria-label="Mon compte">RT</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="page-head">
+    <div>
+      <p class="label muted">Mercredi 11 novembre 2026</p>
+      <h1>Bonjour Ruben</h1>
+    </div>
+    <a href="#" class="btn btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Ajouter une charge
+    </a>
+  </div>
+
+  <!-- Ligne 1 : coût mensuel + objectif -->
+  <div class="grid">
+    <section class="card col-7">
+      <div class="card-head">
+        <h3>Ce que coûte vraiment un mois</h3>
+        <span class="caption muted">14 charges</span>
+      </div>
+      <p class="amount-xl">−5’328.92 <span style="font-size:24px;font-weight:600">CHF</span></p>
+      <p class="muted" style="margin-top:8px">Tes charges trimestrielles et annuelles sont ramenées à leur coût mensuel.</p>
+      <div class="split">
+        <div><span class="caption muted">Revenu brut mensuel</span><span class="label num pos">+10’000.00 CHF</span></div>
+        <div><span class="caption muted">Dont épargne</span><span class="label num">−1’600.00 CHF</span></div>
+        <div><span class="caption muted">Reste disponible</span><span class="label num pos">+4’671.08 CHF</span></div>
+      </div>
+    </section>
+
+    <section class="goal col-5" aria-label="Objectif principal">
+      <div>
+        <p class="caption">Objectif · scénario réaliste</p>
+        <h3 style="margin-top:4px">Appartement à Yverdon-les-Bains</h3>
+      </div>
+      <div>
+        <p class="goal-year num">2031</p>
+        <p style="font-size:14px;line-height:20px;margin-top:4px">Tu atteins 20&#8239;% de fonds propres dans 5 ans.</p>
+      </div>
+      <div>
+        <div class="track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="fill" style="width:64%"></div></div>
+        <div class="goal-foot num" style="margin-top:12px">
+          <span><strong>64&#8239;%</strong> des fonds propres</span>
+          <span>92’000 / 144’000 CHF</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Ligne 2 : échéances + 50/30/20 -->
+  <div class="grid">
+    <section class="card col-6">
+      <div class="card-head">
+        <h3>Factures à venir</h3>
+        <span class="caption muted">30 prochains jours</span>
+      </div>
+      <ul class="list">
+        <li>
+          <span class="dot" style="background:var(--data-orange)"></span>
+          <div class="grow"><span class="label">Redevance Serafe</span><span class="caption muted">Annuelle · 9 nov. 2026</span></div>
+          <span class="badge b-red">En retard</span>
+          <span class="label num" style="width:96px;text-align:right">−335.00</span>
+        </li>
+        <li>
+          <span class="dot" style="background:var(--data-orange)"></span>
+          <div class="grow"><span class="label">Électricité</span><span class="caption muted">Trimestrielle · 14 nov. 2026</span></div>
+          <span class="badge b-yellow">Dans 3 jours</span>
+          <span class="label num" style="width:96px;text-align:right">−240.00</span>
+        </li>
+        <li>
+          <span class="dot" style="background:var(--data-orange)"></span>
+          <div class="grow"><span class="label">Loyer</span><span class="caption muted">Mensuelle · 1 déc. 2026</span></div>
+          <span class="caption muted">Dans 20 jours</span>
+          <span class="label num" style="width:96px;text-align:right">−1’850.00</span>
+        </li>
+        <li>
+          <span class="dot" style="background:var(--data-yellow)"></span>
+          <div class="grow"><span class="label">Fitness</span><span class="caption muted">Annuelle · 5 déc. 2026</span></div>
+          <span class="caption muted">Dans 24 jours</span>
+          <span class="label num" style="width:96px;text-align:right">−690.00</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card col-6">
+      <div class="card-head">
+        <h3>Règle des 50/30/20</h3>
+        <a href="#" class="btn btn-ghost btn-sm">Détails</a>
+      </div>
+      <p class="muted" style="margin-bottom:16px">Tes besoins dépassent l’idéal de 9 points.</p>
+      <div class="stack">
+        <div class="stack-bar">
+          <div style="width:59%;background:var(--data-orange)">59&#8239;%</div>
+          <div style="width:11%;background:var(--data-yellow)">11&#8239;%</div>
+          <div style="width:30%;background:var(--data-green)">30&#8239;%</div>
+        </div>
+        <div class="ideal-mark" style="left:50%"><span class="caption muted">idéal 50</span></div>
+        <div class="ideal-mark" style="left:80%"><span class="caption muted">idéal 80</span></div>
+      </div>
+      <div class="legend">
+        <div><span class="label"><span class="dot" style="background:var(--data-orange)"></span>Besoins</span><span class="caption muted num">3’146.52 CHF · idéal 50&#8239;%</span></div>
+        <div><span class="label"><span class="dot" style="background:var(--data-yellow)"></span>Envies</span><span class="caption muted num">582.40 CHF · idéal 30&#8239;%</span></div>
+        <div><span class="label"><span class="dot" style="background:var(--data-green)"></span>Épargne</span><span class="caption muted num">1’600.00 CHF · idéal 20&#8239;%</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Projection -->
+  <section class="card chart" style="margin-bottom:24px">
+    <div class="card-head" style="margin-bottom:8px">
+      <h3>Tu atteins 20&#8239;% de fonds propres en 2031</h3>
+      <span class="caption muted hide-sm">Appartement · 720’000 CHF</span>
+    </div>
+    <p class="muted" style="margin-bottom:16px">Selon le rendement : 2032 si prudent, 2030 si favorable. Tes charges théoriques (30&#8239;% du revenu) restent sous le tiers.</p>
+    <svg id="proj" viewBox="0 0 1000 320" role="img" aria-label="Projection des fonds propres de 2026 à 2034 selon trois scénarios"></svg>
+  </section>
+
+  <!-- Tableau des charges -->
+  <section class="card">
+    <div class="card-head">
+      <h3>Mes charges</h3>
+      <a href="#" class="btn btn-secondary btn-sm">Tout voir</a>
+    </div>
+    <table>
+      <thead><tr><th>Charge</th><th class="hide-sm">Fréquence</th><th class="r hide-sm">Montant</th><th class="r">Par mois</th></tr></thead>
+      <tbody class="num">
+        <tr><td><span class="dot" style="background:var(--data-orange);margin-right:8px"></span>Loyer</td><td class="hide-sm muted">Mensuelle</td><td class="r hide-sm">−1’850.00</td><td class="r"><strong>−1’850.00</strong></td></tr>
+        <tr><td><span class="dot" style="background:var(--data-orange);margin-right:8px"></span>Assurance maladie</td><td class="hide-sm muted">Mensuelle</td><td class="r hide-sm">−412.60</td><td class="r"><strong>−412.60</strong></td></tr>
+        <tr><td><span class="dot" style="background:var(--data-orange);margin-right:8px"></span>Électricité</td><td class="hide-sm muted">Trimestrielle</td><td class="r hide-sm">−240.00</td><td class="r"><strong>−80.00</strong></td></tr>
+        <tr><td><span class="dot" style="background:var(--data-orange);margin-right:8px"></span>Redevance Serafe</td><td class="hide-sm muted">Annuelle</td><td class="r hide-sm">−335.00</td><td class="r"><strong>−27.92</strong></td></tr>
+        <tr><td><span class="dot" style="background:var(--data-yellow);margin-right:8px"></span>Vacances</td><td class="hide-sm muted">Annuelle</td><td class="r hide-sm">−2’400.00</td><td class="r"><strong>−200.00</strong></td></tr>
+        <tr><td><span class="dot" style="background:var(--data-green);margin-right:8px"></span>Épargne maison</td><td class="hide-sm muted">Mensuelle</td><td class="r hide-sm">−700.00</td><td class="r"><strong>−700.00</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Charte en un coup d'œil -->
+  <div class="section-title">
+    <h2>La charte en un coup d’œil</h2>
+    <p class="muted" style="margin-top:8px">Couleurs, textes et composants de docs/design.md, avec leur contraste mesuré.</p>
+  </div>
+
+  <div class="swatches">
+    <div class="sw"><div class="sw-color" style="background:#EA5202;color:#fff;font-size:20px">oikos.</div><div class="sw-info"><span class="label">Orange marque</span><span class="caption muted">#EA5202 · logo, ≥ 24 px</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#D34500;color:#fff">Aa 4.54</div><div class="sw-info"><span class="label">Orange 600</span><span class="caption muted">#D34500 · boutons</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#B23A00;color:#fff">Aa 6.00</div><div class="sw-info"><span class="label">Orange 700</span><span class="caption muted">#B23A00 · survol</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#1A8641;color:#fff">Aa 4.64</div><div class="sw-info"><span class="label">Vert 600</span><span class="caption muted">#1A8641 · objectifs</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#C2272D;color:#fff">Aa 5.80</div><div class="sw-info"><span class="label">Rouge 600</span><span class="caption muted">#C2272D · alertes</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#FC8731">Aa 6.79</div><div class="sw-info"><span class="label">Données orange</span><span class="caption muted">#FC8731 · besoins</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#FFD60A">Aa 11.68</div><div class="sw-info"><span class="label">Données jaune</span><span class="caption muted">#FFD60A · envies</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#30D158">Aa 8.15</div><div class="sw-info"><span class="label">Données vert</span><span class="caption muted">#30D158 · épargne</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#1F1F1F;color:#fff">Aa 16.48</div><div class="sw-info"><span class="label">Gris 900</span><span class="caption muted">#1F1F1F · texte</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#717173;color:#fff">Aa 4.87</div><div class="sw-info"><span class="label">Gris 600</span><span class="caption muted">#717173 · secondaire</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#E5E5EA">&nbsp;</div><div class="sw-info"><span class="label">Gris 200</span><span class="caption muted">#E5E5EA · bordures</span></div></div>
+    <div class="sw"><div class="sw-color" style="background:#F8F8FA">&nbsp;</div><div class="sw-info"><span class="label">Gris 50</span><span class="caption muted">#F8F8FA · fond secondaire</span></div></div>
+  </div>
+
+  <h3>Typographie · Inter</h3>
+  <div class="typescale" style="margin:16px 0 48px">
+    <div><span class="caption">amount-xl · 48/52</span><span class="amount-xl">−5’328.92</span></div>
+    <div><span class="caption">h1 · 32/40</span><span style="font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.02em">Bonjour Ruben</span></div>
+    <div><span class="caption">h2 · 24/32</span><span style="font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em">Factures à venir</span></div>
+    <div><span class="caption">h3 · 20/28</span><span style="font-size:20px;line-height:28px;font-weight:600">Règle des 50/30/20</span></div>
+    <div><span class="caption">body · 16/24</span><span>Tes charges trimestrielles et annuelles sont ramenées à leur coût mensuel.</span></div>
+    <div><span class="caption">label · 14/20</span><span class="label">Prochaine échéance</span></div>
+    <div><span class="caption">caption · 12/16</span><span class="caption muted">Mensuelle · 1 déc. 2026</span></div>
+  </div>
+
+  <h3>Boutons</h3>
+  <div class="row">
+    <button class="btn btn-primary">Ajouter une charge</button>
+    <button class="btn btn-secondary">Annuler</button>
+    <button class="btn btn-ghost">Voir les détails</button>
+    <button class="btn btn-danger">Supprimer le compte</button>
+    <button class="btn btn-disabled" disabled>Enregistrer</button>
+  </div>
+
+  <h3>Champs et badges</h3>
+  <div class="row" style="align-items:flex-start">
+    <label class="field"><span class="label">Montant</span><input value="240.00" inputmode="decimal"></label>
+    <label class="field error"><span class="label">Prochaine échéance</span><input value="31.02.2027">
+      <span class="msg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Indique une date qui existe (février a 28 jours).</span></label>
+  </div>
+  <div class="row">
+    <span class="badge b-orange">Besoin</span>
+    <span class="badge b-yellow">Envie</span>
+    <span class="badge b-green">Épargne</span>
+    <span class="badge b-yellow">Dans 3 jours</span>
+    <span class="badge b-red">En retard</span>
+    <span class="badge b-neutral">Annuelle</span>
+  </div>
+
+  <h3>Messages</h3>
+  <div class="alerts">
+    <div class="alert a-ok"><div><strong>Charge ajoutée</strong><p>Électricité compte maintenant pour 80.00 CHF par mois.</p></div></div>
+    <div class="alert a-warn"><div><strong>Facture bientôt due</strong><p>Électricité, 240.00 CHF, le 14 novembre.</p></div></div>
+    <div class="alert a-err"><div><strong>Connexion impossible</strong><p>Le serveur ne répond pas. Réessaie dans un instant.</p></div></div>
+  </div>
+
+  <h3>Montants</h3>
+  <div class="row num" style="font-size:20px;line-height:28px;font-weight:600;gap:32px">
+    <span class="pos">+10’000.00 CHF</span>
+    <span>−1’850.00 CHF</span>
+    <span class="muted" style="font-size:14px;font-weight:500">Le signe porte le sens, la couleur le renforce.</span>
+  </div>
+
+  <footer class="caption muted">Maquette statique · Oikos · docs/design.md</footer>
+</main>
+
+<script>
+  // Dessine le graphique en éventail (docs/design.md 7.2) à partir des données d'exemple.
+  const data = {
+    prudent:   [92000,101320,110733,120241,129843,139541,149337,159230,169222],
+    realiste:  [92000,103160,114655,126494,138689,151250,164187,177513,191238],
+    favorable: [92000,105000,118650,132983,148032,163833,180425,197846,216138],
+  };
+  const W = 1000, H = 320, L = 64, R = 96, T = 16, B = 36, vMin = 80000, vMax = 220000, target = 144000;
+  const x = i => L + i * (W - L - R) / 8;
+  const y = v => T + (vMax - v) / (vMax - vMin) * (H - T - B);
+  const pts = a => a.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  const fmt = v => Math.round(v / 1000) + 'k';
+  let s = '';
+  for (let v = 80000; v <= 220000; v += 40000) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E5E5EA"/>`;
+    s += `<text x="${L - 12}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#717173">${fmt(v)}</text>`;
+  }
+  for (let i = 0; i <= 8; i++) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#717173">${2026 + i}</text>`;
+  const band = data.favorable.map((v, i) => `${x(i)},${y(v)}`).concat(data.prudent.map((v, i) => `${x(i)},${y(v)}`).reverse()).join(' ');
+  s += `<polygon points="${band}" fill="#30D158" fill-opacity=".15"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(target)}" y2="${y(target)}" stroke="#1F1F1F" stroke-dasharray="4 4"/>`;
+  s += `<text x="${L + 8}" y="${y(target) - 8}" font-size="12" font-weight="600" fill="#1F1F1F">20 % = 144k</text>`;
+  s += `<polyline points="${pts(data.prudent)}" fill="none" stroke="#1A8641" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += `<polyline points="${pts(data.favorable)}" fill="none" stroke="#1A8641" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += `<polyline points="${pts(data.realiste)}" fill="none" stroke="#1A8641" stroke-width="3" stroke-linejoin="round"/>`;
+  const labels = [['favorable', 'Favorable', 4], ['realiste', 'Réaliste', 5], ['prudent', 'Prudent', 6]];
+  labels.forEach(([k, name, i]) => {
+    const v = data[k][i];
+    s += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#fff" stroke="#1A8641" stroke-width="2"/>`;
+    s += `<text x="${x(i)}" y="${y(v) - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#146C34">${2026 + i}</text>`;
+    s += `<text x="${W - R + 8}" y="${y(data[k][8]) + 4}" font-size="12" font-weight="${k === 'realiste' ? 700 : 500}" fill="${k === 'realiste' ? '#1F1F1F' : '#717173'}">${name}</text>`;
+  });
+  document.getElementById('proj').innerHTML = s;
+</script>
+</body>
+</html>

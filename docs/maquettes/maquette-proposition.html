@@ -1,0 +1,487 @@
+<!--
+  Fichier     : docs/maquettes/maquette-proposition.html
+  Auteur      : Ruben ten Cate
+  Date        : 11.11.2026
+  Description : Proposition de direction graphique pour Oikos : bento mat, deux thèmes (sombre graphite, clair papier).
+-->
+<!doctype html>
+<html lang="fr-CH" data-theme="clair">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oikos · Proposition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  /*
+    Direction : bento mat, chaleureux et précis.
+    Palette resserrée, une couleur = un sens :
+      orange  -> la maison, les actions, les besoins
+      ambre   -> les envies, l'attention
+      citron  -> l'épargne, l'objectif
+      rouge   -> les alertes uniquement
+    Dégradé signature : orange -> ambre (couleurs voisines, comme un lever de soleil).
+    Polices : Unbounded (grands chiffres), Bricolage Grotesque (interface), Instrument Serif italique (accents), Inter (montants, chiffres alignés).
+    Thème clair : les couleurs vives restent en aplat (texte foncé dessus), des teintes plus foncées servent pour le texte et les traits.
+  */
+
+  /* ---------- Thème sombre : graphite mat ---------- */
+  :root {
+    --bg: #121212;            --card: #1B1B1B;          --tile-bg: #1B1B1B;
+    --text: #F2F2F2;          /* 15.4:1 */
+    --mute: #A3A3A3;          /* 6.8:1 */
+    --dim: #8A8A8A;           /* 5.0:1 */
+    --stroke: rgb(255 255 255 / .08);  --soft: rgb(255 255 255 / .05);
+    --track: rgb(255 255 255 / .08);   --bar: rgb(255 255 255 / .12);   --grid: rgb(255 255 255 / .07);
+    --orange: #FF5A1F;  --orange-ink: #FF5A1F;   /* 5.5:1 */
+    --amber: #FFB020;   --amber-ink: #FFB020;    /* 9.4:1 */
+    --lime: #C6F432;    --lime-ink: #C6F432;     /* 13.4:1 */
+    --red: #FF5C7A;     --red-ink: #FF5C7A;      /* 5.8:1 */
+    --on-accent: #121212; --on-red: #121212;     /* texte sur aplats : 6.0 à 14.6:1 */
+    --grad-a: #FF5A1F;  --grad-b: #FFB020;
+    --ring-a: #C6F432;  --ring-b: #8FE04A;
+    --line-2: #8A8A8A;                           /* scénarios secondaires, 5.0:1 */
+    --seg-bg: rgb(0 0 0 / .35); --knob: #F2F2F2; --knob-text: #121212;
+    --nav-bg: rgb(27 27 27 / .92);
+    --grain-op: .03; --paper: none;
+    color-scheme: dark;
+  }
+
+  /* ---------- Thème clair : papier crème mat ---------- */
+  [data-theme="clair"] {
+    --bg: #F2EFE9;            --card: #FBFAF7;          --tile-bg: rgb(251 250 247 / .82);
+    --text: #1A1918;          /* 16.8:1 */
+    --mute: #5F5B55;          /* 6.5:1 */
+    --dim: #6B665F;           /* 5.5:1 */
+    --stroke: rgb(26 25 24 / .1);  --soft: rgb(26 25 24 / .05);
+    --track: rgb(26 25 24 / .08);  --bar: rgb(26 25 24 / .1);   --grid: rgb(26 25 24 / .08);
+    --orange: #FF5A1F;  --orange-ink: #C2410C;   /* 5.0:1 */
+    --amber: #FFB020;   --amber-ink: #A15C00;    /* 5.0:1 */
+    --lime: #C6F432;    --lime-ink: #3F7A0E;     /* 5.0:1 */
+    --red: #C8243F;     --red-ink: #C8243F;      /* 5.3:1 */
+    --on-accent: #1A1918; --on-red: #FFFFFF;     /* 5.6 à 13.7:1 */
+    --grad-a: #D9480F;  --grad-b: #C77700;       /* grand texte, >= 3:1 sur papier */
+    --ring-a: #3F7A0E;  --ring-b: #8CC21A;
+    --line-2: #8C877F;                           /* 3.4:1 (trait) */
+    --seg-bg: rgb(26 25 24 / .06); --knob: #1A1918; --knob-text: #FBFAF7;
+    --nav-bg: rgb(251 250 247 / .9);
+    --grain-op: .06; --paper: block;
+    color-scheme: light;
+  }
+
+  :root {
+    --display: "Unbounded", system-ui, sans-serif;
+    --sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --num: "Inter", system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+    font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    transition: background .4s, color .4s;
+  }
+  h1, h2, h3, p { margin: 0; }
+  .num { font-family: var(--num); font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; letter-spacing: -.01em; }
+  .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .grad { background: linear-gradient(100deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mute { color: var(--mute); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+  :focus-visible { outline: 2px solid var(--orange-ink); outline-offset: 3px; }
+
+  /* Texture : grain mat (deux thèmes) + fibres de papier (clair) */
+  .grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain-op);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .paper { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: var(--paper); }
+  .paper::before, .paper::after { content: ""; position: absolute; inset: 0; }
+  .paper::before { /* fibres longues */
+    opacity: .14;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.22' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.28 1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+  .paper::after { /* mouchetures */
+    opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.24 7 0 0 0 -5.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  }
+
+  /* Navigation flottante */
+  .nav { position: sticky; top: 16px; z-index: 10; margin: 16px auto 0; max-width: 1240px; padding: 0 32px; }
+  .nav-in {
+    display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 10px 0 22px; border-radius: 999px;
+    background: var(--nav-bg); border: 1px solid var(--stroke); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .logo { font: 800 24px/1 var(--display); letter-spacing: -.04em; display: flex; align-items: baseline; }
+  .logo b { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); margin-left: 3px; display: inline-block; }
+  .links { display: flex; gap: 4px; flex: 1; justify-content: center; }
+  .links a { color: var(--mute); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 16px; border-radius: 999px; transition: color .2s, background .2s; }
+  .links a:hover { color: var(--text); background: var(--soft); }
+  .links a[aria-current] { color: var(--knob-text); background: var(--knob); }
+  .theme { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--seg-bg); border: 1px solid var(--stroke); }
+  .theme button { border: 0; background: none; color: var(--mute); font: 600 13px/1 var(--sans); padding: 9px 12px; border-radius: 999px; cursor: pointer; display: flex; gap: 6px; align-items: center; transition: background .2s, color .2s; }
+  .theme button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--stroke); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--orange); color: var(--on-accent); font: 700 15px/1 var(--sans); text-decoration: none; transition: filter .2s;
+  }
+  .cta:hover { filter: brightness(1.08); }
+
+  /* Intro */
+  .intro { padding: 72px 0 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .intro h1 { font: 700 clamp(40px, 5.6vw, 76px)/1 var(--sans); letter-spacing: -.045em; font-variation-settings: "wdth" 85; }
+  .intro h1 .serif { font-size: 1.08em; padding-right: .08em; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--stroke); font-size: 14px; color: var(--mute); }
+  .chip.num { color: var(--text); font-weight: 500; font-size: 15px; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime-ink); }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(120px, auto); gap: 16px; padding-bottom: 16px; }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 28px; padding: 28px;
+    background: var(--tile-bg); border: 1px solid var(--stroke);
+    opacity: 0; transform: translateY(16px); animation: rise .8s var(--ease) forwards;
+    transition: background .4s, border-color .4s;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .t-hero { grid-column: span 8; grid-row: span 3; animation-delay: .05s; display: flex; flex-direction: column; justify-content: space-between; min-height: 460px; }
+  .t-ring { grid-column: span 4; grid-row: span 3; animation-delay: .15s; display: flex; flex-direction: column; justify-content: space-between; }
+  .t-month { grid-column: span 7; grid-row: span 2; animation-delay: .25s; }
+  .t-rule { grid-column: span 5; grid-row: span 2; animation-delay: .3s; }
+  .t-due { grid-column: span 5; grid-row: span 3; animation-delay: .35s; }
+  .t-proj { grid-column: span 7; grid-row: span 3; animation-delay: .4s; }
+  .label { font: 600 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: 8px; }
+  .label .sw { width: 8px; height: 8px; border-radius: 2px; }
+
+  /* Héros : l'année */
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hero-q { font: 500 26px/1.2 var(--sans); letter-spacing: -.02em; margin-top: 14px; max-width: 18em; }
+  .hero-q .serif { font-size: 1.15em; color: var(--lime-ink); }
+  .year {
+    font: 900 clamp(120px, 19vw, 248px)/.82 var(--display); letter-spacing: -.07em; margin: 24px 0 8px -6px;
+    font-variant-numeric: tabular-nums; transition: opacity .25s;
+  }
+  .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .hero-bottom p { color: var(--mute); max-width: 30em; }
+  .hero-bottom p b { color: var(--text); font-weight: 600; }
+  .seg { position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: var(--seg-bg); border: 1px solid var(--stroke); }
+  .seg .knob { position: absolute; top: 5px; bottom: 5px; border-radius: 999px; background: var(--knob); transition: left .45s var(--ease), width .45s var(--ease); }
+  .seg button { position: relative; z-index: 1; border: 0; background: none; color: var(--mute); font: 600 14px/1 var(--sans); padding: 12px 18px; border-radius: 999px; cursor: pointer; transition: color .3s; }
+  .seg button[aria-pressed="true"] { color: var(--knob-text); }
+
+  /* Anneau */
+  .ring { position: relative; width: 100%; max-width: 260px; aspect-ratio: 1; margin: 12px auto; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .val { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .ring .val strong { font: 800 64px/1 var(--display); letter-spacing: -.06em; display: block; }
+  .ring .val strong small { font-size: .45em; letter-spacing: 0; color: var(--lime-ink); }
+  .ring .val > div > span { font-size: 14px; color: var(--mute); }
+  .ring-foot { display: flex; justify-content: space-between; font-size: 14px; }
+  .ring-foot div { display: flex; flex-direction: column; gap: 2px; }
+  .ring-foot b { font-weight: 600; font-size: 18px; }
+
+  /* Le mois réel */
+  .month-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 16px; flex-wrap: wrap; }
+  .big-num { font: 800 clamp(44px, 5vw, 64px)/1 var(--display); letter-spacing: -.055em; }
+  .big-num small { font: 500 18px/1 var(--sans); letter-spacing: 0; color: var(--mute); margin-left: 6px; }
+  .month-row p:not(.big-num) { color: var(--mute); max-width: 19em; font-size: 15px; }
+  .bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 140px; margin: 36px 0 22px; }
+  .bars .bar { border-radius: 8px 8px 4px 4px; background: var(--bar); transform-origin: bottom; animation: grow 1s var(--ease) both; position: relative; }
+  .bars .bar.peak { background: linear-gradient(180deg, var(--orange), color-mix(in srgb, var(--orange) 35%, transparent)); }
+  .bars .bar span { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font: 500 11px/1 var(--num); color: var(--dim); }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .bars .avg { position: absolute; left: -4px; right: -4px; height: 0; border-top: 2px dashed var(--lime-ink); }
+  .bars .avg em { position: absolute; right: 0; top: -28px; font: 600 12px/1 var(--num); font-style: normal; color: var(--on-accent); background: var(--lime); padding: 6px 9px; border-radius: 999px; }
+
+  /* 50/30/20 */
+  .rule-list { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+  .rule-item .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .rule-item .top b { font-weight: 600; }
+  .rule-item .top span { font-size: 14px; color: var(--mute); }
+  .rule-item .top span strong { color: var(--text); font-size: 20px; font-weight: 600; margin-right: 6px; }
+  .track { position: relative; height: 14px; border-radius: 999px; background: var(--track); }
+  .track .fill { height: 100%; border-radius: 999px; animation: fill 1.2s var(--ease) both; background: var(--c); }
+  @keyframes fill { from { width: 0; } }
+  .track .tick { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); border-radius: 2px; }
+
+  /* Échéances */
+  .due { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .due li { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 18px; background: var(--soft); border: 1px solid transparent; transition: border-color .2s; }
+  .due li:hover { border-color: var(--stroke); }
+  .date-pill { height: 52px; border-radius: 14px; background: var(--card); border: 1px solid var(--stroke); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .date-pill b { font: 800 20px/1 var(--display); letter-spacing: -.04em; }
+  .date-pill small { font: 600 10px/1.4 var(--num); color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
+  .due .name b { font-weight: 600; display: block; }
+  .due .name span { font-size: 13px; color: var(--mute); }
+  .due .amt { text-align: right; font-size: 15px; font-weight: 500; }
+  .tag { display: inline-block; margin-top: 4px; font: 700 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; color: var(--on-accent); }
+  .due .name .tag { color: var(--on-accent); white-space: nowrap; font-size: 11px; }
+  .due .name .tag.late { background: var(--red); color: var(--on-red); }
+  .due .name .tag.soon { background: var(--amber); }
+  .due li.late { border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+
+  /* Projection */
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .proj-head h3 { font: 600 24px/1.2 var(--sans); letter-spacing: -.02em; margin-top: 12px; }
+  .proj-head h3 .serif { color: var(--lime-ink); font-size: 1.15em; }
+  #proj { width: 100%; height: auto; display: block; margin-top: 16px; overflow: visible; }
+  #proj text { font-family: var(--num); font-variant-numeric: tabular-nums; }
+  .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 1.8s var(--ease) .5s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* Pied de page */
+  .outro { position: relative; z-index: 1; padding: 64px 0 0; overflow: hidden; }
+  .outro-quote { text-align: center; font: 400 clamp(22px, 2.6vw, 32px)/1.35 var(--serif); font-style: italic; color: var(--mute); max-width: 32em; margin: 0 auto; padding: 0 24px; }
+  .outro-quote cite { display: block; margin-top: 12px; font: 600 12px/1 var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .giant {
+    font: 900 clamp(120px, 26vw, 380px)/.8 var(--display); letter-spacing: -.08em; text-align: center; margin: 40px 0 -0.12em;
+    color: transparent; -webkit-text-stroke: 1.5px var(--stroke); user-select: none;
+  }
+
+  @media (max-width: 1080px) {
+    .t-hero, .t-proj, .t-month { grid-column: span 12; }
+    .t-ring, .t-rule, .t-due { grid-column: span 6; }
+    .links { display: none; }
+    .nav-in { justify-content: space-between; }
+  }
+  @media (max-width: 720px) {
+    .wrap, .nav { padding: 0 16px; }
+    .bento { gap: 12px; }
+    .t-ring, .t-rule, .t-due { grid-column: span 12; }
+    .tile { padding: 20px; border-radius: 24px; }
+    .t-hero { min-height: 0; }
+    .intro { padding: 48px 0 24px; }
+    .seg { width: 100%; } .seg button { flex: 1; padding: 12px 8px; }
+    .bars { gap: 4px; }
+    .cta span, .theme .txt { display: none; }
+    .nav-in { gap: 10px; padding-left: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .tile { opacity: 1; transform: none; }
+    .draw { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="logo">oikos<b></b></div>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#" aria-current="page">Aperçu</a>
+      <a href="#">Charges</a>
+      <a href="#">Catégories</a>
+      <a href="#">Objectifs</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Thème">
+      <button data-theme-set="clair" aria-pressed="true" aria-label="Thème clair">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="txt">Clair</span>
+      </button>
+      <button data-theme-set="sombre" aria-pressed="false" aria-label="Thème sombre">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="txt">Sombre</span>
+      </button>
+    </div>
+    <a href="#" class="cta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Ajouter une charge</span>
+    </a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Salut Ruben,<br>ta maison <span class="serif grad">approche.</span></h1>
+    <span class="chip"><span class="dot"></span>Mercredi 11 novembre 2026</span>
+  </section>
+
+  <div class="bento">
+
+    <!-- Héros : l'année -->
+    <section class="tile t-hero" aria-label="Année d'achat">
+      <div class="hero-top">
+        <div>
+          <p class="label"><span class="sw" style="background:var(--orange)"></span>Appartement · Yverdon-les-Bains</p>
+          <p class="hero-q">Tu peux acheter ce bien <span class="serif">en</span></p>
+        </div>
+        <span class="chip num">720’000 CHF</span>
+      </div>
+      <p class="year grad" id="year">2031</p>
+      <div class="hero-bottom">
+        <p id="heroText"></p>
+        <div class="seg" role="group" aria-label="Scénario de rendement">
+          <span class="knob" id="knob"></span>
+          <button data-k="prudent" aria-pressed="false">Prudent</button>
+          <button data-k="realiste" aria-pressed="true">Réaliste</button>
+          <button data-k="favorable" aria-pressed="false">Favorable</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anneau -->
+    <section class="tile t-ring" aria-label="Fonds propres réunis">
+      <p class="label"><span class="sw" style="background:var(--lime)"></span>Fonds propres</p>
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring-a)"/><stop offset="1" style="stop-color:var(--ring-b)"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="84" fill="none" style="stroke:var(--track)" stroke-width="16"/>
+          <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round"
+                  stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
+        </svg>
+        <div class="val"><div><strong><span id="pct">0</span><small>%</small></strong><span>réunis sur 20&#8239;%</span></div></div>
+      </div>
+      <div class="ring-foot num">
+        <div><span class="mute">Épargné</span><b>92’000 CHF</b></div>
+        <div style="text-align:right"><span class="mute">Objectif</span><b>144’000 CHF</b></div>
+      </div>
+    </section>
+
+    <!-- Le mois réel -->
+    <section class="tile t-month" aria-label="Coût mensuel réel">
+      <p class="label"><span class="sw" style="background:var(--text)"></span>Le vrai coût d’un mois</p>
+      <div class="month-row">
+        <p class="big-num">5’328.92<small>CHF / mois</small></p>
+        <p>Les factures tombent en pics. Oikos les lisse en une seule mensualité.</p>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+    </section>
+
+    <!-- 50/30/20 -->
+    <section class="tile t-rule" aria-label="Règle des 50/30/20">
+      <p class="label"><span class="sw" style="background:var(--amber)"></span>Règle 50 · 30 · 20</p>
+      <div class="rule-list num">
+        <div class="rule-item">
+          <div class="top"><b>Besoins</b><span><strong>59&#8239;%</strong>idéal 50</span></div>
+          <div class="track"><div class="fill" style="width:59%;--c:var(--orange)"></div><span class="tick" style="left:50%"></span></div>
+        </div>
+        <div class="rule-item">
+          <div class="top"><b>Envies</b><span><strong>11&#8239;%</strong>idéal 30</span></div>
+          <div class="track"><div class="fill" style="width:11%;--c:var(--amber);animation-delay:.1s"></div><span class="tick" style="left:30%"></span></div>
+        </div>
+        <div class="rule-item">
+          <div class="top"><b>Épargne</b><span><strong>30&#8239;%</strong>idéal 20</span></div>
+          <div class="track"><div class="fill" style="width:30%;--c:var(--lime);animation-delay:.2s"></div><span class="tick" style="left:20%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Échéances -->
+    <section class="tile t-due" aria-label="Factures à venir">
+      <p class="label"><span class="sw" style="background:var(--red)"></span>30 prochains jours</p>
+      <ul class="due">
+        <li class="late"><div class="date-pill"><b>9</b><small>nov</small></div><div class="name"><b>Redevance Serafe</b><span class="tag late">En retard</span></div><span class="amt num">−335.00</span></li>
+        <li><div class="date-pill"><b>14</b><small>nov</small></div><div class="name"><b>Électricité</b><span class="tag soon">Dans 3 jours</span></div><span class="amt num">−240.00</span></li>
+        <li><div class="date-pill"><b>1</b><small>déc</small></div><div class="name"><b>Loyer</b><span>Mensuelle</span></div><span class="amt num">−1’850.00</span></li>
+        <li><div class="date-pill"><b>1</b><small>déc</small></div><div class="name"><b>Assurance maladie</b><span>Mensuelle</span></div><span class="amt num">−412.60</span></li>
+        <li><div class="date-pill"><b>5</b><small>déc</small></div><div class="name"><b>Fitness</b><span>Annuelle</span></div><span class="amt num">−690.00</span></li>
+      </ul>
+    </section>
+
+    <!-- Projection -->
+    <section class="tile t-proj" aria-label="Projection en trois scénarios">
+      <div class="proj-head">
+        <div>
+          <p class="label"><span class="sw" style="background:var(--lime)"></span>Projection</p>
+          <h3>Trois chemins, <span class="serif">une maison.</span></h3>
+        </div>
+      </div>
+      <svg id="proj" viewBox="0 0 700 300" role="img" aria-label="Fonds propres de 2026 à 2034 : seuil de 144 000 francs atteint en 2030, 2031 ou 2032 selon le scénario"></svg>
+    </section>
+  </div>
+</main>
+
+<footer class="outro">
+  <p class="outro-quote">« L’économe fidèle et prudent… donne la mesure de blé au temps convenable. »<cite>Luc 12:42</cite></p>
+  <div class="giant" aria-hidden="true">oikos</div>
+</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // --- Anneau et compteur : 64 % ---
+  const pct = 64, arc = document.getElementById('arc'), out = document.getElementById('pct');
+  requestAnimationFrame(() => setTimeout(() => { arc.style.strokeDashoffset = 527.8 * (1 - pct / 100); }, 250));
+  if (reduce) out.textContent = pct; else {
+    const t0 = performance.now() + 250;
+    (function tick(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1600)); out.textContent = Math.round(pct * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+  }
+
+  // --- Barres : sorties réelles par mois (déc. 2026 → nov. 2027) vs moyenne lissée ---
+  const base = 1850 + 412.60 + 650 + 79 + 24.90 + 300 + 1600;
+  const extra = [690 + 384, 0, 240, 0, 180, 240, 0, 2400, 240, 0, 0, 335 + 240];
+  const real = extra.map(e => base + e);
+  const avg = real.reduce((a, b) => a + b) / 12;
+  const max = 8000, lbl = ['D','J','F','M','A','M','J','J','A','S','O','N'];
+  document.getElementById('bars').innerHTML =
+    real.map((v, i) => `<div class="bar ${v > avg * 1.1 ? 'peak' : ''}" style="height:${v / max * 100}%;animation-delay:${.3 + i * .04}s"><span>${lbl[i]}</span></div>`).join('') +
+    `<div class="avg" style="bottom:${avg / max * 100}%"><em>moyenne lissée</em></div>`;
+
+  // --- Projection : réaliste en couleur, les deux autres en gris ---
+  const data = {
+    prudent:   { v: [92000,101320,110733,120241,129843,139541,149337,159230,169222], i: 6, name: 'Prudent' },
+    realiste:  { v: [92000,103160,114655,126494,138689,151250,164187,177513,191238], i: 5, name: 'Réaliste' },
+    favorable: { v: [92000,105000,118650,132983,148032,163833,180425,197846,216138], i: 4, name: 'Favorable' },
+  };
+  const W = 700, H = 300, L = 44, R = 78, T = 14, B = 30, vMin = 80000, vMax = 220000, target = 144000;
+  const x = i => L + i * (W - L - R) / 8, y = v => T + (vMax - v) / (vMax - vMin) * (H - T - B);
+  const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  let current = 'realiste';
+  function draw(active, animate) {
+    const c = { ink: css('--lime-ink'), fill: css('--lime'), line2: css('--line-2'), grid: css('--grid'), dim: css('--dim'), text: css('--text'), mute: css('--mute'), orange: css('--orange-ink'), on: css('--on-accent'), card: css('--card') };
+    let s = `<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.fill}" stop-opacity=".35"/><stop offset="1" stop-color="${c.fill}" stop-opacity="0"/></linearGradient></defs>`;
+    for (let v = 80000; v <= 220000; v += 40000) {
+      s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${c.grid}"/>`;
+      s += `<text x="${L - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${c.dim}">${v / 1000}k</text>`;
+    }
+    for (let i = 0; i <= 8; i += 2) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${c.dim}">${2026 + i}</text>`;
+    const a = data[active];
+    s += `<path d="${path(a.v)} L${x(8)},${H - B} L${x(0)},${H - B} Z" fill="url(#area)"/>`;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(target)}" y2="${y(target)}" stroke="${c.orange}" stroke-width="1.5" stroke-dasharray="6 6"/>`;
+    s += `<text x="${L + 8}" y="${y(target) - 8}" font-size="11" font-weight="600" fill="${c.orange}">20 % du prix · 144k</text>`;
+    for (const [k, d] of Object.entries(data)) {
+      const on = k === active;
+      s += `<path class="${animate ? 'draw' : ''}" d="${path(d.v)}" fill="none" stroke="${on ? c.ink : c.line2}" stroke-width="${on ? 3.5 : 1.5}" stroke-linecap="round" stroke-linejoin="round" ${on ? '' : 'stroke-dasharray="4 5"'}/>`;
+      s += `<text x="${W - R + 10}" y="${y(d.v[8]) + 4}" font-size="12" font-weight="${on ? 700 : 500}" fill="${on ? c.text : c.mute}">${d.name}</text>`;
+    }
+    const xi = x(a.i), yi = y(a.v[a.i]);
+    s += `<circle cx="${xi}" cy="${yi}" r="7" fill="${c.fill}" stroke="${c.ink}" stroke-width="2.5"/>`;
+    s += `<rect x="${xi - 30}" y="${yi - 44}" width="60" height="26" rx="13" fill="${c.fill}"/><text x="${xi}" y="${yi - 26}" text-anchor="middle" font-size="13" font-weight="700" fill="${c.on}">${2026 + a.i}</text>`;
+    document.getElementById('proj').innerHTML = s;
+  }
+
+  // --- Sélecteur de scénario ---
+  const texts = { prudent: ['2032', '6 ans', '1'], realiste: ['2031', '5 ans', '3'], favorable: ['2030', '4 ans', '5'] };
+  const knob = document.getElementById('knob'), yearEl = document.getElementById('year');
+  function place(btn) { knob.style.left = btn.offsetLeft + 'px'; knob.style.width = btn.offsetWidth + 'px'; }
+  function select(k, first) {
+    current = k;
+    const btn = document.querySelector(`.seg button[data-k="${k}"]`);
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    place(btn);
+    const [yr, wait, rate] = texts[k];
+    if (!first && !reduce) { yearEl.style.opacity = 0; setTimeout(() => { yearEl.textContent = yr; yearEl.style.opacity = 1; }, 180); }
+    else yearEl.textContent = yr;
+    document.getElementById('heroText').innerHTML = `20&#8239;% de fonds propres dans <b>${wait}</b> avec <b>700 CHF</b> par mois à <b>${rate}&#8239;%</b>. Tes charges théoriques restent à <b>30&#8239;%</b> de ton revenu, sous le tiers.`;
+    draw(k, first && !reduce);
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => select(b.dataset.k)));
+  addEventListener('resize', () => place(document.querySelector('.seg button[aria-pressed="true"]')));
+  document.fonts.ready.then(() => place(document.querySelector('.seg button[aria-pressed="true"]')));
+
+  // --- Thème clair / sombre (mémorisé dans le navigateur si possible) ---
+  function setTheme(t, init) {
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === t));
+    try { localStorage.setItem('oikos-theme', t); } catch (e) {}
+    if (!init) draw(current, false);
+  }
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+  try { const saved = localStorage.getItem('oikos-theme'); if (saved === 'clair' || saved === 'sombre') setTheme(saved, true); } catch (e) {}
+
+  select('realiste', true);
+</script>
+</body>
+</html>
