@@ -1,5 +1,7 @@
 # Oikos.
 
+[![CI](https://github.com/Ruben-rtc/Oikos/actions/workflows/ci.yml/badge.svg)](https://github.com/Ruben-rtc/Oikos/actions/workflows/ci.yml)
+
 API de budget et de projection d'achat immobilier.
 
 Oikos ramène chaque charge (mensuelle, trimestrielle, annuelle) à un coût mensuel, signale les factures à venir, compare le budget à la règle des 50/30/20 et projette l'épargne selon 3 scénarios pour savoir quand un achat immobilier devient réaliste.
@@ -10,7 +12,9 @@ Projet Backend CPNV (module 295) · Ruben ten Cate · SI-CA2a · novembre – d�
 
 - **Backend** : Node.js + Express, MySQL (mysql2), JWT + bcrypt
 - **Frontend (bonus)** : Vue.js 3, Vue Router, Pinia, Vite
-- **Tests et documentation** : Postman
+- **Tests et documentation** : tests unitaires `node --test`, Postman / Newman
+- **Intégration continue** : GitHub Actions, voir [docs/ci.md](docs/ci.md)
+- **Gestion de projet** : [GitHub Projects](https://github.com/users/Ruben-rtc/projects/1)
 - **Design** : voir [docs/design.md](docs/design.md)
 
 ## Installation
@@ -23,6 +27,7 @@ npm install
 cp .env.example .env   # puis remplir les valeurs
 mysql -u root -p < database/schema.sql
 npm run dev
+npm test               # tests unitaires
 ```
 
 Frontend (sur http://localhost:5173) :
@@ -38,6 +43,7 @@ npm run dev
 
 ```
 Oikos/
+├── .github/workflows/ci.yml      Intégration continue (GitHub Actions)
 ├── backend/                      API REST
 │   ├── server.js                 Point d'entrée (démarre le serveur)
 │   ├── src/
@@ -49,7 +55,8 @@ Oikos/
 │   │   ├── models/               Requêtes SQL
 │   │   ├── services/             Calculs (mensualisation, échéances, 50/30/20, projection)
 │   │   └── utils/                Erreur HTTP, validation
-│   └── database/                 schema.sql et seed.sql
+│   ├── database/                 schema.sql et seed.sql
+│   └── tests/unit/               Tests unitaires des calculs (*.test.js)
 ├── frontend/                     Bonus : Vue.js
 │   ├── index.html
 │   ├── vite.config.js
@@ -67,8 +74,8 @@ Oikos/
 │       │   └── charts/           Répartition 50/30/20, projection
 │       ├── utils/                Formatage CHF et dates, constantes
 │       └── assets/styles/        tokens.css (design), base.css
-├── postman/                      Collection Postman exportée
-└── docs/                         Design, MCD, MLD, journal de travail
+├── postman/                      Collection Postman exportée (*.postman_collection.json)
+└── docs/                         Design, CI, MCD, MLD, journal de travail
 ```
 
 ## Routes
