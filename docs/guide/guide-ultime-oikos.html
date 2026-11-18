@@ -1,0 +1,697 @@
+<!--
+  Fichier     : docs/guide/guide-ultime-oikos.html
+  Auteur      : Ruben ten Cate
+  Date        : 18.11.2026
+  Description : Guide des user stories et des tâches d'Oikos (source du PDF guide-ultime-oikos.pdf).
+-->
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<title>Oikos — Guide ultime des user stories et des tâches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400..600&family=Unbounded:wght@600..900&display=swap" rel="stylesheet">
+<style>
+  /* Charte Oikos, thème clair (docs/design.md) */
+  :root {
+    --bg: #FBFAF7; --paper: #F2EFE9; --text: #1A1918; --mute: #5F5B55; --dim: #6B665F;
+    --stroke: rgb(26 25 24 / .12); --soft: rgb(26 25 24 / .05);
+    --orange: #FF5A1F; --orange-ink: #C2410C; --orange-50: #FFF1E8;
+    --amber: #FFB020; --amber-ink: #A15C00; --amber-50: #FFF6E0;
+    --lime: #C6F432; --lime-ink: #3F7A0E; --lime-50: #F3FAD9;
+    --red-ink: #C8243F;
+    --grad-a: #D9480F; --grad-b: #C77700;
+    --display: "Unbounded", sans-serif; --sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif; --num: "Inter", sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; background: #FFFFFF; color: var(--text); }
+  /* Garder les titres avec leur contenu au changement de page */
+  .us, .section-title, h4, .part-head { break-after: avoid; page-break-after: avoid; }
+  .story, .meta-row { break-before: avoid; page-break-before: avoid; break-after: avoid; }
+  .check, ol, ul { orphans: 3; widows: 3; }
+  body { font: 400 10.5pt/1.55 var(--sans); }
+  .wrap { max-width: 178mm; margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  p { margin: 0 0 8px; }
+  a { color: var(--orange-ink); text-decoration: none; }
+  strong { font-weight: 650; }
+  em.serif, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .grad { background: linear-gradient(100deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  code { font: 500 8.8pt/1.4 var(--mono); background: var(--paper); border: 1px solid var(--stroke); border-radius: 5px; padding: 0 4px; white-space: nowrap; }
+  pre { font: 400 8.6pt/1.5 var(--mono); background: var(--paper); border: 1px solid var(--stroke); border-radius: 12px; padding: 10px 12px; margin: 6px 0 12px; white-space: pre-wrap; break-inside: avoid; }
+  pre code { border: 0; padding: 0; background: none; white-space: pre-wrap; }
+  ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 9.4pt; break-inside: auto; }
+  th { text-align: left; font: 650 8.4pt/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); background: var(--paper); padding: 7px 8px; border-bottom: 1px solid var(--stroke); }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--stroke); vertical-align: top; }
+  tr { break-inside: avoid; }
+  .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+  /* Couverture */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; padding: 6mm 0 0; }
+  .logo { font: 800 22pt/1 var(--display); letter-spacing: -.04em; display: flex; align-items: baseline; }
+  .logo b { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); margin-left: 3px; display: inline-block; }
+  .cover h1 { font: 700 40pt/1.02 var(--sans); letter-spacing: -.045em; font-variation-settings: "wdth" 85; margin: 0 0 14px; }
+  .cover h1 .serif { font-size: 1.08em; }
+  .cover .lede { font-size: 13pt; color: var(--mute); max-width: 130mm; }
+  .cover-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+  .tile { border: 1px solid var(--stroke); border-radius: 16px; padding: 12px; background: #fff; }
+  .tile .k { font: 650 7.5pt/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .tile .v { font: 800 20pt/1.1 var(--display); letter-spacing: -.05em; margin-top: 8px; }
+  .tile .s { font-size: 8.5pt; color: var(--mute); }
+  .cover .meta { display: flex; justify-content: space-between; font-size: 9pt; color: var(--mute); border-top: 1px solid var(--stroke); padding-top: 10px; }
+
+  /* Sommaire */
+  .toc { break-after: page; }
+  .toc h2 { margin-bottom: 14px; }
+  .toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 10mm; }
+  .toc li { break-inside: avoid; margin: 0 0 10px; }
+  .toc li > a { font-weight: 650; color: var(--text); }
+  .toc li ul { list-style: none; padding: 2px 0 0 10px; margin: 0; }
+  .toc li ul li { margin: 2px 0; font-size: 9.2pt; }
+  .toc li ul a { color: var(--mute); }
+
+  /* Titres */
+  .part { break-before: page; }
+  .part-head { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--orange); }
+  .part-head .k { font: 650 8pt/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--orange-ink); }
+  h2 { font: 700 22pt/1.1 var(--sans); letter-spacing: -.035em; font-variation-settings: "wdth" 88; margin-top: 6px; }
+  h2 .serif { color: var(--orange-ink); font-size: 1.08em; }
+  .section-title { font: 650 13.5pt/1.25 var(--sans); letter-spacing: -.02em; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); }
+  .goal { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; }
+  .goal strong { color: var(--orange-ink); }
+
+  /* Carte de user story */
+  .us { margin: 18px 0 10px; break-inside: avoid; }
+  .us-head { display: flex; align-items: center; gap: 10px; background: var(--orange-50); border: 1px solid rgb(194 65 12 / .18); border-radius: 14px; padding: 10px 14px; }
+  .us-head.task-only { background: var(--paper); border-color: var(--stroke); }
+  .us-head.bonus { background: var(--amber-50); border-color: rgb(161 92 0 / .2); }
+  .pill { font: 700 8pt/1 var(--num); letter-spacing: .02em; padding: 5px 8px; border-radius: 999px; background: var(--orange); color: var(--text); white-space: nowrap; }
+  .pill.t { background: var(--text); color: #fff; }
+  .pill.b { background: var(--amber); }
+  .us-head h3 { font: 650 13pt/1.2 var(--sans); letter-spacing: -.02em; flex: 1; }
+  .us-head .issue { font: 500 8.5pt/1 var(--num); color: var(--mute); }
+  .story { font-size: 10.5pt; margin: 10px 2px 8px; }
+  .story b { color: var(--orange-ink); font-weight: 650; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 9pt; color: var(--mute); margin: 0 2px 10px; }
+  .meta-row span b { color: var(--text); font-weight: 600; }
+  h4 { font: 650 10pt/1.3 var(--sans); margin: 10px 0 4px; }
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: 20px; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 10px; height: 10px; border: 1.5px solid var(--dim); border-radius: 3px; }
+  .check.done li::before { background: var(--lime); border-color: var(--lime-ink); }
+
+  /* Encadrés */
+  .box { border-radius: 12px; padding: 9px 12px 9px 12px; margin: 8px 0 12px; break-inside: avoid; font-size: 9.6pt; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .box .t { font: 650 8pt/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  .tip { background: var(--lime-50); border-left: 4px solid var(--lime-ink); }
+  .tip .t { color: var(--lime-ink); }
+  .warn { background: var(--amber-50); border-left: 4px solid var(--amber-ink); }
+  .warn .t { color: var(--amber-ink); }
+  .rule { background: var(--orange-50); border-left: 4px solid var(--orange-ink); }
+  .rule .t { color: var(--orange-ink); }
+  .docs { background: #fff; border: 1px solid var(--stroke); }
+  .docs .t { color: var(--mute); }
+  .done-box { border: 1.5px solid var(--lime-ink); background: #fff; }
+  .done-box .t { color: var(--lime-ink); }
+  .pr { font-size: 9.2pt; color: var(--mute); margin: 4px 2px 0; }
+  .pr b { color: var(--text); }
+  hr.sep { border: 0; border-top: 1px dashed var(--stroke); margin: 18px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .badge { display: inline-block; font: 700 7.5pt/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; vertical-align: 1px; }
+  .badge.ok { background: var(--lime); }
+  .badge.todo { background: var(--amber); }
+  .badge.wip { background: var(--orange); }
+  .footer-note { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 8.5pt; color: var(--mute); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ======================= COUVERTURE ======================= -->
+<section class="cover">
+  <div>
+    <div class="logo">oikos<b></b></div>
+  </div>
+  <div>
+    <p style="font:650 9pt/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:14px">Guide ultime · Projet Backend CPNV</p>
+    <h1>Des user stories<br>à la <span class="serif grad">version 1.0.</span></h1>
+    <p class="lede">Le compagnon du GitHub Project d'Oikos. Avant de commencer une story ou une tâche, lis sa section ici : objectif, fichiers, étapes, pièges, tests attendus et moment où c'est terminé.</p>
+    <div class="cover-tiles">
+      <div class="tile"><div class="k">User stories</div><div class="v num">13</div><div class="s">MVP, du compte à la projection</div></div>
+      <div class="tile"><div class="k">Tâches</div><div class="v num">13</div><div class="s">documentation, livraison, CI</div></div>
+      <div class="tile"><div class="k">Sprints</div><div class="v num">4</div><div class="s">du 4 nov. au 23 déc. 2026</div></div>
+      <div class="tile"><div class="k">Budget</div><div class="v num">32</div><div class="s">périodes (24 h), doc comprise</div></div>
+    </div>
+  </div>
+  <div class="meta"><span>Ruben ten Cate · SI-CA2a · Module 295</span><span>Version 1.0 · 18.11.2026</span></div>
+</section>
+
+<!-- ======================= SOMMAIRE ======================= -->
+<section class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#usage">1. Comment utiliser ce guide</a>
+      <ul>
+        <li><a href="#vocab">Le vocabulaire en 1 minute</a></li>
+        <li><a href="#board">Le tableau GitHub Project</a></li>
+        <li><a href="#git">Les branches Git</a></li>
+        <li><a href="#archi">L'architecture en une image</a></li>
+        <li><a href="#tests">Les tests et GitHub Actions</a></li>
+        <li><a href="#dod">« Terminé », pour tout</a></li>
+        <li><a href="#plan">Plan de charge</a></li>
+      </ul>
+    </li>
+    <li><a href="#overview">2. Vue d'ensemble du backlog</a></li>
+    <li><a href="#s1">3. Sprint 1 — Le projet est cadré</a>
+      <ul><li><a href="#t03">T-03 · GitHub Projects</a></li><li><a href="#t04">T-04 · MCD</a></li><li><a href="#t05">T-05 · Express + MySQL</a></li><li><a href="#t06">T-06 · Journal de travail</a></li><li><a href="#t11">T-11 · GitHub Actions</a></li></ul>
+    </li>
+    <li><a href="#s2">4. Sprint 2 — Se connecter, gérer ses catégories</a>
+      <ul><li><a href="#t13">T-13 · Finaliser et rendre le MLD</a></li><li><a href="#us01">US-01 · Créer un compte</a></li><li><a href="#us02">US-02 · Se connecter</a></li><li><a href="#us03">US-03 · Protéger mes données</a></li><li><a href="#us04">US-04 · Gérer mon profil</a></li><li><a href="#us05">US-05 · Gérer mes catégories</a></li><li><a href="#us06">US-06 · Supprimer une catégorie pleine</a></li></ul>
+    </li>
+    <li><a href="#s3">5. Sprint 3 — Charges et objectifs</a>
+      <ul><li><a href="#us07">US-07 · Gérer mes charges</a></li><li><a href="#us08">US-08 · Le vrai coût d'un mois</a></li><li><a href="#us09">US-09 · Les factures à venir</a></li><li><a href="#us10">US-10 · La règle des 50/30/20</a></li><li><a href="#us11">US-11 · Gérer mes objectifs</a></li></ul>
+    </li>
+    <li><a href="#s4">6. Sprint 4 — Complète, testée, livrée</a>
+      <ul><li><a href="#us12">US-12 · Quand pourrai-je acheter ?</a></li><li><a href="#us13">US-13 · Des erreurs claires</a></li><li><a href="#livraison">T-07 à T-12 · Livraison</a></li></ul>
+    </li>
+    <li><a href="#bonus">7. Bonus</a></li>
+    <li><a href="#annexes">8. Annexes</a>
+      <ul><li><a href="#conv">Conventions CPNV</a></li><li><a href="#http">Codes HTTP</a></li><li><a href="#cmd">Commandes utiles</a></li></ul>
+    </li>
+  </ol>
+</section>
+
+<!-- ======================= 1. USAGE ======================= -->
+<section class="part" id="usage">
+  <div class="part-head"><span class="k">Partie 1</span><h2>Comment utiliser <span class="serif">ce guide.</span></h2></div>
+  <p>Ce guide accompagne le <a href="https://github.com/users/Ruben-rtc/projects/1">GitHub Project Oikos</a>. Chaque user story et chaque tâche y a sa section : <strong>objectif, branche, fichiers, étapes, pièges, tests attendus</strong> et le moment où c'est <strong>terminé</strong>.</p>
+  <div class="box rule"><span class="t">Règle du module</span><p>« L'IA pourra être utilisée comme une aide […] mais ne doit en aucun cas écrire le code ou réfléchir à votre place. » Ce guide ne contient donc <strong>aucun code d'Oikos</strong> : seulement des étapes, des pistes, des liens vers la documentation et les cas de test à couvrir. Le code, c'est toi qui l'écris. Si une étape n'est pas claire, relis la doc proposée, puis demande.</p></div>
+
+  <h3 class="section-title" id="vocab">Le vocabulaire en 1 minute</h3>
+  <table>
+    <tr><th style="width:30%">Mot</th><th>Ce que ça veut dire chez nous</th></tr>
+    <tr><td><strong>User story (US)</strong></td><td>Un besoin vu par l'utilisateur : « En tant que…, je veux…, afin de… ». C'est une issue GitHub avec le label <code>user story</code>.</td></tr>
+    <tr><td><strong>Critères d'acceptation</strong></td><td>Ce qui doit être vrai pour dire que la story est finie. Chaque critère = au moins un test.</td></tr>
+    <tr><td><strong>Tâche (T)</strong></td><td>Un travail technique ou de documentation sans user story (MLD, Postman, release…). Label <code>tâche</code>.</td></tr>
+    <tr><td><strong>Sprint</strong></td><td>2 semaines de travail. Sur GitHub : un <strong>milestone</strong> et le champ <strong>Sprint</strong> du projet.</td></tr>
+    <tr><td><strong>Taille</strong></td><td><strong>S</strong> = moins d'1 période · <strong>M</strong> = 1 à 2 périodes · <strong>L</strong> = 3 périodes ou plus.</td></tr>
+    <tr><td><strong>PR (pull request)</strong></td><td>La demande pour fusionner ta branche dans <code>main</code>. La CI la vérifie avant la fusion.</td></tr>
+    <tr><td><strong>CI</strong></td><td>Intégration continue : GitHub Actions lance les tests à chaque push et affiche ✅ ou ❌.</td></tr>
+    <tr><td><strong>Route</strong></td><td>Une adresse de l'API + une méthode HTTP, par exemple <code>POST /auth/login</code>.</td></tr>
+  </table>
+
+  <h3 class="section-title" id="board">Le tableau GitHub Project</h3>
+  <p>Colonnes : <strong>Backlog → À faire → En cours → En test → Terminé</strong>.</p>
+  <ol>
+    <li><strong>Premier jour du sprint (sprint planning)</strong> : filtre le projet sur <code>sprint:@current</code>, déplace les issues du sprint de <em>Backlog</em> vers <em>À faire</em>. Si tout ne rentre pas dans 8 périodes, garde le MVP et repousse le reste.</li>
+    <li><strong>Tu commences</strong> une issue : crée sa branche et passe-la <em>En cours</em>.</li>
+    <li><strong>Tu ouvres la PR</strong> : passe l'issue <em>En test</em>. Tu lances la collection Postman, la CI tourne.</li>
+    <li><strong>La PR est fusionnée</strong> avec <code>Closes #numéro</code> : l'issue se ferme et passe <em>Terminé</em>.</li>
+    <li><strong>Dernier jour du sprint (revue)</strong> : ce qui n'est pas fini repart au sprint suivant. Note la revue dans le journal de travail.</li>
+  </ol>
+  <div class="box tip"><span class="t">À régler une fois</span><p>Dans le projet : <strong>⋯ › Workflows</strong>. Mets « Item closed » sur <strong>Terminé</strong> et « Item added to project » sur <strong>Backlog</strong>. Crée aussi la vue <strong>Board</strong> (« Tableau ») et une vue filtrée <code>sprint:@current</code>.</p></div>
+
+  <h3 class="section-title" id="git">Les branches Git</h3>
+  <p>Tu travailles seul : pas besoin de <code>develop</code>. <code>main</code> reste <strong>toujours vert</strong> (la CI passe), et chaque story ou tâche a <strong>sa branche</strong>.</p>
+<pre>main   ●──────────●───────────●────────────●──────────  tags : sprint-2, sprint-3, v1.0
+        \        ↗ PR  \      ↗ PR    \       ↗ PR
+         ●──●──●        ●──●──●        ●──●──●
+   feature/US01-inscription   feature/US05-categories   docs/T13-mld …</pre>
+  <table>
+    <tr><th>Branche</th><th>Pour quoi</th><th>Exemple</th></tr>
+    <tr><td><code>feature/USnn-…</code></td><td>Une user story</td><td><code>feature/US08-cout-mensuel</code></td></tr>
+    <tr><td><code>docs/Tnn-…</code></td><td>Documentation, MCD, MLD, Postman</td><td><code>docs/T13-mld</code></td></tr>
+    <tr><td><code>chore/Tnn-…</code></td><td>Configuration, installation</td><td><code>chore/T05-express-mysql</code></td></tr>
+    <tr><td><code>test/…</code></td><td>Tests seuls</td><td><code>test/US09-dates-limites</code></td></tr>
+    <tr><td><code>fix/&lt;issue&gt;-…</code></td><td>Correction d'un bug signalé</td><td><code>fix/42-arrondi-mensuel</code></td></tr>
+  </table>
+  <p><strong>Règle de nommage :</strong> <code>type/ID-description-courte</code>, en minuscules, sans accents ni espaces.</p>
+  <p><strong>Pourquoi une branche par story ?</strong> Seul sur le projet, une story = une unité de travail cohérente. La PR regroupe ses routes, ses tests et sa doc Postman, et ferme l'issue d'un coup.</p>
+  <h4>Avant d'ouvrir une PR, vérifie ces 4 points</h4>
+  <ol>
+    <li>Toutes les cases « C'est terminé quand » de la story sont cochées.</li>
+    <li><code>npm test</code> passe dans <code>backend/</code>, et le serveur démarre avec <code>npm run dev</code>.</li>
+    <li>Les requêtes Postman de la story passent (onglet <em>Test Results</em> tout vert).</li>
+    <li>La description de la PR contient <code>Closes #numéro</code>.</li>
+  </ol>
+<pre>git switch main
+git pull
+git switch -c feature/US05-categories
+# … travailler, commiter souvent …
+git add .
+git commit -m "US-05 : création et liste des catégories"
+git push -u origin feature/US05-categories
+# puis ouvrir la PR sur GitHub (ou : gh pr create --fill)</pre>
+  <p><strong>Fin de sprint</strong> : toutes les PR du sprint sont fusionnées, la CI est verte sur <code>main</code>, puis on marque la version :</p>
+<pre>git switch main
+git pull
+git tag sprint-2
+git push origin sprint-2</pre>
+
+  <h3 class="section-title" id="archi">L'architecture en une image</h3>
+<pre>Postman / frontend Vue
+        │  requête HTTP (JSON + token)
+        ▼
+┌───────────────┐   ┌──────────────────┐   ┌────────────────┐   ┌───────────────┐
+│ routes/       │──►│ middlewares/     │──►│ controllers/   │──►│ models/       │──► MySQL
+│ quelle URL ?  │   │ auth.js (JWT)    │   │ lit la requête │   │ requêtes SQL  │
+└───────────────┘   └──────────────────┘   │ répond en JSON │   │ WHERE user_id │
+                                           └───────┬────────┘   └───────────────┘
+                                                   │ appelle
+                                                   ▼
+                                           ┌────────────────┐
+                                           │ services/      │  calculs purs :
+                                           │ mensualisation │  ni Express, ni MySQL
+                                           │ echeances …    │  → testables avec node --test
+                                           └────────────────┘
+   toute erreur ─────────────────────────► middlewares/errorHandler.js → { "message": "…" }</pre>
+  <div class="box rule"><span class="t">Les 3 règles d'or</span>
+    <ul>
+      <li><strong>Les services ne connaissent ni Express ni MySQL.</strong> Ils reçoivent des nombres et des dates, ils renvoient des nombres et des dates. C'est ce qui les rend testables sans serveur.</li>
+      <li><strong>Seuls les models écrivent du SQL</strong>, et <strong>toujours avec l'utilisateur du token</strong> dans le <code>WHERE</code>. Un controller n'écrit jamais de SQL.</li>
+      <li><strong>Jamais de valeur collée dans une requête SQL</strong> : toujours des requêtes préparées avec <code>?</code> (sinon : injection SQL).</li>
+    </ul>
+  </div>
+
+  <h3 class="section-title" id="tests">Les tests et GitHub Actions</h3>
+  <div class="two">
+    <div class="box tip" style="margin:0"><span class="t">Tests unitaires · node --test</span><p>Ce qu'on teste : les <strong>services</strong> (calculs, dates) et la <strong>validation</strong>. Fichiers dans <code>backend/tests/unit/</code>, nom en <code>*.test.js</code>. Lancement : <code>npm test</code>.</p></div>
+    <div class="box tip" style="margin:0"><span class="t">Tests d'API · Postman / Newman</span><p>Ce qu'on teste : les <strong>routes</strong> (codes HTTP, réponses, sécurité). Collection exportée dans <code>postman/oikos.postman_collection.json</code>, avec la variable <code>{{baseUrl}}</code>.</p></div>
+  </div>
+  <p style="margin-top:10px">Un test suit toujours 3 étapes : <strong>préparer</strong> (les données d'entrée), <strong>agir</strong> (appeler la fonction ou la route), <strong>vérifier</strong> (le résultat attendu). Astuce : casse volontairement ton code une fois et regarde le test devenir rouge — c'est la preuve qu'il sert à quelque chose.</p>
+  <p><strong>GitHub Actions</strong> (<code>.github/workflows/ci.yml</code>) relance tout à chaque push : syntaxe + <code>npm test</code>, puis MySQL + serveur + Newman dès que la collection existe, puis le build du frontend. Détails et tableau « symptôme → cause » dans <code>docs/ci.md</code>.</p>
+
+  <h3 class="section-title" id="dod">« Terminé », pour tout</h3>
+  <div class="box done-box"><span class="t">Une story ou une tâche est terminée seulement si</span>
+    <ul class="check">
+      <li>tous ses critères d'acceptation sont vrais et cochés dans l'issue ;</li>
+      <li>chaque critère a son test (Postman pour les routes, unitaire pour les calculs) ;</li>
+      <li>la CI est verte sur la PR, puis sur <code>main</code> après la fusion ;</li>
+      <li>chaque fichier touché a son en-tête, chaque route et chaque calcul son commentaire ;</li>
+      <li>aucun secret dans le code (tout est dans <code>.env</code>, qui n'est pas versionné) ;</li>
+      <li>le journal de travail est à jour.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-title" id="plan">Plan de charge</h3>
+  <p>32 périodes en tout, soit <strong>8 par sprint</strong>. Les tailles servent à vérifier que le sprint tient dans ce budget.</p>
+  <table>
+    <tr><th>Sprint</th><th>Dates</th><th>But</th><th>Livrable</th></tr>
+    <tr><td>1</td><td class="num">4 – 13 nov.</td><td>Le projet est cadré et l'environnement fonctionne</td><td>Cahier des charges <span class="badge ok">rendu</span> · MCD 13.11 · lien GitHub</td></tr>
+    <tr><td>2</td><td class="num">16 – 27 nov.</td><td>On peut se connecter et gérer ses catégories</td><td><strong>MLD 20.11</strong></td></tr>
+    <tr><td>3</td><td class="num">30 nov. – 11 déc.</td><td>On peut gérer ses charges et ses objectifs</td><td>—</td></tr>
+    <tr><td>4</td><td class="num">14 – 23 déc.</td><td>L'API est complète, testée et livrée</td><td><strong>Release v1.0 · 23.12</strong></td></tr>
+  </table>
+  <div class="box warn"><span class="t">Le principal risque : le temps</span><p>Le MVP passe avant tout bonus. La projection (US-12) est la story la plus complexe : commence-la dès que les objectifs (US-11) existent, sans attendre le dernier jour.</p></div>
+</section>
+
+<!-- ======================= 2. VUE D'ENSEMBLE ======================= -->
+<section class="part" id="overview">
+  <div class="part-head"><span class="k">Partie 2</span><h2>Vue d'ensemble <span class="serif">du backlog.</span></h2></div>
+  <table>
+    <tr><th style="width:13%">ID</th><th>Titre</th><th style="width:28%">Branche</th><th style="width:7%">Taille</th><th style="width:9%">Issue</th></tr>
+    <tr><td colspan="5"><strong>Sprint 1 — Le projet est cadré</strong></td></tr>
+    <tr><td>T-01 · T-02</td><td>Cahier des charges · dépôt et arborescence</td><td>—</td><td>—</td><td><span class="badge ok">fait</span></td></tr>
+    <tr><td>T-03</td><td>GitHub Projects (vues, automatismes)</td><td>—</td><td>S</td><td class="num">#3</td></tr>
+    <tr><td>T-04</td><td>MCD, rendu sur Teams (13.11)</td><td><code>docs/T04-mcd</code></td><td>M</td><td class="num">#4</td></tr>
+    <tr><td>T-05</td><td>Connecter Express à MySQL</td><td><code>chore/T05-express-mysql</code></td><td>M</td><td class="num">#5</td></tr>
+    <tr><td>T-06</td><td>Journal de travail (chaque semaine)</td><td>—</td><td>S</td><td class="num">#6</td></tr>
+    <tr><td>T-11</td><td>GitHub Actions</td><td>—</td><td>S</td><td class="num">#24</td></tr>
+    <tr><td colspan="5"><strong>Sprint 2 — Se connecter et gérer ses catégories</strong></td></tr>
+    <tr><td>T-13</td><td>Finaliser et rendre le MLD (20.11)</td><td><code>docs/T13-mld</code></td><td>M</td><td class="num">#32</td></tr>
+    <tr><td>US-01</td><td>Créer un compte</td><td><code>feature/US01-inscription</code></td><td>M</td><td class="num">#7</td></tr>
+    <tr><td>US-02</td><td>Se connecter</td><td><code>feature/US02-connexion</code></td><td>S</td><td class="num">#8</td></tr>
+    <tr><td>US-03</td><td>Protéger mes données</td><td><code>feature/US03-protection</code></td><td>M</td><td class="num">#9</td></tr>
+    <tr><td>US-04</td><td>Gérer mon profil</td><td><code>feature/US04-profil</code></td><td>M</td><td class="num">#10</td></tr>
+    <tr><td>US-05</td><td>Gérer mes catégories</td><td><code>feature/US05-categories</code></td><td>M</td><td class="num">#11</td></tr>
+    <tr><td>US-06</td><td>Supprimer une catégorie qui contient des charges</td><td><code>feature/US06-suppression-categorie</code></td><td>S</td><td class="num">#12</td></tr>
+    <tr><td colspan="5"><strong>Sprint 3 — Gérer ses charges et ses objectifs</strong></td></tr>
+    <tr><td>US-07</td><td>Gérer mes charges</td><td><code>feature/US07-charges</code></td><td>M</td><td class="num">#13</td></tr>
+    <tr><td>US-08</td><td>Connaître le vrai coût d'un mois</td><td><code>feature/US08-cout-mensuel</code></td><td>M</td><td class="num">#14</td></tr>
+    <tr><td>US-09</td><td>Voir les factures à venir</td><td><code>feature/US09-echeances</code></td><td>L</td><td class="num">#15</td></tr>
+    <tr><td>US-10</td><td>Comparer mon budget au 50/30/20</td><td><code>feature/US10-repartition</code></td><td>M</td><td class="num">#16</td></tr>
+    <tr><td>US-11</td><td>Gérer mes objectifs</td><td><code>feature/US11-objectifs</code></td><td>M</td><td class="num">#17</td></tr>
+    <tr><td colspan="5"><strong>Sprint 4 — Complète, testée, livrée</strong></td></tr>
+    <tr><td>US-12</td><td>Savoir quand je pourrai acheter</td><td><code>feature/US12-projection</code></td><td>L</td><td class="num">#18</td></tr>
+    <tr><td>US-13</td><td>Recevoir des erreurs claires</td><td><code>feature/US13-erreurs</code></td><td>M</td><td class="num">#19</td></tr>
+    <tr><td>T-07 · T-08</td><td>Collection Postman complète · documentation publiée</td><td><code>docs/T07-postman</code></td><td>L</td><td class="num">#20 · #21</td></tr>
+    <tr><td>T-09 · T-10</td><td>En-têtes et commentaires · README</td><td><code>docs/T09-entetes</code></td><td>M</td><td class="num">#22 · #23</td></tr>
+    <tr><td>T-12</td><td>Release v1.0 (23.12)</td><td>—</td><td>S</td><td class="num">#25</td></tr>
+    <tr><td colspan="5"><strong>Bonus</strong> — seulement quand le MVP est terminé et testé</td></tr>
+    <tr><td>B-01 … B-06</td><td>Tableau de bord Vue, graphiques, Sankey, placements, import CSV, simulateur</td><td><code>feature/B0n-…</code></td><td>—</td><td class="num">#26 – #31</td></tr>
+  </table>
+</section>
+
+<!-- ======================= 3. SPRINT 1 ======================= -->
+<section class="part" id="s1">
+  <div class="part-head"><span class="k">Partie 3 · 4 – 13 novembre</span><h2>Sprint 1 — Le projet <span class="serif">est cadré.</span></h2></div>
+  <div class="goal"><strong>But du sprint :</strong> le projet est cadré, l'environnement fonctionne : cahier des charges, MCD, dépôt GitHub et GitHub Projects, projet Express connecté à MySQL.</div>
+  <div class="box warn"><span class="t">État au 18.11</span><p>Le sprint 1 est terminé sur le calendrier. Ce qui reste ouvert (T-03, T-05, T-06, T-11) passe au sprint 2 lors du sprint planning. Si le MCD a bien été rendu sur Teams, ferme l'issue #4.</p></div>
+
+  <div class="us" id="t03"><div class="us-head task-only"><span class="pill t">T-03</span><h3>Mettre en place GitHub Projects</h3><span class="issue">#3</span></div></div>
+  <div class="meta-row"><span><b>Taille</b> S</span><span><b>Statut</b> en cours</span></div>
+  <p><strong>Objectif.</strong> Le projet existe (colonnes, sprints, labels, milestones, 31 issues). Il reste ce que l'API GitHub ne sait pas faire.</p>
+  <h4>Comment faire</h4>
+  <ol><li>Crée la vue <strong>Board</strong>, nomme-la « Tableau ».</li><li>Duplique-la et filtre sur <code>sprint:@current</code> (« Sprint en cours »).</li><li>Règle les <strong>Workflows</strong> (voir partie 1).</li></ol>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li>les 3 vues existent ;</li><li>fermer une issue la fait passer en <em>Terminé</em> toute seule.</li></ul></div>
+
+  <div class="us" id="t04"><div class="us-head task-only"><span class="pill t">T-04</span><h3>Dessiner le MCD et le rendre sur Teams (13.11)</h3><span class="issue">#4</span></div></div>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Fichiers</b> <code>docs/mcd/oikos-mcd.excalidraw</code>, <code>docs/mcd/oikos-mcd.pdf</code></span></div>
+  <p>Le MCD v1.0 est dans le dépôt (4 entités, 3 associations, cartouche) et ses décisions sont résumées dans l'issue #4. Les conventions sont dans <code>docs/conventions/</code>.</p>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check done"><li>le PDF est dans le dépôt ;</li></ul><ul class="check"><li>il est rendu sur Teams → ferme l'issue #4.</li></ul></div>
+
+  <div class="us" id="t05"><div class="us-head task-only"><span class="pill t">T-05</span><h3>Connecter le projet Express à MySQL</h3><span class="issue">#5</span></div></div>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Branche</b> <code>chore/T05-express-mysql</code></span><span><b>Fichiers</b> <code>backend/server.js</code>, <code>src/app.js</code>, <code>src/config/db.js</code>, <code>.env</code></span></div>
+  <p><strong>Objectif.</strong> Que <code>npm run dev</code> démarre un serveur qui répond, et que ce serveur arrive à parler à ta base MySQL. Tout le reste du projet repose là-dessus.</p>
+  <h4>Comment faire</h4>
+  <ol>
+    <li>Copie <code>.env.example</code> en <code>.env</code> et remplis tes identifiants MySQL locaux.</li>
+    <li><code>server.js</code> : charge le <code>.env</code> (dotenv) <strong>avant</strong> tout le reste, importe l'app, écoute sur <code>PORT</code>.</li>
+    <li><code>app.js</code> : crée l'app Express, active la lecture du JSON, monte les routes (même vides au début), exporte l'app.</li>
+    <li><code>config/db.js</code> : crée un <strong>pool</strong> de connexions mysql2 (version <em>promise</em>) à partir des variables d'environnement.</li>
+    <li>Ajoute une petite route de santé (par exemple <code>GET /</code>) qui fait une requête <code>SELECT 1</code> et répond « ok ».</li>
+  </ol>
+  <div class="box warn"><span class="t">Pièges</span><ul>
+    <li><code>process.env.PORT</code> est <code>undefined</code> ? dotenv est chargé trop tard, ou le <code>.env</code> n'est pas dans <code>backend/</code>.</li>
+    <li>« ER_ACCESS_DENIED » : mauvais utilisateur ou mot de passe. « ECONNREFUSED » : MySQL n'est pas démarré.</li>
+    <li>mysql2 renvoie les colonnes <code>DECIMAL</code> sous forme de <strong>texte</strong> par défaut. Retiens-le pour le sprint 3 (option <code>decimalNumbers</code> du pool, ou conversion).</li>
+  </ul></div>
+  <div class="box docs"><span class="t">Doc à lire</span><p>Express : <a href="https://expressjs.com/fr/starter/hello-world.html">Hello world</a> · mysql2 : <a href="https://sidorares.github.io/node-mysql2/docs">Pool et promise</a> · dotenv : <a href="https://www.npmjs.com/package/dotenv">README</a></p></div>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li><code>npm run dev</code> démarre sans erreur ;</li><li>la route de santé répond « ok » dans Postman ;</li><li>arrêter MySQL fait échouer la route avec un message clair, sans faire planter le serveur.</li></ul></div>
+  <p class="pr"><b>PR :</b> <code>chore/T05-express-mysql → main</code>, avec <code>Closes #5</code>.</p>
+
+  <div class="us" id="t06"><div class="us-head task-only"><span class="pill t">T-06</span><h3>Tenir le journal de travail</h3><span class="issue">#6</span></div></div>
+  <p>Chaque séance : date, durée, ce qui est fait, problèmes, décisions (<code>docs/journal-de-travail.md</code>). Chaque fin de sprint : la revue (fait, reporté). <strong>Note-y les décisions</strong> déjà prises : 2 types de catégorie au lieu de 3, fréquence en nombre de mois, suppression de « payer », ajout de prénom / nom / date de naissance.</p>
+
+  <div class="us" id="t11"><div class="us-head task-only"><span class="pill t">T-11</span><h3>GitHub Actions</h3><span class="issue">#24</span></div></div>
+  <p>Le workflow tourne et il est vert. Il reste à le <strong>nourrir</strong> au fil des sprints : un test unitaire par calcul (US-08, 09, 10, 12), la collection Postman exportée (T-07), et un <code>schema.sql</code> autonome (T-13).</p>
+</section>
+
+<!-- ======================= 4. SPRINT 2 ======================= -->
+<section class="part" id="s2">
+  <div class="part-head"><span class="k">Partie 4 · 16 – 27 novembre</span><h2>Sprint 2 — Se connecter, <span class="serif">gérer ses catégories.</span></h2></div>
+  <div class="goal"><strong>But du sprint :</strong> MLD rendu, tables créées, inscription et connexion (JWT), routes protégées, CRUD du profil et des catégories.</div>
+
+  <!-- T-13 -->
+  <div class="us" id="t13"><div class="us-head task-only"><span class="pill t">T-13</span><h3>Finaliser et rendre le MLD (20.11)</h3><span class="issue">#32</span></div></div>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Branche</b> <code>docs/T13-mld</code></span><span><b>Fichiers</b> <code>docs/mld/oikos-mld.sql</code>, <code>backend/database/schema.sql</code>, PDF du schéma</span></div>
+  <p><strong>Objectif.</strong> Traduire le MCD v1.0 en tables selon les 5 règles du cours, puis rendre le <strong>schéma relationnel en PDF</strong> (MySQL Workbench) avec son cartouche.</p>
+  <h4>Ce qui est déjà juste dans ton script</h4>
+  <ul class="check done"><li>Les 4 tables, <code>id</code> en première colonne, auto-incrémenté, clé primaire.</li><li>Les 3 clés étrangères (<code>categories.user_id</code>, <code>expenses.category_id</code>, <code>goals.user_id</code>), en <code>NOT NULL</code>, avec <code>ON DELETE CASCADE</code>.</li><li>L'ordre de création des tables.</li></ul>
+  <h4>Ce qu'il reste à faire</h4>
+  <ul class="check">
+    <li>Colonnes oubliées : <code>name</code> dans <code>categories</code>, <code>label</code> dans <code>expenses</code>.</li>
+    <li>Index <code>UniqueUser</code> (e-mail), <code>UniqueCategory</code>, <code>UniqueExpense</code> : sur quel <strong>couple</strong> de colonnes ? (même raisonnement que <code>UniqueGoal</code>).</li>
+    <li><code>CHECK</code> : type limité à <code>need</code> / <code>want</code>, montant &gt; 0, fréquence dans 1, 3, 6, 12, épargne mensuelle ≥ 0.</li>
+    <li>Décider les <code>NOT NULL</code> de <code>users</code> (prénom, nom, date de naissance, revenus) — en accord avec US-01.</li>
+    <li><code>CHARACTER SET utf8mb4</code> sur la base, en-tête en commentaires <code>--</code>.</li>
+    <li>Copier le script final dans <code>backend/database/schema.sql</code> (c'est lui que la CI exécute).</li>
+    <li>Workbench : <em>Database › Reverse Engineer</em>, ajouter le cartouche (projet, titre, auteur, version, <strong>MCD source v1.0</strong>), exporter en PDF.</li>
+  </ul>
+  <div class="box tip"><span class="t">Tester ton script</span><p>Exécute-le deux fois de suite : il doit passer les deux fois (grâce au <code>DROP DATABASE IF EXISTS</code>). Puis essaie d'insérer une ligne interdite (type « autre », fréquence 2, montant −5) : MySQL doit la refuser.</p></div>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li>le script tourne sans erreur et la CI est verte ;</li><li>les lignes interdites sont refusées ;</li><li>le PDF avec cartouche est rendu sur Teams le 20.11.</li></ul></div>
+
+  <!-- US-01 -->
+  <div class="us" id="us01"><div class="us-head"><span class="pill">US-01</span><h3>Créer un compte</h3><span class="issue">#7</span></div></div>
+  <p class="story">En tant que <b>visiteur</b>, je veux créer un compte avec mon e-mail et un mot de passe <b>afin de</b> garder mes données de budget privées.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> T-05, T-13</span><span><b>Branche</b> <code>feature/US01-inscription</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>POST /auth/register</code> valide → <strong>201</strong> et l'utilisateur créé, <strong>sans</strong> le mot de passe.</li><li>Mot de passe enregistré <strong>haché</strong> (bcrypt), jamais en clair.</li><li>E-mail déjà utilisé → <strong>409</strong> avec un message clair.</li><li>E-mail invalide, mot de passe &lt; 8 caractères ou champ manquant → <strong>400</strong> avec un message qui dit quoi corriger.</li></ul>
+  <p><strong>Fichiers :</strong> <code>routes/authRoutes.js</code>, <code>controllers/authController.js</code>, <code>models/userModel.js</code>, <code>utils/validation.js</code>, <code>tests/unit/validation.test.js</code></p>
+  <h4>Comment faire</h4>
+  <ol>
+    <li>Écris les fonctions de validation dans <code>utils/validation.js</code> : ce sont des fonctions <strong>pures</strong> (une valeur en entrée, vrai/faux ou un message en sortie). Teste-les tout de suite avec <code>node --test</code>.</li>
+    <li>Le model : une fonction qui insère un utilisateur et une qui cherche par e-mail (requêtes préparées).</li>
+    <li>Le controller : valider → hacher le mot de passe → insérer → répondre 201 avec l'utilisateur <strong>sans</strong> mot de passe.</li>
+    <li>Brancher la route dans <code>authRoutes.js</code>, puis le routeur dans <code>app.js</code>.</li>
+  </ol>
+  <div class="box warn"><span class="t">Pièges</span><ul>
+    <li>Ne réponds jamais avec l'objet tel qu'il sort de la base : retire explicitement le mot de passe.</li>
+    <li>L'e-mail en double : plutôt que de chercher d'abord puis insérer, tu peux laisser l'index <code>UniqueUser</code> refuser et reconnaître le code d'erreur MySQL <code>ER_DUP_ENTRY</code> → 409.</li>
+    <li>Ton choix sur les <code>NOT NULL</code> du MLD décide si l'inscription demande aussi prénom, nom et revenus.</li>
+  </ul></div>
+  <div class="box docs"><span class="t">Doc à lire</span><p><a href="https://www.npmjs.com/package/bcrypt">bcrypt</a> (hash, compare, « salt rounds ») · <a href="https://expressjs.com/fr/guide/routing.html">Routage Express</a> · <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Status">Codes HTTP (MDN)</a></p></div>
+  <h4>Tests à écrire</h4>
+  <table><tr><th>Type</th><th>Entrée</th><th>Attendu</th></tr>
+    <tr><td>Unitaire</td><td><code>"ruben@exemple.ch"</code> / <code>"pas-un-email"</code></td><td>valide / invalide</td></tr>
+    <tr><td>Unitaire</td><td>mot de passe de 7 / 8 caractères</td><td>refusé / accepté</td></tr>
+    <tr><td>Postman</td><td>inscription correcte</td><td>201, pas de champ <code>password</code> dans la réponse</td></tr>
+    <tr><td>Postman</td><td>même e-mail une 2e fois</td><td>409</td></tr>
+    <tr><td>Postman</td><td>sans mot de passe</td><td>400 + message</td></tr></table>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li>les 4 critères sont vrais et testés ;</li><li>dans MySQL, la colonne <code>password</code> contient un hash (<code>$2b$…</code>), jamais le mot de passe.</li></ul></div>
+  <p class="pr"><b>PR :</b> <code>feature/US01-inscription → main</code>, avec <code>Closes #7</code>.</p>
+
+  <!-- US-02 -->
+  <div class="us" id="us02"><div class="us-head"><span class="pill">US-02</span><h3>Se connecter</h3><span class="issue">#8</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux me connecter <b>afin d'</b>obtenir un accès sécurisé à mes données.</p>
+  <div class="meta-row"><span><b>Taille</b> S</span><span><b>Après</b> US-01</span><span><b>Branche</b> <code>feature/US02-connexion</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>POST /auth/login</code> correct → <strong>200</strong> et un <strong>token JWT</strong> qui expire après 1 h.</li><li>E-mail inconnu ou mauvais mot de passe → <strong>401</strong> avec le <strong>même</strong> message.</li><li>Champ manquant → <strong>400</strong>.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Chercher l'utilisateur par e-mail.</li><li>Comparer le mot de passe reçu avec le hash (fonction de comparaison de bcrypt — jamais une égalité de textes).</li><li>Signer un token qui contient <strong>seulement l'id</strong> de l'utilisateur, avec <code>JWT_SECRET</code> et <code>JWT_EXPIRES_IN</code> du <code>.env</code>.</li></ol>
+  <div class="box warn"><span class="t">Pièges</span><ul><li>Deux messages différents (« e-mail inconnu » / « mauvais mot de passe ») permettent de deviner quels e-mails ont un compte. Un seul message pour les deux.</li><li>Ne mets jamais le mot de passe ni d'information sensible dans le token : son contenu est lisible par tous (il est signé, pas chiffré).</li></ul></div>
+  <div class="box tip"><span class="t">Postman</span><p>Dans l'onglet <em>Scripts › Post-response</em> de la requête de login, enregistre le token dans une variable de collection. Toutes les autres requêtes l'utiliseront dans <em>Authorization › Bearer Token</em> : <code>{{token}}</code>.</p></div>
+  <div class="box docs"><span class="t">Doc à lire</span><p><a href="https://www.npmjs.com/package/jsonwebtoken">jsonwebtoken</a> (sign, verify, expiresIn) · <a href="https://jwt.io/introduction">Introduction aux JWT</a> · <a href="https://learning.postman.com/docs/sending-requests/variables/variables/">Variables Postman</a></p></div>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li>les 3 critères sont testés dans Postman ;</li><li>le token collé sur jwt.io ne montre que l'id et les dates.</li></ul></div>
+  <p class="pr"><b>PR :</b> <code>feature/US02-connexion → main</code>, avec <code>Closes #8</code>.</p>
+
+  <!-- US-03 -->
+  <div class="us" id="us03"><div class="us-head"><span class="pill">US-03</span><h3>Protéger mes données</h3><span class="issue">#9</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux que personne d'autre ne puisse lire ou modifier mes données <b>afin de</b> garder mon budget confidentiel.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-02</span><span><b>Branche</b> <code>feature/US03-protection</code></span><span><b>Fichier</b> <code>middlewares/auth.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li>Toutes les routes sauf <code>/auth/*</code> → <strong>401</strong> sans token, avec un token invalide ou expiré.</li><li>Chaque requête ne lit et ne modifie que les données de l'utilisateur du token.</li><li>La ressource d'un autre utilisateur → <strong>404</strong>, sans révéler qu'elle existe.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Le middleware lit l'en-tête <code>Authorization</code>, vérifie qu'il commence par <code>Bearer </code>, vérifie le token, puis place l'id de l'utilisateur sur la requête et appelle <code>next()</code>.</li><li>Applique-le à chaque routeur protégé (une ligne par routeur, ou une fois dans <code>app.js</code> après les routes d'auth).</li><li>Dans <strong>chaque</strong> fonction de model : ajoute l'utilisateur dans le <code>WHERE</code>.</li></ol>
+  <div class="box rule"><span class="t">Pourquoi 404 et pas 403 ?</span><p>403 dirait « ça existe, mais ce n'est pas à toi » : on apprendrait qu'il y a une catégorie n° 12. Avec 404, pour l'utilisateur B, la catégorie de A n'existe tout simplement pas.</p></div>
+  <h4>Tests à écrire (Postman, avec 2 comptes A et B)</h4>
+  <table><tr><th>Scénario</th><th>Attendu</th></tr><tr><td><code>GET /categories</code> sans token</td><td>401</td></tr><tr><td>avec un token modifié d'un caractère</td><td>401</td></tr><tr><td>B lit la catégorie créée par A</td><td>404</td></tr><tr><td>B modifie ou supprime la catégorie de A</td><td>404, et la catégorie de A est intacte</td></tr></table>
+  <div class="box done-box"><span class="t">C'est terminé quand</span><ul class="check"><li>les 4 scénarios passent ;</li><li>il n'existe plus une seule requête SQL de lecture ou d'écriture sans l'utilisateur dans le <code>WHERE</code>.</li></ul></div>
+  <p class="pr"><b>PR :</b> <code>feature/US03-protection → main</code>, avec <code>Closes #9</code>.</p>
+
+  <!-- US-04 -->
+  <div class="us" id="us04"><div class="us-head"><span class="pill">US-04</span><h3>Gérer mon profil</h3><span class="issue">#10</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux consulter et modifier mon profil et mes revenus <b>afin que</b> les calculs de budget et de projection soient justes.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-03</span><span><b>Branche</b> <code>feature/US04-profil</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>GET /users/me</code> renvoie e-mail, prénom, nom, date de naissance, revenu net mensuel, revenu brut annuel — <strong>sans</strong> le mot de passe.</li><li><code>PUT /users/me</code> modifie ces informations ; revenu négatif ou non numérique, date de naissance invalide ou future → <strong>400</strong>.</li><li><code>DELETE /users/me</code> supprime le compte <strong>et toutes ses données</strong>.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>L'id vient <strong>du token</strong>, jamais de l'URL ou du corps : c'est tout l'intérêt de <code>/me</code>.</li><li>Réutilise les fonctions de validation de US-01 et ajoute celles des revenus et de la date.</li><li>La suppression en cascade est déjà dans le MLD : une seule requête <code>DELETE</code> suffit.</li></ol>
+  <div class="box warn"><span class="t">Piège des dates</span><p><code>new Date("2026-02-31")</code> ne renvoie pas d'erreur en JavaScript : selon la façon dont on la construit, la date « déborde » au mois suivant. Pour valider une date, vérifie que l'année, le mois et le jour obtenus sont <strong>exactement</strong> ceux reçus. Tu réutiliseras cette fonction en US-07.</p></div>
+  <h4>Tests à écrire</h4>
+  <table><tr><th>Type</th><th>Entrée</th><th>Attendu</th></tr><tr><td>Unitaire</td><td><code>2026-02-29</code> · <code>2028-02-29</code> · <code>2026-04-31</code></td><td>invalide · valide · invalide</td></tr><tr><td>Unitaire</td><td>date de naissance demain</td><td>invalide</td></tr><tr><td>Postman</td><td><code>PUT</code> avec revenu −100</td><td>400</td></tr><tr><td>Postman</td><td><code>DELETE /users/me</code> puis login</td><td>401, et plus aucune catégorie de cet utilisateur en base</td></tr></table>
+  <p class="pr"><b>PR :</b> <code>feature/US04-profil → main</code>, avec <code>Closes #10</code>.</p>
+
+  <!-- US-05 -->
+  <div class="us" id="us05"><div class="us-head"><span class="pill">US-05</span><h3>Gérer mes catégories</h3><span class="issue">#11</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux créer, lister, modifier et supprimer mes catégories <b>afin de</b> classer mes charges en besoins ou en envies.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-03</span><span><b>Branche</b> <code>feature/US05-categories</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>POST /categories</code> avec un nom et un type valide (<strong>besoin</strong> ou <strong>envie</strong>) → <strong>201</strong> ; autre type → <strong>400</strong>.</li><li><code>GET /categories</code> ne liste que <strong>mes</strong> catégories ; <code>GET /categories/:id</code> → <strong>404</strong> si inexistante ou pas à moi.</li><li><code>PUT /categories/:id</code> modifie le nom ou le type.</li><li><code>DELETE /categories/:id</code> sur une catégorie <strong>vide</strong> → <strong>200</strong> (ou 204).</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Décide comment l'API nomme les types : les valeurs de la base (<code>need</code> / <code>want</code>) ou les mots français. Écris-le dans la description Postman et garde-le partout.</li><li>Un CRUD = 5 routes, 5 fonctions de controller, 5 fonctions de model. Commence par <code>POST</code> et <code>GET</code> (liste), teste-les, puis le reste.</li><li><code>:id</code> arrive en texte dans <code>req.params</code> : un id qui n'est pas un nombre → 400 ou 404, mais jamais une erreur 500.</li><li>Nom déjà pris <strong>pour cet utilisateur</strong> : l'index <code>UniqueCategory</code> refuse → réponds <strong>409</strong>.</li></ol>
+  <div class="box tip"><span class="t">Savoir si une modification a touché une ligne</span><p>Après un <code>UPDATE</code> ou un <code>DELETE</code>, mysql2 renvoie <code>affectedRows</code>. Si c'est 0, la catégorie n'existe pas pour cet utilisateur → 404. Pas besoin d'un <code>SELECT</code> avant.</p></div>
+  <div class="box docs"><span class="t">Doc à lire</span><p><a href="https://expressjs.com/fr/api.html#req.params">req.params et req.body</a> · <a href="https://sidorares.github.io/node-mysql2/docs/examples/queries/prepared-statements">Requêtes préparées mysql2</a></p></div>
+  <p class="pr"><b>PR :</b> <code>feature/US05-categories → main</code>, avec <code>Closes #11</code>.</p>
+
+  <!-- US-06 -->
+  <div class="us" id="us06"><div class="us-head"><span class="pill">US-06</span><h3>Supprimer une catégorie qui contient des charges</h3><span class="issue">#12</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux pouvoir supprimer une catégorie même si elle contient des charges, en étant prévenu, <b>afin de</b> réorganiser mon budget sans tout supprimer à la main.</p>
+  <div class="meta-row"><span><b>Taille</b> S</span><span><b>Après</b> US-05 (et US-07 pour le tester avec de vraies charges)</span><span><b>Branche</b> <code>feature/US06-suppression-categorie</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>GET /categories/:id</code> indique le <strong>nombre de charges</strong> (pour afficher l'alerte avant).</li><li><code>DELETE /categories/:id</code> supprime la catégorie <strong>et ses charges</strong>, et dit combien de charges ont été supprimées.</li><li>La doc Postman de la route prévient que les charges partent avec.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Le nombre de charges : une requête qui <strong>compte</strong> les lignes de <code>expenses</code> de cette catégorie (fonction d'agrégation SQL).</li><li>Pour la suppression : compte d'abord, supprime ensuite (la cascade fait le reste), renvoie le nombre compté.</li></ol>
+  <div class="box tip"><span class="t">Astuce planning</span><p>Cette story se teste vraiment quand les charges existent. Code-la au sprint 2, termine ses tests Postman au début du sprint 3.</p></div>
+  <p class="pr"><b>PR :</b> <code>feature/US06-suppression-categorie → main</code>, avec <code>Closes #12</code>.</p>
+</section>
+
+<!-- ======================= 5. SPRINT 3 ======================= -->
+<section class="part" id="s3">
+  <div class="part-head"><span class="k">Partie 5 · 30 novembre – 11 décembre</span><h2>Sprint 3 — Charges <span class="serif">et objectifs.</span></h2></div>
+  <div class="goal"><strong>But du sprint :</strong> CRUD des charges et des objectifs, coût mensuel, factures à venir, répartition 50/30/20. C'est le sprint des <strong>premiers calculs</strong> : les tests unitaires deviennent centraux.</div>
+  <div class="box warn"><span class="t">Piège commun à tout le sprint : les nombres décimaux</span><ul><li>mysql2 renvoie les <code>DECIMAL</code> en <strong>texte</strong> (<code>"240.00"</code>). Additionner du texte colle les chaînes au lieu de les additionner. Convertis, ou active l'option du pool.</li><li><code>0.1 + 0.2</code> ne vaut pas exactement <code>0.3</code> en JavaScript. Calcule avec toute la précision, et n'arrondis à 2 décimales <strong>qu'à la fin</strong>, pour l'affichage. (Une autre méthode : tout calculer en centimes entiers.)</li></ul></div>
+
+  <!-- US-07 -->
+  <div class="us" id="us07"><div class="us-head"><span class="pill">US-07</span><h3>Gérer mes charges</h3><span class="issue">#13</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux enregistrer mes dépenses récurrentes (loyer, assurance maladie, Serafe…) avec leur montant, leur fréquence et leur date <b>afin d'</b>avoir tout mon budget au même endroit.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-05</span><span><b>Branche</b> <code>feature/US07-charges</code></span><span><b>Route</b> <code>/charges</code> → table <code>expenses</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>POST /charges</code> : libellé, montant positif, fréquence en mois (<strong>1, 3, 6 ou 12</strong>), date de référence, catégorie <strong>qui m'appartient</strong> → <strong>201</strong>.</li><li>Montant négatif, fréquence autre que 1/3/6/12, date invalide (31.02) → <strong>400</strong> ; catégorie pas à moi → <strong>404</strong>.</li><li><code>GET</code>, <code>PUT</code>, <code>DELETE</code> ne touchent que <strong>mes</strong> charges.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>La table <code>expenses</code> n'a pas de <code>user_id</code> : une charge appartient à l'utilisateur <strong>à travers</strong> sa catégorie. Pour filtrer, il faut donc une <strong>jointure</strong> entre <code>expenses</code> et <code>categories</code>.</li><li>À la création et à la modification, vérifie d'abord que la catégorie reçue est bien à l'utilisateur.</li><li>Réutilise la validation de date de US-04.</li></ol>
+  <div class="box docs"><span class="t">Doc à lire</span><p><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html">JOIN (MySQL)</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/delete.html">DELETE multi-tables</a></p></div>
+  <p class="pr"><b>PR :</b> <code>feature/US07-charges → main</code>, avec <code>Closes #13</code>.</p>
+
+  <!-- US-08 -->
+  <div class="us" id="us08"><div class="us-head"><span class="pill">US-08</span><h3>Connaître le vrai coût d'un mois</h3><span class="issue">#14</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux voir chaque charge ramenée à son coût mensuel et le total du mois <b>afin de</b> savoir combien me coûte réellement un mois.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-07</span><span><b>Branche</b> <code>feature/US08-cout-mensuel</code></span><span><b>Fichiers</b> <code>services/mensualisation.js</code>, <code>tests/unit/mensualisation.test.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>GET /charges/mensuel</code> : coût mensuel de chaque charge = montant ÷ nombre de mois.</li><li>Total mensuel et total par type (besoins, envies).</li><li>Arrondi à 2 décimales, total calculé <strong>avant</strong> l'arrondi.</li><li>Sans charge : total 0, pas d'erreur.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li><strong>Commence par le service et ses tests</strong>, sans serveur : une fonction pour une charge, une pour le total, une pour le total par type.</li><li>Le controller récupère les charges (avec le type de leur catégorie) puis appelle le service.</li><li>Déclare <code>/charges/mensuel</code> <strong>avant</strong> <code>/charges/:id</code> dans le routeur, sinon Express croit que « mensuel » est un id.</li></ol>
+  <h4>Tests unitaires à écrire</h4>
+  <table><tr><th>Entrée</th><th>Attendu</th></tr><tr><td>240.00 tous les 3 mois</td><td class="num">80.00</td></tr><tr><td>600.00 tous les 6 mois</td><td class="num">100.00</td></tr><tr><td>335.00 tous les 12 mois</td><td class="num">27.92</td></tr><tr><td>3 charges dont 2 de 0.10 et 0.20</td><td>total juste au centime (pas 0.30000000000000004)</td></tr><tr><td>liste vide</td><td>total 0</td></tr></table>
+  <p class="pr"><b>PR :</b> <code>feature/US08-cout-mensuel → main</code>, avec <code>Closes #14</code>.</p>
+
+  <!-- US-09 -->
+  <div class="us" id="us09"><div class="us-head"><span class="pill">US-09</span><h3>Voir les factures à venir</h3><span class="issue">#15</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux voir les factures qui tombent dans les N prochains jours <b>afin de</b> prévoir les dépenses à l'avance.</p>
+  <div class="meta-row"><span><b>Taille</b> L</span><span><b>Après</b> US-07</span><span><b>Branche</b> <code>feature/US09-echeances</code></span><span><b>Fichiers</b> <code>services/echeances.js</code>, <code>tests/unit/echeances.test.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>GET /charges/echeances?jours=30</code> : les charges dont la prochaine échéance tombe dans les 30 jours, triées par date, avec le total.</li><li>Prochaine échéance <strong>calculée</strong> : date de référence + N fois la fréquence, jusqu'à aujourd'hui ou plus tard. Pas de statut « payé » ni « en retard ».</li><li><strong>Fins de mois</strong> : une charge au 31 tombe le 30 en avril, le 28 (ou 29) en février.</li><li>Sans <code>jours</code> : 30 ; <code>jours</code> négatif ou non numérique → <strong>400</strong>.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Écris une fonction « ajouter N mois à une date » qui <strong>ramène au dernier jour du mois</strong> quand le jour n'existe pas. C'est le cœur de la story.</li><li>Puis « prochaine échéance » : partir de la date de référence et avancer de la fréquence tant qu'on est avant aujourd'hui.</li><li><strong>Passe « aujourd'hui » en paramètre</strong> au service au lieu de l'obtenir à l'intérieur : tes tests pourront fixer la date, et ils donneront toujours le même résultat.</li></ol>
+  <div class="box warn"><span class="t">Pièges</span><ul><li>Ajouter un mois au 31 janvier avec les méthodes de <code>Date</code> donne le 3 mars (le 31 février « déborde »). C'est exactement le cas à éviter.</li><li>Fuseaux horaires : travaille avec des dates sans heure (année, mois, jour), sinon minuit en Suisse peut devenir la veille en UTC.</li><li>Une charge au 31 : après février (28), le mois suivant doit revenir au 31, pas rester au 28. Garde le <strong>jour d'origine</strong>.</li></ul></div>
+  <h4>Tests unitaires à écrire</h4>
+  <table><tr><th>Référence · fréquence · aujourd'hui</th><th>Prochaine échéance attendue</th></tr><tr><td>31.01.2027 · 1 mois · 01.02.2027</td><td class="num">28.02.2027</td></tr><tr><td>31.01.2028 · 1 mois · 01.02.2028</td><td class="num">29.02.2028 (bissextile)</td></tr><tr><td>31.01.2027 · 1 mois · 01.03.2027</td><td class="num">31.03.2027</td></tr><tr><td>15.11.2025 · 12 mois · 18.11.2026</td><td class="num">15.11.2027</td></tr><tr><td>18.11.2026 · 3 mois · 18.11.2026</td><td>18.11.2026 (aujourd'hui compte)</td></tr></table>
+  <p class="pr"><b>PR :</b> <code>feature/US09-echeances → main</code>, avec <code>Closes #15</code>.</p>
+
+  <!-- US-10 -->
+  <div class="us" id="us10"><div class="us-head"><span class="pill">US-10</span><h3>Comparer mon budget à la règle des 50/30/20</h3><span class="issue">#16</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux voir la part de mon revenu net qui part en besoins, en envies et en épargne <b>afin de</b> savoir si mon budget est équilibré et combien je peux mettre de côté.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-08</span><span><b>Branche</b> <code>feature/US10-repartition</code></span><span><b>Fichiers</b> <code>services/repartition.js</code>, <code>routes/budgetRoutes.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>GET /budget/repartition</code> : besoins, envies, épargne en CHF et en % du <strong>revenu net mensuel</strong>, comparés à 50 / 30 / 20.</li><li>L'<strong>épargne est ce qui reste</strong> : revenu net − besoins − envies. Les 3 parts font toujours 100 %.</li><li>Épargne négative → signalée avec un message clair.</li><li>Sans revenu net → <strong>400</strong> « Renseigne ton revenu net pour calculer la répartition ».</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Réutilise le total par type de US-08 : ne recalcule rien en double.</li><li>Le service reçoit le revenu net et les totaux, renvoie les montants, les pourcentages et l'écart à l'idéal.</li></ol>
+  <h4>Tests unitaires à écrire</h4>
+  <table><tr><th>Revenu net · besoins · envies</th><th>Attendu</th></tr><tr><td class="num">5'000 · 2'500 · 1'500</td><td>50 % · 30 % · 20 % (1'000 d'épargne)</td></tr><tr><td class="num">4'000 · 3'000 · 1'500</td><td>épargne −500, signalée</td></tr><tr><td>revenu 0 ou absent</td><td>erreur, pas de division par zéro</td></tr></table>
+  <p class="pr"><b>PR :</b> <code>feature/US10-repartition → main</code>, avec <code>Closes #16</code>.</p>
+
+  <!-- US-11 -->
+  <div class="us" id="us11"><div class="us-head"><span class="pill">US-11</span><h3>Gérer mes objectifs</h3><span class="issue">#17</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux créer plusieurs objectifs (la maison, un voyage…) avec leur prix, mon épargne actuelle et mensuelle <b>afin de</b> suivre chaque projet séparément.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Après</b> US-03, US-10</span><span><b>Branche</b> <code>feature/US11-objectifs</code></span><span><b>Route</b> <code>/objectifs</code> → table <code>goals</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li><code>POST /objectifs</code> : libellé, prix, épargne actuelle et mensuelle positifs → <strong>201</strong> ; valeur négative ou manquante → <strong>400</strong>.</li><li>Un objectif peut être <strong>principal</strong> : il s'affiche en premier.</li><li><code>GET /objectifs</code> signale, <strong>sans bloquer</strong>, quand la somme des épargnes mensuelles dépasse la capacité d'épargne (US-10), avec l'écart en CHF.</li><li><code>GET</code>, <code>PUT</code>, <code>DELETE</code> ne touchent que <strong>mes</strong> objectifs.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>« Principal en premier » : un tri SQL suffit (sur <code>is_main</code>, puis un deuxième critère).</li><li>Un seul objectif principal par utilisateur : quand on en marque un, l'API retire la marque des autres <strong>dans la même opération</strong> (regarde les transactions mysql2 pour que les deux requêtes réussissent ou échouent ensemble).</li><li>L'avertissement réutilise le service de US-10 : pas de nouveau calcul.</li></ol>
+  <p class="pr"><b>PR :</b> <code>feature/US11-objectifs → main</code>, avec <code>Closes #17</code>.</p>
+</section>
+
+<!-- ======================= 6. SPRINT 4 ======================= -->
+<section class="part" id="s4">
+  <div class="part-head"><span class="k">Partie 6 · 14 – 23 décembre</span><h2>Sprint 4 — Complète, testée, <span class="serif">livrée.</span></h2></div>
+  <div class="goal"><strong>But du sprint :</strong> projection en 3 scénarios, gestion des erreurs, collection Postman documentée, en-têtes et commentaires, release v1.0 le 23.12.</div>
+
+  <!-- US-12 -->
+  <div class="us" id="us12"><div class="us-head"><span class="pill">US-12</span><h3>Savoir quand je pourrai acheter</h3><span class="issue">#18</span></div></div>
+  <p class="story">En tant qu'<b>utilisateur</b>, je veux savoir en quelle année je pourrai acheter mon bien selon 3 scénarios de rendement <b>afin de</b> savoir si mon projet est réaliste et quand.</p>
+  <div class="meta-row"><span><b>Taille</b> L</span><span><b>Après</b> US-11 (commence dès qu'elle est finie)</span><span><b>Branche</b> <code>feature/US12-projection</code></span><span><b>Fichiers</b> <code>config/scenarios.js</code>, <code>services/projection.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li>Pour <strong>prudent</strong>, <strong>réaliste</strong>, <strong>favorable</strong> : l'année où les fonds propres atteignent <strong>20 %</strong> du prix.</li><li>Pour chaque scénario : les charges théoriques restent-elles sous <strong>un tiers du revenu brut</strong>, et l'année où les deux règles sont remplies.</li><li>Série <strong>année par année</strong> : épargne totale, versements cumulés, intérêts gagnés.</li><li>Jamais atteint en 30 ans → année <code>null</code> + message ; objectif inexistant → 404.</li><li>Âge l'année de l'achat si la date de naissance est connue, signalé à 65 ans.</li><li><strong>Exemple de contrôle</strong> : 92'000 épargnés, 700/mois, bien à 720'000 → 2032 · 2031 · 2030 (1 %, 3 %, 5 %).</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li><strong>Décide d'abord</strong> : capitalisation annuelle (plus simple, c'est elle qui donne l'exemple ci-dessus) ou mensuelle (plus précise, comme Finary). Note la décision dans le journal.</li><li>Mets dans <code>config/scenarios.js</code> <strong>toutes</strong> les constantes : les 3 taux, 20 %, le tiers, le taux hypothécaire théorique et les frais d'entretien (les banques suisses utilisent typiquement environ 5 % d'intérêt théorique et 1 % d'entretien par an — vérifie la règle que tu retiens et cite ta source).</li><li>Le service : une boucle année par année. Chaque année, l'épargne rapporte des intérêts, puis on ajoute les versements. Tu t'arrêtes quand les deux règles sont remplies, ou après 30 ans.</li><li>Le controller lit l'objectif et l'utilisateur (revenu brut, date de naissance), puis appelle le service 3 fois.</li></ol>
+  <h4>Tests unitaires à écrire</h4>
+  <table><tr><th>Cas</th><th>Attendu</th></tr><tr><td>l'exemple de contrôle, réaliste (3 %)</td><td>fonds propres atteints en 2031</td></tr><tr><td>prudent (1 %) · favorable (5 %)</td><td>2032 · 2030</td></tr><tr><td>épargne mensuelle 0, épargne actuelle insuffisante, taux 0 %</td><td><code>null</code> + message</td></tr><tr><td>revenu brut trop bas pour la règle du tiers</td><td>fonds propres atteints, mais achat impossible signalé</td></tr><tr><td>versements + intérêts</td><td>leur somme = épargne de l'année</td></tr></table>
+  <div class="box docs"><span class="t">Comprendre le calcul</span><p>Intérêts composés : chaque année, le capital est multiplié par (1 + taux), puis on ajoute les versements. Revois l'exemple de la calculatrice Finary (10'000 + 100/mois, 20 ans, 5 % → 67'113) pour vérifier ta compréhension sur papier avant de coder.</p></div>
+  <p class="pr"><b>PR :</b> <code>feature/US12-projection → main</code>, avec <code>Closes #18</code>.</p>
+
+  <!-- US-13 -->
+  <div class="us" id="us13"><div class="us-head"><span class="pill">US-13</span><h3>Recevoir des erreurs claires</h3><span class="issue">#19</span></div></div>
+  <p class="story">En tant que <b>développeur qui utilise l'API</b>, je veux des erreurs claires et toujours au même format <b>afin de</b> comprendre tout de suite ce qui ne va pas.</p>
+  <div class="meta-row"><span><b>Taille</b> M</span><span><b>Branche</b> <code>feature/US13-erreurs</code></span><span><b>Fichiers</b> <code>middlewares/errorHandler.js</code>, <code>utils/HttpError.js</code></span></div>
+  <h4>Critères d'acceptation</h4>
+  <ul class="check"><li>Toutes les erreurs : <code>{ "message": "…" }</code> avec 400, 401, 404, 409 ou 500.</li><li>Route inconnue → <strong>404</strong> ; JSON mal formé → <strong>400</strong>.</li><li>Erreur serveur → <strong>500</strong> sans détail technique (ni SQL ni pile d'appels).</li><li>Aucune requête de la collection ne fait planter le serveur.</li></ul>
+  <h4>Comment faire</h4>
+  <ol><li>Une classe d'erreur qui porte un code HTTP : les controllers la lancent, ils ne construisent plus les réponses d'erreur eux-mêmes.</li><li>Un middleware à <strong>4 paramètres</strong> (c'est ce qui le désigne comme gestionnaire d'erreurs pour Express), branché <strong>en dernier</strong> dans <code>app.js</code>.</li><li>Juste avant lui : une réponse 404 pour toute route non trouvée.</li><li>Le JSON mal formé : Express lance une erreur de type <code>entity.parse.failed</code> → 400.</li><li>Les 500 : écris le détail dans la console du serveur, renvoie un message neutre au client.</li></ol>
+  <div class="box warn"><span class="t">Express 5 et les fonctions async</span><p>Le projet utilise Express 5 : une erreur lancée dans un controller <code>async</code> arrive automatiquement au gestionnaire d'erreurs. Vérifie-le avec un test (une route qui lance une erreur doit renvoyer 500, pas bloquer).</p></div>
+  <div class="box docs"><span class="t">Doc à lire</span><p><a href="https://expressjs.com/fr/guide/error-handling.html">Gestion des erreurs Express</a></p></div>
+  <p class="pr"><b>PR :</b> <code>feature/US13-erreurs → main</code>, avec <code>Closes #19</code>.</p>
+
+  <h3 class="section-title" id="livraison">Les tâches de livraison</h3>
+  <table>
+    <tr><th style="width:12%">ID</th><th>Tâche</th><th>C'est terminé quand</th></tr>
+    <tr><td><strong>T-07</strong> <span class="num" style="color:var(--mute)">#20</span></td><td>Collection Postman complète : un dossier par ressource, une requête par route <strong>et par cas d'erreur</strong>, variables <code>{{baseUrl}}</code> et <code>{{token}}</code>, tests dans chaque requête, exemples de réponses.</td><td>La collection tourne en entier, dans l'ordre, sur une base vide (<em>Run collection</em>), puis elle est exportée dans <code>postman/</code> et le job CI « tests Postman » est vert.</td></tr>
+    <tr><td><strong>T-08</strong> <span class="num" style="color:var(--mute)">#21</span></td><td>Publier la documentation depuis Postman (<em>Publish documentation</em>).</td><td>Le lien public est dans le README.</td></tr>
+    <tr><td><strong>T-09</strong> <span class="num" style="color:var(--mute)">#22</span></td><td>En-têtes de fichiers et commentaires sur chaque route et chaque calcul (style JSDoc : rôle, paramètres, retour).</td><td>Aucun fichier sans en-tête ; chaque fonction de service explique sa formule.</td></tr>
+    <tr><td><strong>T-10</strong> <span class="num" style="color:var(--mute)">#23</span></td><td>README : installation, variables <code>.env</code>, lancement, tests, lien vers la doc Postman.</td><td>Quelqu'un qui clone le dépôt lance l'API en suivant le README, sans te poser de question.</td></tr>
+    <tr><td><strong>T-12</strong> <span class="num" style="color:var(--mute)">#25</span></td><td>Release v1.0 : tag <code>v1.0</code> sur <code>main</code>, release GitHub avec les notes (ce que fait l'API, comment la tester).</td><td>La release est publiée le 23.12, la CI est verte sur le tag.</td></tr>
+  </table>
+<pre>git switch main
+git pull
+git tag v1.0
+git push origin v1.0
+gh release create v1.0 --title "Oikos v1.0" --notes-file docs/release-v1.0.md</pre>
+</section>
+
+<!-- ======================= 7. BONUS ======================= -->
+<section class="part" id="bonus">
+  <div class="part-head"><span class="k">Partie 7</span><h2>Bonus — <span class="serif">si le temps le permet.</span></h2></div>
+  <div class="box rule"><span class="t">Règle</span><p>Un bonus ne commence que quand <strong>toutes</strong> les stories du MVP sont terminées et que la v1.0 est livrable. Une branche par bonus : <code>feature/B0n-…</code>.</p></div>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Bonus</th><th>Idée de départ</th></tr>
+    <tr><td>B-01 <span class="num" style="color:var(--mute)">#26</span></td><td><strong>Tableau de bord Vue.js</strong></td><td>La structure est prête dans <code>frontend/</code> et la maquette de référence est <code>docs/maquettes/maquette-proposition.html</code>. Commence par la connexion et une seule tuile (le coût mensuel).</td></tr>
+    <tr><td>B-02 <span class="num" style="color:var(--mute)">#27</span></td><td><strong>Graphiques</strong></td><td>Barres mensuelles, 50/30/20, projection : les règles de dessin sont dans <code>docs/design.md</code>, section 7.</td></tr>
+    <tr><td>B-03 <span class="num" style="color:var(--mute)">#28</span></td><td><strong>Diagramme de flux (Sankey)</strong></td><td>Une route qui renvoie des nœuds (revenu, catégories, charges) et des liens avec un montant.</td></tr>
+    <tr><td>B-04 <span class="num" style="color:var(--mute)">#29</span></td><td><strong>Placements</strong></td><td>« Ce que je détiens et où » (banque, 3a, 2e pilier) : 5e entité, à ajouter au MCD et au MLD.</td></tr>
+    <tr><td>B-05 <span class="num" style="color:var(--mute)">#30</span></td><td><strong>Import CSV</strong></td><td>Commence par un seul format d'e-banking, avec un fichier d'exemple anonymisé.</td></tr>
+    <tr><td>B-06 <span class="num" style="color:var(--mute)">#31</span></td><td><strong>Simulateur d'intérêts composés</strong></td><td>Réutilise le service de US-12 avec des paramètres reçus dans l'URL, sans compte. Variante : le <strong>rendement nécessaire</strong> pour acheter à une année donnée.</td></tr>
+  </table>
+</section>
+
+<!-- ======================= 8. ANNEXES ======================= -->
+<section class="part" id="annexes">
+  <div class="part-head"><span class="k">Partie 8</span><h2>Annexes</h2></div>
+
+  <h3 class="section-title" id="conv">Conventions CPNV</h3>
+  <table>
+    <tr><th style="width:24%">Sujet</th><th>Convention</th></tr>
+    <tr><td>MCD</td><td>En français. Entités au pluriel, attributs avec type naturel, identifiant souligné, associations = verbe à l'infinitif, cardinalités côté entité, cartouche.</td></tr>
+    <tr><td>MLD</td><td>En anglais. Tables au pluriel, <code>id</code> INT auto-incrémenté en 1re colonne, clés étrangères <code>&lt;table au singulier&gt;_id</code>, index <code>Unique&lt;Table&gt;</code>, cartouche avec le MCD source.</td></tr>
+    <tr><td>JavaScript</td><td><code>camelCase</code> pour les variables et fonctions, <code>PascalCase</code> pour les classes, <code>UPPER_SNAKE_CASE</code> pour les constantes. Un fichier = un rôle.</td></tr>
+    <tr><td>En-tête</td><td>Chaque fichier : <strong>Fichier, Auteur, Date, Description</strong> (déjà présents dans le squelette, à garder à jour).</td></tr>
+    <tr><td>Commits</td><td>Un commit = un changement compréhensible, au présent : « US-05 : validation du type de catégorie ».</td></tr>
+  </table>
+
+  <h3 class="section-title" id="http">Codes HTTP utilisés</h3>
+  <table>
+    <tr><th style="width:12%">Code</th><th style="width:28%">Nom</th><th>Quand dans Oikos</th></tr>
+    <tr><td class="num">200</td><td>OK</td><td>Lecture, modification, suppression réussies</td></tr>
+    <tr><td class="num">201</td><td>Created</td><td>Création réussie (compte, catégorie, charge, objectif)</td></tr>
+    <tr><td class="num">400</td><td>Bad Request</td><td>Données invalides ou manquantes, JSON mal formé</td></tr>
+    <tr><td class="num">401</td><td>Unauthorized</td><td>Pas de token, token invalide ou expiré, mauvais identifiants</td></tr>
+    <tr><td class="num">404</td><td>Not Found</td><td>Route inconnue, ressource inexistante <strong>ou d'un autre utilisateur</strong></td></tr>
+    <tr><td class="num">409</td><td>Conflict</td><td>Doublon : e-mail déjà utilisé, nom de catégorie déjà pris</td></tr>
+    <tr><td class="num">500</td><td>Internal Server Error</td><td>Bug ou base inaccessible — message neutre au client</td></tr>
+  </table>
+
+  <h3 class="section-title" id="cmd">Commandes utiles</h3>
+  <div class="two">
+<pre><b>Backend</b>
+cd backend
+npm install
+npm run dev        # serveur qui redémarre seul
+npm test           # tests unitaires
+
+<b>Base de données</b>
+mysql -u root -p &lt; database/schema.sql</pre>
+<pre><b>Git</b>
+git status
+git switch -c feature/US05-categories
+git add .
+git commit -m "US-05 : …"
+git push -u origin feature/US05-categories
+
+<b>GitHub</b>
+gh pr create --fill
+gh run list        # état de la CI</pre>
+  </div>
+<pre><b>Postman en ligne de commande (serveur démarré)</b>
+npx newman run postman/oikos.postman_collection.json --env-var baseUrl=http://localhost:3000</pre>
+
+  <div class="footer-note"><span>oikos · Guide ultime · v1.0 du 18.11.2026</span><span>Source : docs/guide/guide-ultime-oikos.html</span></div>
+</section>
+
+</div>
+</body>
+</html>
