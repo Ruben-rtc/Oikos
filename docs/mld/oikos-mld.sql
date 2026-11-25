@@ -28,7 +28,7 @@ create table categories (
         FOREIGN KEY (user_id) 
         REFERENCES users(id ) 
         ON DELETE CASCADE,
-    CONSTRAINT CheckType CHECK (type IN ('need', 'want'))
+    CONSTRAINT CheckCategoryType CHECK (type IN ('need', 'want'))
 ); 
 
 create table expenses (
@@ -38,13 +38,13 @@ create table expenses (
     frequency_months int not null,
     reference_date date not null,
     category_id int not null,
-    CONSTRAINT UNIQUEexpeses(label),
-    CONSTRAINT CheckAmount CHECK (price > 0),
-    CONSTRAINT CheckFrequency_months CHECK (size IN (1,2,3,4,5,6,7,8,9,10,11,12)),
+    CONSTRAINT UniqueExpense UNIQUE(label, category_id),
+    CONSTRAINT CheckExpenseAmount  CHECK (amount > 0),
+    CONSTRAINT CheckExpenseFrequency CHECK (frequency_months IN (1,3,6,12)),
     CONSTRAINT fk_expenses_categories
         FOREIGN KEY (category_id) 
         REFERENCES categories(id)  
-        ON DELETE CASCADE,
+        ON DELETE CASCADE
 );
 
 create table goals (
@@ -62,5 +62,5 @@ create table goals (
     CONSTRAINT UniqueGoal UNIQUE (label, user_id),
     CONSTRAINT CheckGoalPrice CHECK (price > 0),
     CONSTRAINT CheckGoalCurrentSavings CHECK (current_savings >= 0),
-    CONSTRAINT CheckMonthlySavings CHECK (monthly_savings >0 )
+    CONSTRAINT CheckGoalMonthlySavings CHECK (monthly_savings >= 0)
 );

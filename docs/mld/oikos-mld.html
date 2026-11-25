@@ -1,0 +1,343 @@
+<!doctype html>
+<!--
+  Fichier     : docs/mld/oikos-mld.html
+  Auteur      : Ruben ten Cate
+  Date        : 25.11.2026
+  Description : Schéma relationnel (MLD v1.0) d'Oikos, au format MySQL Workbench,
+                tiré de docs/mld/oikos-mld.sql. Ouvrir dans Chrome puis
+                Imprimer > Enregistrer en PDF (A4 paysage, sans marges).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLD Oikos</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6875;
+    --grid: #eef1f5;
+    --tbl-border: #7f9fc4;
+    --tbl-head-1: #c4daf1;
+    --tbl-head-2: #a5c4e6;
+    --idx-head: #b6c3d3;
+    --idx-bg: #e9eef4;
+    --nn: #3b86c6;
+    --fk: #d0463b;
+    --pk: #e4b528;
+    --line: #4a5560;
+    --note-bg: #fdf8d4;
+    --note-border: #ddd08a;
+  }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    overflow: hidden;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  @media screen {
+    body { background: #d9dee4; padding: 24px 0; }
+    .page { margin: 0 auto; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  }
+
+  /* ---------- title ---------- */
+  .title { position: absolute; left: 70px; top: 34px; }
+  .title h1 { margin: 0; font-size: 22px; letter-spacing: .5px; font-weight: 700; }
+  .title p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* ---------- tables (Workbench style) ---------- */
+  .tbl {
+    position: absolute;
+    z-index: 2;
+    background: #fff;
+    border: 1px solid var(--tbl-border);
+    border-radius: 5px;
+    box-shadow: 2px 3px 0 rgba(0,0,0,.08);
+    font-size: 11.5px;
+    overflow: hidden;
+  }
+  .th {
+    height: 26px;
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 8px;
+    background: linear-gradient(var(--tbl-head-1), var(--tbl-head-2));
+    border-bottom: 1px solid var(--tbl-border);
+    font-weight: 700; font-size: 12.5px;
+  }
+  .th .caret { margin-left: auto; font-size: 9px; color: #4d6f96; }
+  .row {
+    height: 19px;
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+  .row .type { color: var(--muted); }
+  .ih {
+    height: 18px;
+    display: flex; align-items: center;
+    padding: 0 8px;
+    background: var(--idx-head);
+    color: #fff; font-weight: 700; font-size: 10.5px;
+    border-top: 1px solid var(--tbl-border);
+  }
+  .irow {
+    height: 17px;
+    display: flex; align-items: center;
+    padding: 0 8px 0 23px;
+    background: var(--idx-bg);
+    font-size: 10.5px; color: #3d4954;
+  }
+  .irow:last-child { padding-bottom: 1px; }
+
+  /* column icons */
+  .ic { width: 10px; height: 10px; flex: none; display: inline-block; }
+  .dia { transform: rotate(45deg) scale(.78); border-radius: 1px; }
+  .nn { background: var(--nn); }
+  .fk { background: var(--fk); }
+  .nl { border: 1.6px solid var(--nn); background: #fff; }
+  svg.ic { overflow: visible; }
+
+  /* ---------- connectors ---------- */
+  #links { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+
+  /* ---------- notes ---------- */
+  .note {
+    position: absolute;
+    z-index: 2;
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
+    box-shadow: 2px 3px 0 rgba(0,0,0,.06);
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .note h2 { margin: 0 0 4px; font-size: 11.5px; }
+  .kv { display: grid; grid-template-columns: 58px 1fr; column-gap: 6px; }
+  .kv b { font-weight: 600; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; }
+  .checks { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
+  .checks .n { font-weight: 600; }
+  .legend .item { display: flex; align-items: center; gap: 7px; }
+  .legend svg.rel { width: 46px; height: 14px; flex: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="key" viewBox="0 0 12 12">
+      <circle cx="4" cy="4" r="3" fill="none" stroke="#c99a12" stroke-width="2"/>
+      <path d="M6 6 L11 11 M8.6 8.6 L10.2 7 M9.8 9.8 L11.2 8.4" stroke="#c99a12" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tableIcon" viewBox="0 0 12 12">
+      <rect x=".5" y="1" width="11" height="10" rx="1" fill="#fff" stroke="#4d6f96"/>
+      <path d="M.5 4h11M4.2 4v7M7.8 4v7" stroke="#4d6f96" stroke-width=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page" id="page">
+
+  <div class="title">
+    <h1>MLD · OIKOS</h1>
+    <p>Logical data model, MySQL 8.0 (database <span class="mono">oikos</span>, utf8mb4)</p>
+  </div>
+
+  <svg id="links"></svg>
+
+  <!-- goals -->
+  <div class="tbl" id="goals" style="left:70px; top:180px; width:250px;">
+    <div class="th"><svg class="ic"><use href="#tableIcon"/></svg>goals<span class="caret">▼</span></div>
+    <div class="row"><svg class="ic"><use href="#key"/></svg>id <span class="type">INT</span></div>
+    <div class="row"><i class="ic dia nn"></i>label <span class="type">VARCHAR(50)</span></div>
+    <div class="row"><i class="ic dia nn"></i>price <span class="type">DECIMAL(10,2)</span></div>
+    <div class="row"><i class="ic dia nn"></i>current_savings <span class="type">DECIMAL(10,2)</span></div>
+    <div class="row"><i class="ic dia nn"></i>monthly_savings <span class="type">DECIMAL(10,2)</span></div>
+    <div class="row"><i class="ic dia nn"></i>is_main <span class="type">TINYINT(1)</span></div>
+    <div class="row"><i class="ic dia fk"></i>user_id <span class="type">INT</span></div>
+    <div class="ih">Indexes</div>
+    <div class="irow">PRIMARY</div>
+    <div class="irow">UniqueGoal</div>
+    <div class="irow">fk_goals_users</div>
+  </div>
+
+  <!-- users -->
+  <div class="tbl" id="users" style="left:430px; top:250px; width:270px;">
+    <div class="th"><svg class="ic"><use href="#tableIcon"/></svg>users<span class="caret">▼</span></div>
+    <div class="row"><svg class="ic"><use href="#key"/></svg>id <span class="type">INT</span></div>
+    <div class="row"><i class="ic dia nn"></i>firstname <span class="type">VARCHAR(50)</span></div>
+    <div class="row"><i class="ic dia nn"></i>lastname <span class="type">VARCHAR(50)</span></div>
+    <div class="row"><i class="ic dia nn"></i>email <span class="type">VARCHAR(100)</span></div>
+    <div class="row"><i class="ic dia nn"></i>birthdate <span class="type">DATE</span></div>
+    <div class="row"><i class="ic dia nn"></i>password <span class="type">VARCHAR(255)</span></div>
+    <div class="row"><i class="ic dia nl"></i>monthly_net_income <span class="type">DECIMAL(10,2)</span></div>
+    <div class="row"><i class="ic dia nl"></i>annual_gross_income <span class="type">DECIMAL(10,2)</span></div>
+    <div class="ih">Indexes</div>
+    <div class="irow">PRIMARY</div>
+    <div class="irow">UniqueUser</div>
+  </div>
+
+  <!-- categories -->
+  <div class="tbl" id="categories" style="left:820px; top:110px; width:250px;">
+    <div class="th"><svg class="ic"><use href="#tableIcon"/></svg>categories<span class="caret">▼</span></div>
+    <div class="row"><svg class="ic"><use href="#key"/></svg>id <span class="type">INT</span></div>
+    <div class="row"><i class="ic dia nn"></i>name <span class="type">VARCHAR(100)</span></div>
+    <div class="row"><i class="ic dia nn"></i>type <span class="type">VARCHAR(100)</span></div>
+    <div class="row"><i class="ic dia fk"></i>user_id <span class="type">INT</span></div>
+    <div class="ih">Indexes</div>
+    <div class="irow">PRIMARY</div>
+    <div class="irow">UniqueCategory</div>
+    <div class="irow">fk_categories_users</div>
+  </div>
+
+  <!-- expenses -->
+  <div class="tbl" id="expenses" style="left:820px; top:400px; width:250px;">
+    <div class="th"><svg class="ic"><use href="#tableIcon"/></svg>expenses<span class="caret">▼</span></div>
+    <div class="row"><svg class="ic"><use href="#key"/></svg>id <span class="type">INT</span></div>
+    <div class="row"><i class="ic dia nn"></i>amount <span class="type">DECIMAL(10,2)</span></div>
+    <div class="row"><i class="ic dia nn"></i>label <span class="type">VARCHAR(50)</span></div>
+    <div class="row"><i class="ic dia nn"></i>frequency_months <span class="type">INT</span></div>
+    <div class="row"><i class="ic dia nn"></i>reference_date <span class="type">DATE</span></div>
+    <div class="row"><i class="ic dia fk"></i>category_id <span class="type">INT</span></div>
+    <div class="ih">Indexes</div>
+    <div class="irow">PRIMARY</div>
+    <div class="irow">UniqueExpense</div>
+    <div class="irow">fk_expenses_categories</div>
+  </div>
+
+  <!-- CHECK constraints -->
+  <div class="note" style="left:400px; top:560px; width:370px;">
+    <h2>CHECK constraints</h2>
+    <div class="checks mono">
+      <span class="n">CheckCategoryType</span><span>type IN ('need', 'want')</span>
+      <span class="n">CheckExpenseAmount</span><span>amount &gt; 0</span>
+      <span class="n">CheckExpenseFrequency</span><span>frequency_months IN (1, 3, 6, 12)</span>
+      <span class="n">CheckGoalPrice</span><span>price &gt; 0</span>
+      <span class="n">CheckGoalCurrentSavings</span><span>current_savings &gt;= 0</span>
+      <span class="n">CheckGoalMonthlySavings</span><span>monthly_savings &gt;= 0</span>
+    </div>
+    <div style="margin-top:4px">All foreign keys: <span class="mono">ON DELETE CASCADE</span></div>
+  </div>
+
+  <!-- legend -->
+  <div class="note legend" style="left:820px; top:640px; width:250px;">
+    <h2>Legend</h2>
+    <div class="item"><svg class="ic"><use href="#key"/></svg>primary key (INT, auto increment)</div>
+    <div class="item"><i class="ic dia nn"></i>NOT NULL column</div>
+    <div class="item"><i class="ic dia nl"></i>nullable column</div>
+    <div class="item"><i class="ic dia fk"></i>foreign key (NOT NULL)</div>
+    <div class="item"><svg class="rel" id="legendRel"></svg>1 : 0..n (non-identifying)</div>
+  </div>
+
+  <!-- cartouche -->
+  <div class="note" style="left:70px; top:600px; width:300px;">
+    <div class="kv">
+      <b>Project</b><span>Oikos</span>
+      <b>Title</b><span>Full MLD</span>
+      <b>Author</b><span>Ruben ten Cate</span>
+      <b>Version</b><span>1.0, 25.11.2026</span>
+      <b>Source</b><span>MCD complet, v1.0 (11.11.2026)</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const page = document.getElementById("page");
+  const svg = document.getElementById("links");
+
+  function box(id) {
+    const p = page.getBoundingClientRect();
+    const r = document.getElementById(id).getBoundingClientRect();
+    return { l: r.left - p.left, t: r.top - p.top, r: r.right - p.left, b: r.bottom - p.top,
+             cx: (r.left + r.right) / 2 - p.left, cy: (r.top + r.bottom) / 2 - p.top };
+  }
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function seg(parent, a, b) {
+    el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#4a5560", "stroke-width": 1.4 }, parent);
+  }
+  // p = endpoint on the table edge, d = unit vector pointing away from the table
+  function oneAndOnlyOne(parent, p, d) {
+    const n = [-d[1], d[0]];
+    [8, 13].forEach(k => {
+      const c = [p[0] + d[0] * k, p[1] + d[1] * k];
+      seg(parent, [c[0] + n[0] * 6, c[1] + n[1] * 6], [c[0] - n[0] * 6, c[1] - n[1] * 6]);
+    });
+  }
+  function zeroOrMany(parent, p, d) {
+    const n = [-d[1], d[0]];
+    const base = [p[0] + d[0] * 14, p[1] + d[1] * 14];
+    seg(parent, base, [p[0] + n[0] * 7, p[1] + n[1] * 7]);
+    seg(parent, base, [p[0] - n[0] * 7, p[1] - n[1] * 7]);
+    seg(parent, base, p);
+    el("circle", { cx: p[0] + d[0] * 20, cy: p[1] + d[1] * 20, r: 4.2,
+                   fill: "#fff", stroke: "#4a5560", "stroke-width": 1.4 }, parent);
+  }
+  function link(points, parent) {
+    parent = parent || svg;
+    el("polyline", { points: points.map(p => p.join(",")).join(" "), fill: "none",
+                     stroke: "#4a5560", "stroke-width": 1.3, "stroke-dasharray": "6 4" }, parent);
+  }
+  function unit(a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    return [dx / L, dy / L];
+  }
+  // parent side = "one and only one", child side = "zero or many"
+  function relation(points) {
+    link(points);
+    const P = points[0], C = points[points.length - 1];
+    oneAndOnlyOne(svg, P, unit(P, points[1]));
+    zeroOrMany(svg, C, unit(C, points[points.length - 2]));
+  }
+
+  function draw() {
+    svg.innerHTML = "";
+    const u = box("users"), g = box("goals"), c = box("categories"), e = box("expenses");
+
+    // users (parent) -> goals (child)
+    const y1 = u.t + 60;
+    relation([[u.l, y1], [g.r, y1]]);
+
+    // users (parent) -> categories (child)
+    const yU = u.t + 45, yC = c.t + 80, mx = (u.r + c.l) / 2;
+    relation([[u.r, yU], [mx, yU], [mx, yC], [c.l, yC]]);
+
+    // categories (parent) -> expenses (child)
+    relation([[c.cx, c.b], [c.cx, e.t]]);
+
+    // legend sample
+    const lg = document.getElementById("legendRel");
+    lg.innerHTML = "";
+    link([[1, 7], [45, 7]], lg);
+    oneAndOnlyOne(lg, [1, 7], [1, 0]);
+    zeroOrMany(lg, [45, 7], [-1, 0]);
+  }
+
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  window.addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>
