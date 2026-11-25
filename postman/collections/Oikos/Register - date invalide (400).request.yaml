@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Inscription avec une date de naissance invalide : doit renvoyer 400.
+url: http://localhost:3000/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Oikos",
+        "email": "{{$randomEmail}}",
+        "birthdate": "dateinvalide",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 6000

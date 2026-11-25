@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  Tests de l'API Oikos (Node.js, Express, MySQL). Lancer la collection dans l'ordre : la requête 201 doit passer en premier.
+variables:
+  emailCree: ""

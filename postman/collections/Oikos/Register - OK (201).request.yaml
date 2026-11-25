@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Inscription avec des données valides et un e-mail aléatoire : doit renvoyer 201 et l'utilisateur créé, sans le mot de passe. Enregistre l'e-mail dans la variable emailCree.
+url: http://localhost:3000/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Oikos",
+        "email": "{{$randomEmail}}",
+        "birthdate": "2000-01-15",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Le mot de passe n'est pas renvoyé", function () {
+          pm.expect(pm.response.json()).to.not.have.property("password");
+      });
+
+      pm.collectionVariables.set("emailCree", pm.response.json().email);
+    language: text/javascript
+order: 1000

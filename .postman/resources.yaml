@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: b6c183a9-831a-4805-8477-c5eacea741c2
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Oikos: 57762261-855debe8-8361-4a66-bb58-aabd7cab4e26
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

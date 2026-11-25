@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Inscription avec l'e-mail créé par la requête 201 (emailCree) : doit renvoyer 409.
+url: http://localhost:3000/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Oikos",
+        "email": "{{emailCree}}",
+        "birthdate": "2000-01-15",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 2000

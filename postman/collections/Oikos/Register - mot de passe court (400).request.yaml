@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Inscription avec un mot de passe de moins de 8 caractères : doit renvoyer 400.
+url: http://localhost:3000/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Oikos",
+        "email": "{{$randomEmail}}",
+        "birthdate": "2000-01-15",
+        "password": "123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 5000
