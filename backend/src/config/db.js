@@ -1,9 +1,18 @@
 /**
  * Fichier     : backend/src/config/db.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 25.11.2026
  * Description : Connexion à la base MySQL (pool mysql2) à partir des variables du .env.
  */
 
-// TODO : créer un pool de connexions mysql2 (version promise)
-// TODO : exporter le pool pour les modèles
+const mysql = require("mysql2/promise");
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
+
+module.exports = pool;

@@ -17,3 +17,19 @@
 // TODO : réponse 404 pour les routes inconnues
 // TODO : brancher le middleware de gestion des erreurs (en dernier)
 // TODO : exporter l'application
+
+// Import de express depuis package.json
+const express = require('express');
+
+// Créer l'application 
+const app = express();
+
+// Lire le JSON
+app.use(express.json());
+
+// Brancher les routes d'authentification
+const authRoutes = require('./routes/authRoutes');
+app.use('/auth',authRoutes)
+
+// Exporter l'application
+module.exports = app

@@ -1,4 +1,4 @@
--- Fichier     : backend/database/schema.sq
+-- Fichier     : backend/database/schema.sql
 -- Auteur      : Ruben ten Cate
 -- Date        : 25.11.2026
 -- Description : Création de la base et des tables Oikos, d'après le MLD v1.0.

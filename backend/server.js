@@ -5,6 +5,12 @@
  * Description : Point d'entrée : charge le .env et démarre le serveur Express.
  */
 
-// TODO : charger les variables d'environnement (dotenv)
-// TODO : importer l'application depuis ./src/app
-// TODO : démarrer le serveur sur process.env.PORT
+require('dotenv').config(); // charger le .env (dotenv est dans package.json)
+
+// récupere l'application Express
+const app = require('./src/app')
+
+// Démarrer le serveur
+app.listen(process.env.PORT, () => {
+    console.log('Serveur démarré sur le port 3000');
+});
