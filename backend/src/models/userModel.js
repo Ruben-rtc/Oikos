@@ -5,8 +5,24 @@
  * Description : Requêtes SQL sur la table des utilisateurs.
  */
 
-// const db = require('../config/db');
+// Import de la base de données
+const db = require("../config/db");
 
 // TODO : findByEmail, findById, create, update, remove
 
-module.exports = {};
+// Trouver l'email
+async function findByEmail(email) {
+  const [rows] = await db.query("SELECT * FROM users WHERE email=?", [email]);
+  return rows[0];
+}
+
+// Créer un utilisateur
+async function create(firstname, lastname, email, birthdate, password) {
+  const [result] = await db.query(
+    "INSERT INTO users(firstname, lastname, email, birthdate, password) VALUES(?,?,?,?,?)",
+    [firstname, lastname, email, birthdate, password],
+  );
+  return result.insertId;
+}
+
+module.exports = { findByEmail, create };

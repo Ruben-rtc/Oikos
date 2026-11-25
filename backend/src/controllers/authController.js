@@ -1,11 +1,70 @@
 /**
  * Fichier     : backend/src/controllers/authController.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 25.11.2026
  * Description : Logique de l'inscription (bcrypt) et de la connexion (JWT).
  */
 
 // TODO : register -> valider, hacher le mot de passe (bcrypt), créer l'utilisateur
 // TODO : login    -> vérifier e-mail + mot de passe, générer le token JWT
 
-module.exports = {};
+// Le fichier "cerveau" des données sql
+
+// Import de userModel
+const userModel = require("../models/userModel");
+// Import du module bcrypt
+const bcrypt = require("bcrypt");
+
+async function register(req, res) {
+  const { firstname, lastname, email, birthdate, password } = req.body;
+
+  // Vérification de tous les champs remplis
+  if (!firstname || !lastname || !email || !birthdate || !password) {
+    return res.status(400).json({
+      message:
+        "Tous les champs sont obligatoires : prénom, nom, e-mail, date de naissance, mot de passe",
+    });
+  }
+
+  // Vérification du format de l'email
+  const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!formatEmail.test(email)) {
+    return res
+      .status(400)
+      .json({ message: "L'email est invalide (exemple : nom@domaine.ch)" });
+  }
+  // Vérification : Le mot de passe doit faire au moins 8 caractères
+  if (password.length < 8) {
+    return res
+      .status(400)
+      .json({ message: "Le mot de passe doit faire au moins 8 caractères" });
+  }
+
+  // Vérification : la date de naissance doit être une date valide
+  if (isNaN(Date.parse(birthdate))) {
+    return res
+      .status(400)
+      .json({
+        message: "La date de naissance n'est pas valide (format : AAAA-MM-JJ)",
+      });
+  }
+
+  // Vérification : l'email ne doit pas être déjà utilisé
+  const utilisateurExistant = await userModel.findByEmail(email);
+
+  if (utilisateurExistant) {
+    return res.status(409).json({ message: "Cet e-mail est déjà utilisé" });
+  }
+  
+  // Hacher le mot de passe (jamais en clair dans la base de données)
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  // Enregistrer l'utilisateur
+  const id = await userModel.create(firstname, lastname, email, birthdate, hashedPassword);
+
+  // Répondre avec l'utilisateur crée, sans le mot de passe
+  return res.status(201).json({id, firstname, lastname, email, birthdate});
+}
+
+module.exports = { register };

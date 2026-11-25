@@ -12,5 +12,5 @@ const app = require('./src/app')
 
 // Démarrer le serveur
 app.listen(process.env.PORT, () => {
-    console.log('Serveur démarré sur le port 3000');
+    console.log(`Serveur démarré sur le port ${process.env.PORT}`);
 });
