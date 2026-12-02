@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Profil avec un token falsifié : le middleware auth doit bloquer avec 401 (US-03).
+url: http://localhost:3000/users/me
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer abc.def.ghi
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 12000

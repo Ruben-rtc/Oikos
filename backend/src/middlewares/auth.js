@@ -5,7 +5,27 @@
  * Description : Vérifie le token JWT et ajoute l'utilisateur connecté à la requête.
  */
 
-// TODO : lire l'en-tête Authorization (Bearer <token>)
-// TODO : vérifier le token avec JWT_SECRET
-// TODO : si absent ou invalide -> 401
-// TODO : sinon placer l'id de l'utilisateur dans req et appeler next()
+const jwt = require("jsonwebtoken");
+
+function auth(req, res, next) {
+  // 1. Lire l'en-tête Authorization
+  const header = req.headers.authorization;
+
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Token non fourni ou invalide" });
+  }
+
+  // 2. Garder seulement le token (la partie après "Bearer ")
+  const token = header.split(" ")[1];
+
+  // 3. Vérifier le token
+  try {
+    const contenu = jwt.verify(token, process.env.JWT_SECRET);
+    req.userId = contenu.id;
+    next();
+  } catch (erreur) {
+    return res.status(401).json({ message: "Token invalide ou expiré" });
+  }
+}
+
+module.exports = auth;

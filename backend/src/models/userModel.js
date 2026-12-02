@@ -25,4 +25,13 @@ async function create(firstname, lastname, email, birthdate, password) {
   return result.insertId;
 }
 
-module.exports = { findByEmail, create };
+// Trouver un utilisateur par son ID
+async function findById(id) {
+  const [rows] = await db.query(
+    "SELECT id, email, firstname, lastname, birthdate, monthly_net_income, annual_gross_income FROM users WHERE id=?",
+    [id],
+  );
+  return rows[0];
+}
+
+module.exports = { findByEmail, create, findById };

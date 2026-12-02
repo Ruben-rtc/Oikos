@@ -31,5 +31,9 @@ app.use(express.json());
 const authRoutes = require('./routes/authRoutes');
 app.use('/auth',authRoutes)
 
+// Brancher les routes de l'utilisateur
+const userRoutes = require('./routes/userRoutes');
+app.use('/users',userRoutes)
+
 // Exporter l'application
 module.exports = app

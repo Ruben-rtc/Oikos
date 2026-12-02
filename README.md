@@ -53,7 +53,7 @@ La collection Postman est enregistrée **dans le dépôt**, au format Postman Na
 1. Ouvrir Postman.
 2. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**.
 3. Choisir le dossier racine du dépôt (`Oikos/`).
-4. En vue **Local**, la collection **Oikos** apparaît avec ses 10 requêtes.
+4. En vue **Local**, la collection **Oikos** apparaît avec ses 13 requêtes.
 
 ### 2. Lancer tous les tests
 
@@ -63,7 +63,7 @@ Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**). Il s'ouvre
 postman collection run "postman/collections/Oikos"
 ```
 
-Résultat attendu dans le tableau final : **10 requêtes, 14 assertions, 0 échec** (colonne *failed* à 0).
+Résultat attendu dans le tableau final : **13 requêtes, 19 assertions, 0 échec** (colonne *failed* à 0).
 
 > **Pourquoi pas le bouton Run ?** Depuis la version 12.38.6, le Collection Runner de Postman s'ouvre vide pour les collections Native Git (vue Local). C'est un bug connu et reproduit par l'équipe Postman : [postmanlabs/postman-app-support#14433](https://github.com/postmanlabs/postman-app-support/issues/14433). La commande ci-dessus fait exactement le même travail.
 >
@@ -87,6 +87,9 @@ Les requêtes s'exécutent dans cet ordre (champ `order` de chaque fichier) :
 | 8 | Login - e-mail inconnu (401) | US-02 | 401 et message générique |
 | 9 | Login - mauvais mot de passe (401) | US-02 | 401 et **même** message qu'en 8 |
 | 10 | Login - OK (200) | US-02 | 200 et token JWT présent |
+| 11 | Users - me sans token (401) | US-03 | 401 sans en-tête `Authorization` |
+| 12 | Users - me token invalide (401) | US-03 | 401 avec un token falsifié |
+| 13 | Users - me OK (200) | US-03, US-04 | 200, profil de l'utilisateur du token, sans mot de passe |
 
 ### Bon à savoir
 

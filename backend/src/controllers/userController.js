@@ -7,4 +7,16 @@
 
 // TODO : getMe, updateMe, deleteMe
 
-module.exports = {};
+const userModel = require("../models/userModel");
+
+async function getMe(req, res) {
+  const utilisateur = await userModel.findById(req.userId);
+
+  if (!utilisateur) {
+    return res.status(404).json({ message: "Utilisateur introuvable" });
+  }
+
+  return res.status(200).json(utilisateur);
+}
+
+module.exports = { getMe };

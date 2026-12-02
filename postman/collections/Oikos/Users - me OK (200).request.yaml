@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Profil avec le token reçu par Login - OK (200) : doit renvoyer 200 et le profil de l'utilisateur du token, sans le mot de passe (US-03, US-04).
+url: http://localhost:3000/users/me
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("C'est le profil de l'utilisateur connecté", function () {
+          pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get("emailCree"));
+      });
+
+      pm.test("Le mot de passe n'est pas renvoyé", function () {
+          pm.expect(pm.response.json()).to.not.have.property("password");
+      });
+    language: text/javascript
+order: 13000
