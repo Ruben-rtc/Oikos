@@ -20,5 +20,9 @@ scripts:
       pm.test("Le mot de passe n'est pas renvoyé", function () {
           pm.expect(pm.response.json()).to.not.have.property("password");
       });
+
+      pm.test("La date de naissance revient sans décalage", function () {
+          pm.expect(pm.response.json().birthdate).to.eql("2000-01-15");
+      });
     language: text/javascript
 order: 13000
