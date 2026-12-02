@@ -14,4 +14,5 @@ const authController = require("../controllers/authController");
 // TODO : POST /auth/login     -> se connecter, renvoie le token JWT
 
 router.post("/register", authController.register);
+router.post("/login", authController.login);
 module.exports = router;
