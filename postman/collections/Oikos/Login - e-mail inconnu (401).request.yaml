@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Connexion avec un e-mail qui n'est pas inscrit : doit renvoyer 401 avec le message générique (on ne révèle pas que l'e-mail n'existe pas).
+url: http://localhost:3000/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "email": "inconnu@oikos.test",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test("Message générique", function () {
+          pm.expect(pm.response.json().message).to.eql("E-mail ou mot de passe incorrect.");
+      });
+    language: text/javascript
+order: 8000

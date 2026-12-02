@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Connexion avec l'e-mail et le mot de passe créés par Register - OK (201) : doit renvoyer 200 et un token JWT. Le token est enregistré dans la variable de collection "token" pour les routes protégées.
+url: http://localhost:3000/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "email": "{{emailCree}}",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Un token JWT est renvoyé", function () {
+          pm.expect(pm.response.json().token).to.be.a("string").and.not.empty;
+      });
+
+      pm.collectionVariables.set("token", pm.response.json().token);
+    language: text/javascript
+order: 10000

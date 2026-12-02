@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Connexion avec l'e-mail créé par Register - OK (201) et un mauvais mot de passe : doit renvoyer 401 avec le même message que pour un e-mail inconnu.
+url: http://localhost:3000/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "email": "{{emailCree}}",
+        "password": "mauvaismotdepasse"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test("Même message que pour un e-mail inconnu", function () {
+          pm.expect(pm.response.json().message).to.eql("E-mail ou mot de passe incorrect.");
+      });
+    language: text/javascript
+order: 9000
