@@ -12,10 +12,12 @@ const userController = require('../controllers/userController');
 
 // TODO : protéger toutes les routes avec le middleware auth
 
-// TODO : PUT    /users/me
 // TODO : DELETE /users/me
 
-// Route pour récupérer les informations de l'utilisateur connecté
+// GET : Route pour récupérer les informations de l'utilisateur connecté
 router.get('/me', auth, userController.getMe);
+
+// PUT : Route pour mettre à jour les informations de l'utilisateur connecté
+router.put('/me', auth, userController.updateMe);
 
 module.exports = router;

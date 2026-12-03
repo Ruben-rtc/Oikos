@@ -14,6 +14,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   dateStrings: true, // pour que les dates soient renvoyées en string et non en Date
+  decimalNumbers: true, // pour que les nombres décimaux soient renvoyés en Number et non en string
 });
 
 module.exports = pool;

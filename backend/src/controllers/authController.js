@@ -51,6 +51,13 @@ async function register(req, res) {
     });
   }
 
+  // Vérification : la date de naissance doit être au format YYYY-MM-DD
+  if (new Date(birthdate).toISOString().slice(0, 10) !== birthdate) {
+    return res.status(400).json({
+      message: "La date de naissance n'est pas valide (format : AAAA-MM-JJ)",
+    });
+  }
+
   // Vérification : l'email ne doit pas être déjà utilisé
   const utilisateurExistant = await userModel.findByEmail(email);
 

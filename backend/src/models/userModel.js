@@ -34,4 +34,29 @@ async function findById(id) {
   return rows[0];
 }
 
-module.exports = { findByEmail, create, findById };
+// Mettre à jour un utilisateur
+async function update(
+  id,
+  firstname,
+  lastname,
+  email,
+  birthdate,
+  monthly_net_income,
+  annual_gross_income,
+) {
+  const [result] = await db.query(
+    "UPDATE users SET firstname=?, lastname=?, email=?, birthdate=?, monthly_net_income=?, annual_gross_income=? WHERE id=?",
+    [
+      firstname,
+      lastname,
+      email,
+      birthdate,
+      monthly_net_income,
+      annual_gross_income,
+      id,
+    ],
+  );
+  return result.affectedRows > 0;
+}
+
+module.exports = { findByEmail, create, findById, update };
