@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Modification du profil avec des données valides : doit renvoyer 200 et le profil à jour, revenus en nombres (US-04).
+url: http://localhost:3000/users/me
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Modifié",
+        "email": "{{emailCree}}",
+        "birthdate": "1999-05-20",
+        "monthly_net_income": 5200.5,
+        "annual_gross_income": 78000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+      
+      pm.test("Le profil est modifié", function () {
+          const u = pm.response.json();
+          pm.expect(u.lastname).to.eql("Modifié");
+          pm.expect(u.birthdate).to.eql("1999-05-20");
+      });
+      
+      pm.test("Les revenus reviennent en nombres", function () {
+          const u = pm.response.json();
+          pm.expect(u.monthly_net_income).to.eql(5200.5);
+          pm.expect(u.annual_gross_income).to.eql(78000);
+      });
+    language: text/javascript
+order: 14000

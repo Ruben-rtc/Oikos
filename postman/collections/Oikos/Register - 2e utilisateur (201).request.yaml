@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Inscrit un deuxième utilisateur et garde son e-mail dans la variable emailAutre, pour le test 409 de la modification.
+url: http://localhost:3000/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Autre",
+        "lastname": "Oikos",
+        "email": "{{$randomEmail}}",
+        "birthdate": "2000-01-15",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+      
+      pm.collectionVariables.set("emailAutre", pm.response.json().email);
+    language: text/javascript
+order: 21000

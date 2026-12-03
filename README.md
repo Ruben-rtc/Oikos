@@ -53,7 +53,7 @@ La collection Postman est enregistrée **dans le dépôt**, au format Postman Na
 1. Ouvrir Postman.
 2. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**.
 3. Choisir le dossier racine du dépôt (`Oikos/`).
-4. En vue **Local**, la collection **Oikos** apparaît avec ses 13 requêtes.
+4. En vue **Local**, la collection **Oikos** apparaît avec ses 23 requêtes.
 
 ### 2. Lancer tous les tests
 
@@ -63,7 +63,7 @@ Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**). Il s'ouvre
 postman collection run "postman/collections/Oikos"
 ```
 
-Résultat attendu dans le tableau final : **13 requêtes, 20 assertions, 0 échec** (colonne *failed* à 0).
+Résultat attendu dans le tableau final : **23 requêtes, 32 assertions, 0 échec** (colonne *failed* à 0).
 
 > **Pourquoi pas le bouton Run ?** Depuis la version 12.38.6, le Collection Runner de Postman s'ouvre vide pour les collections Native Git (vue Local). C'est un bug connu et reproduit par l'équipe Postman : [postmanlabs/postman-app-support#14433](https://github.com/postmanlabs/postman-app-support/issues/14433). La commande ci-dessus fait exactement le même travail.
 >
@@ -90,12 +90,23 @@ Les requêtes s'exécutent dans cet ordre (champ `order` de chaque fichier) :
 | 11 | Users - me sans token (401) | US-03 | 401 sans en-tête `Authorization` |
 | 12 | Users - me token invalide (401) | US-03 | 401 avec un token falsifié |
 | 13 | Users - me OK (200) | US-03, US-04 | 200, profil de l'utilisateur du token, sans mot de passe, date de naissance `2000-01-15` |
+| 14 | Users - modifier OK (200) | US-04 | 200, nom et date modifiés, revenus renvoyés en nombres |
+| 15 | Users - modifier champ manquant (400) | US-04 | 400 |
+| 16 | Users - modifier e-mail invalide (400) | US-04 | 400 |
+| 17 | Users - modifier date impossible (400) | US-04 | 400 avec le 30 février (pas 500) |
+| 18 | Users - modifier date future (400) | US-04 | 400 |
+| 19 | Users - modifier revenu négatif (400) | US-04 | 400 |
+| 20 | Users - modifier revenu non numérique (400) | US-04 | 400 |
+| 21 | Register - 2e utilisateur (201) | US-04 | 201, prépare le test 409 |
+| 22 | Users - modifier e-mail déjà utilisé (409) | US-04 | 409 avec l'e-mail du 2e utilisateur |
+| 23 | Users - modifier sans token (401) | US-03 | 401 |
 
 ### Bon à savoir
 
 - **L'ordre compte.** `Register - OK (201)` inscrit un utilisateur avec un e-mail aléatoire (`{{$randomEmail}}`) et le garde dans la variable de collection `emailCree`. Les requêtes 409 et Login réutilisent cet e-mail, avec le mot de passe `motdepasse123`.
 - `Login - OK (200)` enregistre le token reçu dans la variable de collection `token`, pour les routes protégées (`Authorization: Bearer {{token}}`).
-- Chaque exécution crée un utilisateur de test dans la base. Pour repartir d'une base vide, relancer `backend/database/schema.sql`.
+- `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
+- Chaque exécution crée deux utilisateurs de test dans la base. Pour repartir d'une base vide, relancer `backend/database/schema.sql`.
 - Le hachage du mot de passe (bcrypt) se vérifie dans la base : la colonne `users.password` commence par `$2b$10$`.
 
 ## Arborescence

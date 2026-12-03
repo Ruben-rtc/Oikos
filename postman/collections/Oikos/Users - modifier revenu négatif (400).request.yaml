@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Modification avec un revenu net mensuel négatif : doit renvoyer 400 (US-04).
+url: http://localhost:3000/users/me
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Modifié",
+        "email": "{{emailCree}}",
+        "birthdate": "1999-05-20",
+        "monthly_net_income": -100,
+        "annual_gross_income": 78000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 19000
