@@ -17,7 +17,7 @@ git push ──▶ GitHub lit .github/workflows/ci.yml ──▶ lance 3 « jobs
     installe Node 26                       démarre une base MySQL              installe les dépendances
     npm ci                                 crée les tables (schema.sql)        npm run build (Vite)
     vérifie la syntaxe des .js             démarre le serveur
-    npm test (node --test)                 lance la collection Postman (Newman)
+    npm test (node --test)                 lance la collection Postman (Postman CLI)
 ```
 
 - **Le fichier qui décrit tout :** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). Chaque étape y est commentée.
@@ -58,18 +58,18 @@ Il teste **l'API complète**, comme le ferait Postman, mais automatiquement :
 1. Il démarre un serveur **MySQL 8.4** vide.
 2. Il exécute `backend/database/schema.sql` pour créer la base et les tables.
 3. Il démarre ton serveur (`node server.js`), avec les variables d'environnement définies dans `ci.yml` à la place du `.env`.
-4. Il lance ta collection Postman avec **Newman**, la version en ligne de commande de Postman. Chaque test écrit dans l'onglet *Tests* (ou *Scripts › Post-response*) de tes requêtes est vérifié.
+4. Il lance ta collection Postman avec le **Postman CLI**, la version en ligne de commande de Postman. Il lit directement les fichiers YAML de `postman/collections/Oikos/` (format Native Git) : il n'y a rien à exporter. Chaque test écrit dans *Scripts › Post-response* de tes requêtes est vérifié.
+5. Il garde le **rapport HTML** des tests : en bas de la page de l'exécution, rubrique **Artifacts**, télécharger `rapport-tests-postman`.
 
-**Pour l'activer, il faut deux choses :**
-- **La collection :** exporte-la depuis Postman (*Export* › *Collection v2.1*) dans `postman/`, avec un nom qui finit par **`.postman_collection.json`** (par exemple `postman/oikos.postman_collection.json`). Tant que ce fichier n'existe pas, le job s'affiche vert, avec la note « tests Postman ignorés ».
-- **La variable d'adresse :** dans tes requêtes, utilise la variable `{{baseUrl}}` pour l'adresse du serveur (`{{baseUrl}}/auth/login`). Le workflow lui donne la valeur `http://localhost:3000`.
+Les requêtes appellent directement `http://localhost:3000` : c'est le port que la CI donne au serveur (`PORT: 3000` dans `ci.yml`).
 
-**`schema.sql` doit être autonome :** il commence par `CREATE DATABASE IF NOT EXISTS oikos;` puis `USE oikos;`, car la CI part d'un serveur MySQL vide.
+**`schema.sql` doit être autonome :** il crée la base (`CREATE DATABASE oikos`) puis la sélectionne (`USE oikos;`), car la CI part d'un serveur MySQL vide.
 
-**En local**, avec ton serveur démarré :
+**En local**, c'est exactement la même commande, avec ton serveur démarré (voir la section *Tester l'API avec Postman* du README) :
 
 ```bash
-npx newman run postman/oikos.postman_collection.json --env-var baseUrl=http://localhost:3000
+npm install -g postman-cli     # une seule fois
+postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
 ### 3. Frontend · build
@@ -85,7 +85,7 @@ Il vérifie que l'application Vue **se construit** sans erreur (`npm run build`)
 | ❌ à « Lancer les tests unitaires » | Un test échoue. Le nom du test, la valeur attendue et la valeur obtenue sont affichés. |
 | ❌ à « Démarrer le serveur » | Le serveur plante au démarrage. Ses logs sont affichés juste en dessous. |
 | ❌ à « Créer la base de données » | Une erreur SQL dans `schema.sql`. |
-| ❌ à « Lancer la collection Postman » | Une requête n'a pas le résultat attendu. Newman affiche la requête et le test en échec. |
+| ❌ à « Lancer la collection Postman » | Une requête n'a pas le résultat attendu. Le Postman CLI affiche la requête et le test en échec ; le rapport HTML (rubrique **Artifacts**) donne le détail. |
 
 ## Lien avec GitHub Projects
 

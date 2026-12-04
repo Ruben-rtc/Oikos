@@ -1,0 +1,49 @@
+# Sprint 3 · 30 novembre – 11 décembre 2026
+
+**Objectif :** terminer les user stories reportées (US-02 à US-06), gérer les charges (US-07), puis les calculs (US-08 à US-10) et les objectifs (US-11).
+
+## Séances
+
+| Date | Durée | Tâche | Issue | Remarques |
+|------|-------|-------|-------|-----------|
+| 02.12.2026 | | US-02 · Connexion `POST /auth/login` : vérification avec `bcrypt.compare`, token JWT | US-02 (#8) | Même message d'erreur pour un e-mail inconnu et un mauvais mot de passe |
+| 02.12.2026 | | README : comment lancer la collection Postman | T-10 (#23) | Le bouton Run de Postman est vide pour les collections Native Git (bug Postman #14433) |
+| 02.12.2026 | | US-03 · Middleware `auth` : lit `Authorization: Bearer <token>`, 401 sans token ou avec un token invalide | US-03 (#9) | |
+| 02.12.2026 | | US-04 · `GET /users/me` : profil de l'utilisateur connecté, sans le mot de passe | US-04 (#10) | Date de naissance décalée d'un jour (fuseau horaire) : corrigé avec `dateStrings: true` |
+| 03.12.2026 | | US-04 · `PUT /users/me` : validation (400), e-mail d'un autre compte (409) | US-04 (#10) | Revenus renvoyés en texte : corrigé avec `decimalNumbers: true` |
+| 03.12.2026 | | Dates impossibles (30 février) refusées dans l'inscription et le profil | US-01, US-04 | Avant : erreur 500 de MySQL ; maintenant : 400 |
+| 03.12.2026 | | Tests Postman du profil (US-03, US-04) | US-04 (#10) | |
+| 03.12.2026 | | US-05 · `POST /categories` : validation, nom trop long, 409 si le nom existe déjà chez moi | US-05 (#11) | Deux utilisateurs peuvent avoir une catégorie du même nom |
+| 03.12.2026 | | US-04 · `DELETE /users/me` : supprime le compte et toutes ses données | US-04 (#10) | Grâce aux `ON DELETE CASCADE` du MLD |
+| 04.12.2026 | | US-05 · `GET`, `PUT`, `DELETE /categories` : 404 si la catégorie n'est pas à moi | US-05 (#11) | `WHERE id = ? AND user_id = ?` dans chaque requête |
+| 04.12.2026 | | Collection Postman rangée en dossiers par user story, lancée avec le Postman CLI | T-07 (#20) | Rapport HTML (`-r cli,html`) ; tests lancés depuis le terminal de VS Code |
+| 04.12.2026 | | US-07 · CRUD des charges : validation (montant, fréquence 1/3/6/12, date), 404, 409 | US-07 (#13) | `JOIN` avec `categories`, car la table des charges n'a pas de `user_id` |
+| 04.12.2026 | | US-06 · Nombre de charges sur `GET` et `DELETE /categories/:id` | US-06 (#12) | Compté **avant** la suppression, sinon la cascade a déjà tout effacé |
+| 04.12.2026 | | Tests Postman des charges et de la suppression d'une catégorie avec charges | US-06, US-07 | 75 requêtes, 95 assertions, 0 échec |
+| 04.12.2026 | | US-08 · Coût mensuel des charges : service de calcul et tests unitaires (en cours) | US-08 (#14) | |
+
+## Difficultés
+
+- **Faille de sécurité dans `PUT /charges/:id`** : on pouvait déplacer sa charge dans la catégorie d'un autre utilisateur. Corrigé en vérifiant dans le contrôleur que la nouvelle catégorie m'appartient (404 sinon).
+- **Erreurs 500 de MySQL** quand une valeur dépasse la colonne (nom de plus de 100 caractères, libellé de plus de 50). Corrigé avec des vérifications de longueur qui renvoient 400.
+- **Noms de fonctions qui ne correspondent pas** entre la route et le `module.exports` du contrôleur : le serveur ne démarrait plus (`argument handler must be a function`).
+- **Un deuxième `module.exports = {}`** resté en bas d'un fichier remplaçait le premier.
+- **Postman** : le Collection Runner s'ouvre vide, et l'onglet de l'historique affiche « Fetch Failed », car la collection est locale. Les tests passent par le Postman CLI.
+
+## Ce que j'ai appris
+
+- JWT : créer un token à la connexion (`jwt.sign`) et le vérifier dans un middleware (`jwt.verify`).
+- Middleware Express et `next()`, `router.use(auth)` pour protéger toutes les routes d'un fichier.
+- `req.params` (texte) et `req.body`, et pourquoi `5 !== "5"`.
+- Jointures SQL (`JOIN`), alias et `ON DELETE CASCADE`.
+- Attraper une erreur MySQL (`ER_DUP_ENTRY`) avec `try/catch` pour renvoyer 409 au lieu de 500.
+- Tester une API automatiquement avec Postman : variables de collection, ordre des requêtes, assertions.
+
+## Revue de sprint
+
+*(à compléter le 11.12)*
+
+- **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07.
+- **En cours :** US-08.
+- **Reporté :**
+- **Ressenti / ce que je ferais autrement :**

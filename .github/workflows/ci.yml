@@ -51,7 +51,7 @@ jobs:
       - name: Lancer les tests unitaires
         run: npm test
 
-  # 2. API : démarre le serveur avec une vraie base MySQL et lance la collection Postman (Newman)
+  # 2. API : démarre le serveur avec une vraie base MySQL et lance la collection Postman (Postman CLI)
   backend-api:
     name: Backend · tests Postman
     runs-on: ubuntu-latest
@@ -82,19 +82,7 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v5
 
-      - name: Chercher la collection Postman
-        id: collection
-        run: |
-          file=$(ls postman/*.postman_collection.json 2>/dev/null | head -n 1)
-          if [ -n "$file" ]; then
-            echo "file=$file" >> "$GITHUB_OUTPUT"
-            echo "Collection trouvée : $file"
-          else
-            echo "::notice::Pas encore de collection dans postman/ : tests Postman ignorés."
-          fi
-
       - name: Installer Node.js
-        if: steps.collection.outputs.file
         uses: actions/setup-node@v5
         with:
           node-version: 26
@@ -102,16 +90,13 @@ jobs:
           cache-dependency-path: backend/package-lock.json
 
       - name: Installer les dépendances
-        if: steps.collection.outputs.file
         working-directory: backend
         run: npm ci
 
       - name: Créer la base de données (schema.sql)
-        if: steps.collection.outputs.file
         run: mysql -h 127.0.0.1 -uroot -proot < backend/database/schema.sql
 
       - name: Démarrer le serveur
-        if: steps.collection.outputs.file
         working-directory: backend
         run: |
           node server.js > server.log 2>&1 &
@@ -121,12 +106,24 @@ jobs:
           done
           echo "::error::Le serveur n'a pas démarré"; cat server.log; exit 1
 
-      - name: Lancer la collection Postman avec Newman
-        if: steps.collection.outputs.file
-        run: npx --yes newman@6.2.1 run "${{ steps.collection.outputs.file }}" --env-var baseUrl=http://localhost:3000
+      - name: Installer le Postman CLI
+        run: npm install -g postman-cli@1.97.1
+
+      # Même commande qu'en local (voir README) : lit les fichiers YAML de la collection (Native Git)
+      - name: Lancer la collection Postman
+        run: postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
+
+      # Le rapport HTML se télécharge en bas de la page de l'exécution, rubrique « Artifacts »
+      - name: Garder le rapport HTML des tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests-postman
+          path: rapport-tests.html
+          if-no-files-found: ignore
 
       - name: Afficher les logs du serveur en cas d'échec
-        if: failure() && steps.collection.outputs.file
+        if: failure()
         run: cat backend/server.log
 
   # 3. Frontend : vérifie que l'application Vue se construit sans erreur
