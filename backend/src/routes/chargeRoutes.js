@@ -1,21 +1,41 @@
 /**
  * Fichier     : backend/src/routes/chargeRoutes.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 04.12.2026
  * Description : Routes CRUD des charges et routes de calcul (mensuel, échéances).
  */
 
+// Importer express et créer un routeur
 const express = require('express');
+// Créer un routeur Express
 const router = express.Router();
+// Importer le middleware d'authentification et le contrôleur des charges
+const auth = require('../middlewares/auth');
+// Importer le contrôleur des charges
+const chargeController = require('../controllers/chargeController');
 
-// TODO : protéger toutes les routes avec le middleware auth
+// Les routes sont protégées par le middleware d'authentification
+router.use(auth);
+
 // Attention : déclarer /mensuel et /echeances AVANT /:id
 // TODO : GET    /charges/mensuel
 // TODO : GET    /charges/echeances?jours=30
-// TODO : GET    /charges
-// TODO : GET    /charges/:id
-// TODO : POST   /charges
-// TODO : PUT    /charges/:id
-// TODO : DELETE /charges/:id
 
+// Lister les charges de l'utilisateur connecté
+router.get('/', chargeController.getAll);
+
+// Afficher les charges de l'utilisateur connecté par ID
+router.get('/:id', chargeController.getById);
+
+// Créer une charge pour l'utiliseur connecté
+router.post('/', chargeController.create);
+
+// Modifier une charge de l'utilisateur connecté
+router.put('/:id', chargeController.update);
+
+// Supprimer une charge de l'utilisateur connecté
+router.delete('/:id', chargeController.remove);
+
+
+// Exporter le routeur
 module.exports = router;

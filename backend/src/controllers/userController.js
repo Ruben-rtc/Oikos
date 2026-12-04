@@ -44,7 +44,7 @@ async function updateMe(req, res) {
     return res.status(400).json({ message: "Champs obligatoires manquants" });
   }
 
-  // 2. E-mail invalide, date invalide (400) : copie tes tests de register
+  // 2. E-mail invalide, date invalide (400)
 
   if (!formatEmail.test(email)) {
     return res.status(400).json({ message: "E-mail invalide" });

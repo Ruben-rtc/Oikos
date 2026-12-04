@@ -19,25 +19,29 @@
 // TODO : exporter l'application
 
 // Import de express depuis package.json
-const express = require('express');
+const express = require("express");
 
-// Créer l'application 
+// Créer l'application
 const app = express();
 
 // Lire le JSON
 app.use(express.json());
 
 // Brancher les routes d'authentification
-const authRoutes = require('./routes/authRoutes');
-app.use('/auth',authRoutes)
+const authRoutes = require("./routes/authRoutes");
+app.use("/auth", authRoutes);
 
 // Brancher les routes de l'utilisateur
-const userRoutes = require('./routes/userRoutes');
-app.use('/users',userRoutes)
+const userRoutes = require("./routes/userRoutes");
+app.use("/users", userRoutes);
 
 // Brancher les routes des catégories
-const categoryRoutes = require('./routes/categoryRoutes');
-app.use('/categories',categoryRoutes)
+const categoryRoutes = require("./routes/categoryRoutes");
+app.use("/categories", categoryRoutes);
+
+// Brancher les routes des charges
+const chargeRoutes = require("./routes/chargeRoutes");
+app.use("/charges", chargeRoutes);
 
 // Exporter l'application
-module.exports = app
+module.exports = app;
