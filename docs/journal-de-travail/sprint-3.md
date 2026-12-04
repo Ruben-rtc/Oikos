@@ -22,6 +22,9 @@
 | 04.12.2026 | | Tests Postman des charges et de la suppression d'une catégorie avec charges | US-06, US-07 | 75 requêtes, 95 assertions, 0 échec |
 | 04.12.2026 | | US-08 · `GET /charges/mensuel` : coût mensuel de chaque charge, total du mois et par type | US-08 (#14) | Totaux arrondis **après** la somme (3 × 8.33 = 24.99, mais 3 × 100/12 = 25) |
 | 04.12.2026 | | Tests unitaires du calcul (`node:test`, 7 tests) et tests Postman de l'US-08 | US-08 (#14), T-11 (#24) | Tests unitaires écrits par l'IA à ma demande ; collection : 88 requêtes, 118 assertions, 0 échec |
+| 04.12.2026 | | US-09 · Service `echeances` : prochaine échéance calculée depuis la date de référence, fins de mois, 29 février | US-09 (#15) | Toujours repartir de la date de **référence** (référence + n × fréquence), sinon une charge au 31 reste bloquée au 28 après février |
+| 04.12.2026 | | US-09 · `GET /charges/echeances?jours=30` : `req.query`, 30 par défaut, 400 si négatif, décimal, texte ou > 365 | US-09 (#15) | |
+| 04.12.2026 | | Tests unitaires (14 tests) et tests Postman de l'US-09 | US-09 (#15), T-11 (#24) | Tests unitaires écrits par l'IA à ma demande ; dates Postman calculées depuis le jour même ; collection : 105 requêtes, 152 assertions, 0 échec |
 
 ## Difficultés
 
@@ -39,12 +42,14 @@
 - Jointures SQL (`JOIN`), alias et `ON DELETE CASCADE`.
 - Attraper une erreur MySQL (`ER_DUP_ENTRY`) avec `try/catch` pour renvoyer 409 au lieu de 500.
 - Tester une API automatiquement avec Postman : variables de collection, ordre des requêtes, assertions.
+- Tests unitaires avec `node:test` : passer la date du jour en paramètre pour que le résultat ne change pas d'un jour à l'autre.
+- Calculs de dates : `Date.UTC`, le « jour 0 » d'un mois pour trouver son dernier jour, comparer des dates texte `AAAA-MM-JJ` avec `<` et `<=`.
+- `req.query` pour les paramètres après le `?` dans l'URL (toujours du texte, comme `req.params`).
 
 ## Revue de sprint
 
 *(à compléter le 11.12)*
 
-- **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07.
-- **En cours :** US-08 (tout est fait, reste à commiter).
+- **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09.
 - **Reporté :**
 - **Ressenti / ce que je ferais autrement :**

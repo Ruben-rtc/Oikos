@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Trimestrielle, première échéance dans 10 jours. (US-09)
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Facture dans 10 jours",
+        "amount": 240,
+        "frequency_months": 3,
+        "reference_date": "{{dans10Jours}}",
+        "category_id": {{categorieEcheancesId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 12000

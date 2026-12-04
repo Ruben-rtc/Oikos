@@ -73,7 +73,7 @@ Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `back
 postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **88 requêtes, 118 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **105 requêtes, 152 assertions, 0 échec** (colonne *failed* à 0).
 - `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
 Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
@@ -85,7 +85,7 @@ Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire 
 Avec l'application **Postman Desktop** (version 12 ou plus récente) :
 
 1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
-2. En vue **Local**, la collection **Oikos** apparaît avec ses 88 requêtes, rangées en 7 dossiers (un par groupe de user stories).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 105 requêtes, rangées en 8 dossiers (un par groupe de user stories).
 3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
 
 Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
@@ -94,7 +94,7 @@ Chaque requête peut aussi être envoyée une par une avec **Send**. Le résulta
 
 ### 4. Ce que la collection vérifie
 
-Les requêtes sont rangées en 7 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+Les requêtes sont rangées en 8 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
 
 #### 1 - Authentification (US-01, US-02)
 
@@ -212,14 +212,38 @@ Au début de ce dossier, le 1er utilisateur n'a plus aucune charge (supprimées 
 | 83 | Mensuel - coût de chaque charge (200) | US-08 | **seulement** mes 7 charges ; 1500 → 1500, 240 / 3 → 80, 600 / 6 → 100, 335 / 12 → 27.92 |
 | 84 | Mensuel - totaux du mois et par type (200) | US-08 | `total_need` 1627.92, `total_want` 105 (pas 104.99), `total` 1732.92 : arrondis **après** la somme |
 
-#### 7 - Suppression du compte (US-04)
+#### 7 - Factures à venir (US-09)
+
+On supprime d'abord les catégories de l'US-08 (et leurs charges, par cascade) pour repartir de zéro. Les dates des charges sont **calculées depuis la date du jour** par le script *Pre-request* de la requête 87, pour que les tests passent n'importe quel jour. Les fins de mois et le 29 février sont vérifiés par les tests unitaires (`backend/tests/unit/echeances.test.js`).
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
-| 85 | Users - supprimer sans token (401) | US-03 | 401 |
-| 86 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
-| 87 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
-| 88 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
+| 85 | Categories - supprimer « Habitation » (nettoyage, 200) | US-08 | 200, nettoyage |
+| 86 | Categories - supprimer « Sorties » (nettoyage, 200) | US-08 | 200, nettoyage |
+| 87 | Echeances - sans charge (200) | US-09 | 200, liste vide et total 0 ; 30 jours par défaut (`from` = aujourd'hui, `to` = aujourd'hui + 30) |
+| 88 | Echeances - sans token (401) | US-03 | 401 |
+| 89 | Echeances - jours négatif (400) | US-09 | 400 avec `?jours=-5` |
+| 90 | Echeances - jours non numérique (400) | US-09 | 400 avec `?jours=abc` |
+| 91 | Echeances - jours décimal (400) | US-09 | 400 avec `?jours=1.5` |
+| 92 | Echeances - jours trop grand (400) | US-09 | 400 avec `?jours=400` (maximum 365) |
+| 93 | Categories - créer une catégorie pour les factures (201) | US-09 | 201, « Factures » (`categorieEcheancesId`) |
+| 94 | Charges - créer « Facture aujourd'hui » (201) | US-09 | 20, mensuelle, échéance aujourd'hui |
+| 95 | Charges - créer « Loyer annuel » (201) | US-09 | 1500, annuelle, référence il y a un an |
+| 96 | Charges - créer « Facture dans 10 jours » (201) | US-09 | 240, trimestrielle |
+| 97 | Charges - créer « Facture dans 30 jours » (201) | US-09 | 50, mensuelle, pile à la limite |
+| 98 | Charges - créer « Facture dans 45 jours » (201) | US-09 | 600, semestrielle |
+| 99 | Echeances - 30 jours par défaut (200) | US-09 | 4 factures **triées par date** ; aujourd'hui = 0 jour ; échéance du loyer **calculée** (référence + 12 mois) ; limite de 30 jours **incluse** ; total 1810 ; pas les charges du 2e utilisateur |
+| 100 | Echeances - 60 jours (200) | US-09 | 5 factures, celle dans 45 jours en dernier ; total 2410 |
+| 101 | Echeances - 0 jour, seulement aujourd'hui (200) | US-09 | 1 facture, total 20 |
+
+#### 8 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 102 | Users - supprimer sans token (401) | US-03 | 401 |
+| 103 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 104 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 105 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
@@ -228,7 +252,8 @@ Au début de ce dossier, le 1er utilisateur n'a plus aucune charge (supprimées 
 - `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
 - Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
 - Les charges gardent leurs id dans `chargeId`, `chargeId2` et `chargeAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404).
-- Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`.
+- Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`, celle des factures à venir dans `categorieEcheancesId`.
+- Les dates de l'US-09 (`aujourdhui`, `dans10Jours`, `dans30Jours`, `dans45Jours`, `dans60Jours`, `loyerReference`, `loyerEcheance`) sont recalculées à chaque exécution.
 - **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
 - La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories et charges, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.
 - Le hachage du mot de passe (bcrypt) se vérifie dans la base : la colonne `users.password` commence par `$2b$10$`.

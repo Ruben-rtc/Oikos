@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Mensuelle, première échéance dans 30 jours : pile à la limite, elle doit être comprise. (US-09)
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Facture dans 30 jours",
+        "amount": 50,
+        "frequency_months": 1,
+        "reference_date": "{{dans30Jours}}",
+        "category_id": {{categorieEcheancesId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 13000

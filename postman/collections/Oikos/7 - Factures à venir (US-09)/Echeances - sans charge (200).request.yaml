@@ -1,0 +1,54 @@
+$kind: http-request
+description: |-
+  L'utilisateur n'a aucune charge : liste vide et total 0, pas une erreur. Sans ?jours, la période est de 30 jours (US-09).
+  Le script Pre-request calcule les dates utilisées par les requêtes suivantes (aujourdhui, dans10Jours, dans30Jours, …).
+url: http://localhost:3000/charges/echeances
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Dates calculées depuis aujourd'hui, pour que les tests passent n'importe quel jour (format AAAA-MM-JJ)
+      const texte = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const dansJours = (n) => {
+          const d = new Date();
+          d.setDate(d.getDate() + n);
+          return texte(d);
+      };
+
+      pm.collectionVariables.set("aujourdhui", dansJours(0));
+      pm.collectionVariables.set("dans10Jours", dansJours(10));
+      pm.collectionVariables.set("dans30Jours", dansJours(30));
+      pm.collectionVariables.set("dans45Jours", dansJours(45));
+      pm.collectionVariables.set("dans60Jours", dansJours(60));
+
+      // Loyer annuel : date de référence il y a un an, prochaine échéance dans 5 jours
+      // (6 jours si ça tombe un 29 février, qui n'existait pas l'année d'avant)
+      let loyerEcheance = dansJours(5);
+      if (loyerEcheance.slice(5) === "02-29") {
+          loyerEcheance = dansJours(6);
+      }
+      pm.collectionVariables.set("loyerEcheance", loyerEcheance);
+      pm.collectionVariables.set("loyerReference", (Number(loyerEcheance.slice(0, 4)) - 1) + loyerEcheance.slice(4));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resultat = pm.response.json();
+
+      pm.test("Liste vide et total 0", function () {
+          pm.expect(resultat.charges).to.have.lengthOf(0);
+          pm.expect(resultat.total).to.eql(0);
+      });
+
+      pm.test("30 jours par défaut : du jour même à aujourd'hui + 30", function () {
+          pm.expect(resultat.from).to.eql(pm.collectionVariables.get("aujourdhui"));
+          pm.expect(resultat.to).to.eql(pm.collectionVariables.get("dans30Jours"));
+      });
+    language: text/javascript
+order: 3000

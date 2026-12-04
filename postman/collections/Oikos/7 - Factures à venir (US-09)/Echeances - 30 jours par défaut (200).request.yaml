@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  Sans ?jours : les factures des 30 prochains jours, triées par date, avec le total des montants (US-09).
+  Attendu : Facture aujourd'hui (0 j), Loyer annuel (5 j), Facture dans 10 jours, Facture dans 30 jours (limite incluse). La facture dans 45 jours n'y est pas. Total : 20 + 1500 + 240 + 50 = 1810.
+url: http://localhost:3000/charges/echeances
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resultat = pm.response.json();
+      const labels = resultat.charges.map((c) => c.label);
+      const charge = (label) => resultat.charges.find((c) => c.label === label);
+
+      pm.test("4 factures, triées de la plus proche à la plus lointaine", function () {
+          pm.expect(labels).to.eql(["Facture aujourd'hui", "Loyer annuel", "Facture dans 10 jours", "Facture dans 30 jours"]);
+      });
+
+      pm.test("Une échéance aujourd'hui compte (0 jour)", function () {
+          pm.expect(charge("Facture aujourd'hui").days_left).to.eql(0);
+      });
+
+      pm.test("Prochaine échéance calculée : référence il y a un an + 12 mois", function () {
+          pm.expect(charge("Loyer annuel").next_due_date).to.eql(pm.collectionVariables.get("loyerEcheance"));
+      });
+
+      pm.test("Nombre de jours restants", function () {
+          pm.expect(charge("Facture dans 10 jours").days_left).to.eql(10);
+          pm.expect(charge("Facture dans 10 jours").next_due_date).to.eql(pm.collectionVariables.get("dans10Jours"));
+      });
+
+      pm.test("La limite est incluse : une facture dans 30 jours est comprise", function () {
+          pm.expect(charge("Facture dans 30 jours").days_left).to.eql(30);
+      });
+
+      pm.test("Total des montants = 1810", function () {
+          pm.expect(resultat.total).to.eql(1810);
+      });
+
+      pm.test("Pas les charges du 2e utilisateur", function () {
+          const ids = resultat.charges.map((c) => c.id);
+          pm.expect(ids).to.not.include(Number(pm.collectionVariables.get("chargeAutreId")));
+      });
+    language: text/javascript
+order: 15000

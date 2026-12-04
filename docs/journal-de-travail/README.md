@@ -22,4 +22,4 @@ Un fichier par sprint, avec ce qui a été fait séance par séance, les difficu
 
 Comme le prévoit la règle du module, l'assistant IA (Claude) a servi de **tuteur** : explications, modèles de code à trous, relecture du code, vérification des routes avec `curl`. Le code de l'application (routes, contrôleurs, modèles, middleware) a été écrit par moi à partir de ces modèles.
 
-Ont été générés avec l'IA, puis relus : le diagramme du MLD en PDF, les fichiers de requêtes Postman (YAML), les sections Postman et CI du README, la documentation `docs/ci.md`, le workflow GitHub Actions et ce journal (à partir de l'historique Git).
+Ont été générés avec l'IA, puis relus : le diagramme du MLD en PDF, les fichiers de requêtes Postman (YAML), les tests unitaires (`backend/tests/unit/`), les sections Postman et CI du README, la documentation `docs/ci.md`, le workflow GitHub Actions et ce journal (à partir de l'historique Git).

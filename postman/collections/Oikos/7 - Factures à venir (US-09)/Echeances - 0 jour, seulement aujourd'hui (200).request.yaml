@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  ?jours=0 : seulement les factures du jour même (US-09).
+url: http://localhost:3000/charges/echeances?jours=0
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resultat = pm.response.json();
+
+      pm.test("Seulement la facture d'aujourd'hui, total 20", function () {
+          pm.expect(resultat.charges).to.have.lengthOf(1);
+          pm.expect(resultat.charges[0].label).to.eql("Facture aujourd'hui");
+          pm.expect(resultat.total).to.eql(20);
+      });
+    language: text/javascript
+order: 17000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  ?jours=400 (plus de 365 jours) : doit renvoyer 400 avec un message (US-09).
+url: http://localhost:3000/charges/echeances?jours=400
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Un message explique l'erreur", function () {
+          pm.expect(pm.response.json().message).to.be.a("string");
+      });
+    language: text/javascript
+order: 8000

@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  ?jours=60 : la facture dans 45 jours apparaît en dernier. Total : 1810 + 600 = 2410 (US-09).
+url: http://localhost:3000/charges/echeances?jours=60
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resultat = pm.response.json();
+
+      pm.test("5 factures, la plus lointaine en dernier", function () {
+          pm.expect(resultat.charges).to.have.lengthOf(5);
+          pm.expect(resultat.charges[4].label).to.eql("Facture dans 45 jours");
+          pm.expect(resultat.charges[4].days_left).to.eql(45);
+      });
+
+      pm.test("Période de 60 jours", function () {
+          pm.expect(resultat.to).to.eql(pm.collectionVariables.get("dans60Jours"));
+      });
+
+      pm.test("Total des montants = 2410", function () {
+          pm.expect(resultat.total).to.eql(2410);
+      });
+    language: text/javascript
+order: 16000

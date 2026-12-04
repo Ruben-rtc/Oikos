@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  Factures à venir (GET /charges/echeances?jours=30) : les charges dont la prochaine échéance tombe dans les N prochains jours, triées par date, avec leur total.
+  Les dates des charges sont calculées depuis la date du jour (script Pre-request de « Echeances - sans charge »), pour que les tests passent n'importe quel jour. Les fins de mois et le 29 février sont vérifiés par les tests unitaires (backend/tests/unit/echeances.test.js).
+order: 7000

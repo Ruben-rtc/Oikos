@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Semestrielle, première échéance dans 45 jours : hors des 30 jours, mais dans les 60. (US-09)
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Facture dans 45 jours",
+        "amount": 600,
+        "frequency_months": 6,
+        "reference_date": "{{dans45Jours}}",
+        "category_id": {{categorieEcheancesId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 14000

@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Annuelle, date de référence il y a un an : la prochaine échéance est CALCULÉE (référence + 12 mois), dans 5 jours. (US-09)
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer annuel",
+        "amount": 1500,
+        "frequency_months": 12,
+        "reference_date": "{{loyerReference}}",
+        "category_id": {{categorieEcheancesId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 11000
