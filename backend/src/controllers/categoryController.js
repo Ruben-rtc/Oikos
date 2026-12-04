@@ -55,6 +55,11 @@ async function getById(req, res) {
         return res.status(404).json({ message: "Catégorie introuvable" });
     }
 
+    // Ajouter le nombre de charges à la réponse pour prévenir avant une suppression
+    // Ajoute une propriété à l'objet pour avoir une réponse de type { "id": 5, "name": "Logement", "type": "need", "expense_count": 3 }
+    categorie.expense_count = await
+    categoryModel.countExpenses(categorie.id)
+
     return res.status(200).json(categorie);
 }
 
@@ -106,11 +111,14 @@ async function remove(req, res) {
         return res.status(404).json({ message: "Catégorie introuvable" });
     }
 
+    // Compter les charges AVANT de supprimer : après, la cascade les aura effacées
+    const nbCharges = await
+    categoryModel.countExpenses(id)
+
     // 2. Supprimer la catégorie (200)
     await categoryModel.remove(id, req.userId);
-    return res.status(200).json({ message: "Catégorie supprimée" });
+    return res.status(200).json({ message: "Catégorie supprimée", expense_count: nbCharges });
 }
 
-
-
+// Exports 
 module.exports = { create, getAll, getById, update, remove };

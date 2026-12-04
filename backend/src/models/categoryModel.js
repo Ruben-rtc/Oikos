@@ -52,6 +52,15 @@ async function update(id, name, type, userId) {
     return result.affectedRows > 0;
 }
 
+// Compter les charges d'une catégorie pour un utilisateur (pour le 400)
+async function countExpenses(categoryId) {
+    const [rows] = await db.query(
+        "SELECT COUNT(*) AS total FROM expenses WHERE category_id=?",
+        [categoryId],
+    );
+    return rows[0].total;
+}
+
 // Supprimer une catégorie de l'utilisateur
 async function remove(id, userId) {
     const [result] = await db.query(
@@ -62,4 +71,4 @@ async function remove(id, userId) {
 }
 
 // Exports des fonctions du modèle Catégorie pour les utiliser dans le controller
-module.exports = { findByName, findById, create, findAllByUser, update, remove };
+module.exports = { findByName, findById, create, findAllByUser, update, countExpenses, remove };
