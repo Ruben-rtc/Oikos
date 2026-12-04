@@ -17,8 +17,8 @@ const chargeController = require('../controllers/chargeController');
 // Les routes sont protégées par le middleware d'authentification
 router.use(auth);
 
-// Attention : déclarer /mensuel et /echeances AVANT /:id
-// TODO : GET    /charges/mensuel
+// Coût mensuel de chque carge et totaux de mois
+router.get('/mensuel', chargeController.getMensuel);
 // TODO : GET    /charges/echeances?jours=30
 
 // Lister les charges de l'utilisateur connecté

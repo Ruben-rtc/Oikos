@@ -10,6 +10,7 @@
 
 const chargeModel = require("../models/chargeModel");
 const categoryModel = require("../models/categoryModel");
+const { resumeMensuel }= require("../services/mensualisation");
 
 // Fréquences autorisées (en mois), comme la contrainte CheckExpenseFrequency
 const FREQUENCES_AUTORISEES = [1, 3, 6, 12];
@@ -157,4 +158,10 @@ async function remove(req, res) {
     return res.status(200).json({ message: "Charge supprimée" });
 }
 
-module.exports = { create, getAll, getById, update, remove };
+// Coût mensuel de chaque charge et totaux du mois
+async function getMensuel(req, res) {
+    const charges = await chargeModel.findAllByUser(req.userId);
+    return res.status(200).json(resumeMensuel(charges));
+}
+
+module.exports = { create, getAll, getById, update, remove, getMensuel };
