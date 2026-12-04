@@ -4,3 +4,8 @@ description: |-
 variables:
   emailCree: ""
   emailAutre: ""
+  token: ""
+  token2: ""
+  categorieId: ""
+  categorieId2: ""
+  categorieAutreId: ""

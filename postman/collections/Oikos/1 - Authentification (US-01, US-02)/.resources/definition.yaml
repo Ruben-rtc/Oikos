@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Inscription et connexion. Crée les deux utilisateurs de test (emailCree, emailAutre) et récupère leurs tokens (token, token2).
+order: 1000

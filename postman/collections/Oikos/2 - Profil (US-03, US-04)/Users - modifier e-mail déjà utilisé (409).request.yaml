@@ -1,6 +1,6 @@
 $kind: http-request
 description: |-
-  Modification avec un revenu brut annuel en texte : doit renvoyer 400 (US-04).
+  Modification avec l'e-mail du 2e utilisateur (emailAutre) : doit renvoyer 409 (US-04).
 url: http://localhost:3000/users/me
 method: PUT
 headers:
@@ -12,16 +12,16 @@ body:
     {
         "firstname": "Test",
         "lastname": "Modifié",
-        "email": "{{emailCree}}",
+        "email": "{{emailAutre}}",
         "birthdate": "1999-05-20",
         "monthly_net_income": 5200.5,
-        "annual_gross_income": "abc"
+        "annual_gross_income": 78000
     }
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Statut 400", function () {
-          pm.response.to.have.status(400);
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
       });
     language: text/javascript
-order: 20000
+order: 11000

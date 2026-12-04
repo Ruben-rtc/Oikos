@@ -36,4 +36,4 @@ scripts:
           pm.expect(u.annual_gross_income).to.eql(78000);
       });
     language: text/javascript
-order: 14000
+order: 4000

@@ -1,0 +1,13 @@
+$kind: http-request
+description: |-
+  Suppression du compte sans en-tête Authorization : doit renvoyer 401 (US-03).
+url: http://localhost:3000/users/me
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 1000

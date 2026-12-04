@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Création d'une 2e catégorie « Logement » chez le même utilisateur : doit renvoyer 409 (US-05).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Logement",
+        "type": "want"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 6000

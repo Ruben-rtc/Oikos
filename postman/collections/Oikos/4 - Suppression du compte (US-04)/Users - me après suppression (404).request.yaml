@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Profil avec le token du compte supprimé : doit renvoyer 404, le compte n'existe plus (US-04).
+url: http://localhost:3000/users/me
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 3000

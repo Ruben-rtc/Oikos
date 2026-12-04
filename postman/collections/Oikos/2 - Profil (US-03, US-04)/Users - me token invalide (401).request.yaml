@@ -1,8 +1,11 @@
 $kind: http-request
 description: |-
-  Profil sans en-tête Authorization : le middleware auth doit bloquer avec 401 (US-03).
+  Profil avec un token falsifié : le middleware auth doit bloquer avec 401 (US-03).
 url: http://localhost:3000/users/me
 method: GET
+headers:
+  - key: Authorization
+    value: Bearer abc.def.ghi
 scripts:
   - type: afterResponse
     code: |-
@@ -10,4 +13,4 @@ scripts:
           pm.response.to.have.status(401);
       });
     language: text/javascript
-order: 11000
+order: 2000

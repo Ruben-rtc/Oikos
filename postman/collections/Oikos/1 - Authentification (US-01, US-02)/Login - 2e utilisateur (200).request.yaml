@@ -1,0 +1,22 @@
+$kind: http-request
+description: |-
+  Connexion du 2e utilisateur (emailAutre) : garde son token dans token2, pour vérifier qu'on ne voit pas ses catégories.
+url: http://localhost:3000/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "email": "{{emailAutre}}",
+        "password": "motdepasse123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.collectionVariables.set("token2", pm.response.json().token);
+    language: text/javascript
+order: 12000

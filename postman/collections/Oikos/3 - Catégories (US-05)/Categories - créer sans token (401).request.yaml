@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Création sans en-tête Authorization : le middleware auth doit bloquer avec 401 (US-03).
+url: http://localhost:3000/categories
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": "Assurances",
+        "type": "need"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 7000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Liste des catégories de l'utilisateur connecté : doit renvoyer seulement ses 2 catégories, pas celle du 2e utilisateur (US-05).
+url: http://localhost:3000/categories
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Seulement mes catégories", function () {
+          const ids = pm.response.json().map(function (c) { return String(c.id); });
+          pm.expect(ids).to.have.members([
+              String(pm.collectionVariables.get("categorieId")),
+              String(pm.collectionVariables.get("categorieId2"))
+          ]);
+      });
+    language: text/javascript
+order: 9000

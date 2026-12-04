@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Crée la catégorie « Loisirs » (want) : doit renvoyer 201. Garde son id dans categorieId2, pour les tests 409 et DELETE (US-05).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Loisirs",
+        "type": "want"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("categorieId2", pm.response.json().id);
+    language: text/javascript
+order: 2000

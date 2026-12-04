@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Crée la catégorie « Logement » (need) pour l'utilisateur connecté : doit renvoyer 201. Garde son id dans categorieId (US-05).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Logement",
+        "type": "need"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Le nom et le type sont renvoyés", function () {
+          pm.expect(pm.response.json().name).to.eql("Logement");
+          pm.expect(pm.response.json().type).to.eql("need");
+      });
+
+      pm.collectionVariables.set("categorieId", pm.response.json().id);
+    language: text/javascript
+order: 1000

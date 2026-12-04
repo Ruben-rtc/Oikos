@@ -16,3 +16,7 @@ Thumbs.db
 
 # Build Vite
 dist/
+
+# Rapports de tests Postman
+postman-cli-reports/
+rapport-tests*.html

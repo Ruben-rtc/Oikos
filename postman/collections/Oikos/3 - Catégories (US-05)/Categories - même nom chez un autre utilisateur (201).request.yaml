@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Le 2e utilisateur crée aussi « Logement » : doit renvoyer 201, deux utilisateurs peuvent avoir le même nom. Garde l'id dans categorieAutreId (US-05).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token2}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Logement",
+        "type": "need"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("categorieAutreId", pm.response.json().id);
+    language: text/javascript
+order: 8000

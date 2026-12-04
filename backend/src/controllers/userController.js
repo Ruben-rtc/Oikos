@@ -54,7 +54,8 @@ async function updateMe(req, res) {
     return res.status(400).json({ message: "Date de naissance invalide" });
   }
 
-  if (new Date(birthdate).toISOString().slice(0, 10) !== birthdate) {            // toISOString transforme la date en format ISO 8601 (YYYY-MM-DDTHH:mm:ss.sssZ), on prend les 10 premiers caractères pour obtenir YYYY-MM-DD
+  if (new Date(birthdate).toISOString().slice(0, 10) !== birthdate) {
+    // toISOString transforme la date en format ISO 8601 (YYYY-MM-DDTHH:mm:ss.sssZ), on prend les 10 premiers caractères pour obtenir YYYY-MM-DD
     return res.status(400).json({ message: "Date de naissance invalide" });
   }
 
@@ -96,4 +97,13 @@ async function updateMe(req, res) {
   return res.status(200).json(utilisateur);
 }
 
-module.exports = { getMe, updateMe };
+// 7. Supprimer le compte de l'utilisateur connecté
+async function deleteMe(req, res) {
+  const supprime = await userModel.remove(req.userId);
+  if (!supprime) {
+    return res.status(404).json({ message: "Utilisateur introuvable" });
+  }
+  return res.status(204).send();
+}
+
+module.exports = { getMe, updateMe, deleteMe };

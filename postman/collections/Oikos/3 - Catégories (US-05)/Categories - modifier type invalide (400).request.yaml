@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Modification avec un type autre que need ou want : doit renvoyer 400 (US-05).
+url: http://localhost:3000/categories/{{categorieId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Loyer",
+        "type": "besoin"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 15000

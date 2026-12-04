@@ -22,4 +22,4 @@ scripts:
       
       pm.collectionVariables.set("emailAutre", pm.response.json().email);
     language: text/javascript
-order: 21000
+order: 7000

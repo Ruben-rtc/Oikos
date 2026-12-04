@@ -35,5 +35,9 @@ app.use('/auth',authRoutes)
 const userRoutes = require('./routes/userRoutes');
 app.use('/users',userRoutes)
 
+// Brancher les routes des catégories
+const categoryRoutes = require('./routes/categoryRoutes');
+app.use('/categories',categoryRoutes)
+
 // Exporter l'application
 module.exports = app

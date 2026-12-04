@@ -12,7 +12,7 @@ Projet Backend CPNV (module 295) · Ruben ten Cate · SI-CA2a · novembre – d�
 
 - **Backend** : Node.js + Express, MySQL (mysql2), JWT + bcrypt
 - **Frontend (bonus)** : Vue.js 3, Vue Router, Pinia, Vite
-- **Tests et documentation** : tests unitaires `node --test`, Postman (Native Git) et Postman CLI
+- **Tests et documentation** : tests unitaires `node --test`, collection Postman (Native Git) lancée avec le Postman CLI
 - **Intégration continue** : GitHub Actions, voir [docs/ci.md](docs/ci.md)
 - **Gestion de projet** : [GitHub Projects](https://github.com/users/Ruben-rtc/projects/1)
 - **Design** : voir [docs/design.md](docs/design.md)
@@ -41,39 +41,62 @@ npm run dev
 
 ## Tester l'API avec Postman
 
-La collection Postman est enregistrée **dans le dépôt**, au format Postman Native Git : un fichier YAML par requête, dans [`postman/collections/Oikos/`](postman/collections/Oikos/). Il n'y a rien à importer.
+La collection Postman est enregistrée **dans le dépôt**, au format Postman Native Git : un fichier YAML par requête, rangé en 4 dossiers dans [`postman/collections/Oikos/`](postman/collections/Oikos/). Il n'y a rien à importer.
+
+Les tests se lancent **depuis un terminal** (par exemple celui de VS Code) avec le Postman CLI. L'application Postman n'a **pas besoin d'être ouverte** : elle sert seulement à lire ou modifier les requêtes.
 
 ### Prérequis
 
-1. L'API tourne sur http://localhost:3000 (voir [Installation](#installation)) et la base `oikos` a été créée avec `backend/database/schema.sql`.
-2. Postman Desktop, version 12 ou plus récente.
+1. [Node.js](https://nodejs.org/) (pour `npm`).
+2. La base `oikos` créée avec `backend/database/schema.sql` (voir [Installation](#installation)).
+3. Le Postman CLI, installé une seule fois :
 
-### 1. Ouvrir la collection
+   ```bash
+   npm install -g postman-cli
+   postman --version      # vérifie l'installation
+   ```
 
-1. Ouvrir Postman.
-2. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**.
-3. Choisir le dossier racine du dépôt (`Oikos/`).
-4. En vue **Local**, la collection **Oikos** apparaît avec ses 23 requêtes.
+### 1. Démarrer l'API
+
+Dans un premier terminal, laisser tourner le serveur pendant les tests :
+
+```bash
+cd backend
+npm run dev            # API sur http://localhost:3000
+```
 
 ### 2. Lancer tous les tests
 
-Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**). Il s'ouvre à la racine du dépôt. Lancer :
+Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `backend/`) :
 
 ```bash
-postman collection run "postman/collections/Oikos"
+postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-Résultat attendu dans le tableau final : **23 requêtes, 32 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **47 requêtes, 60 assertions, 0 échec** (colonne *failed* à 0).
+- `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
-> **Pourquoi pas le bouton Run ?** Depuis la version 12.38.6, le Collection Runner de Postman s'ouvre vide pour les collections Native Git (vue Local). C'est un bug connu et reproduit par l'équipe Postman : [postmanlabs/postman-app-support#14433](https://github.com/postmanlabs/postman-app-support/issues/14433). La commande ci-dessus fait exactement le même travail.
->
-> Sans l'application Postman, la même commande fonctionne depuis la racine du dépôt avec le [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation/) installé.
+Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
 
-Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer `Register - OK (201)` en premier (voir ci-dessous).
+> **Windows :** si les accents s'affichent mal dans le terminal (`├®` au lieu de `é`), lancer d'abord `chcp 65001`.
 
-### 3. Ce que la collection vérifie
+### 3. Autres façons de lancer les tests
 
-Les requêtes s'exécutent dans cet ordre (champ `order` de chaque fichier) :
+Avec l'application **Postman Desktop** (version 12 ou plus récente) :
+
+1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 47 requêtes, rangées en 4 dossiers (un par groupe de user stories).
+3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
+
+Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
+
+> **Pourquoi pas le bouton Run ?** Depuis la version 12.38.6, le Collection Runner de Postman s'ouvre vide pour les collections Native Git (vue Local). C'est un bug connu et reproduit par l'équipe Postman : [postmanlabs/postman-app-support#14433](https://github.com/postmanlabs/postman-app-support/issues/14433). La commande du point 2 fait exactement le même travail.
+
+### 4. Ce que la collection vérifie
+
+Les requêtes sont rangées en 4 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+
+#### 1 - Authentification (US-01, US-02)
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
@@ -83,30 +106,71 @@ Les requêtes s'exécutent dans cet ordre (champ `order` de chaque fichier) :
 | 4 | Register - e-mail invalide (400) | US-01 | 400 |
 | 5 | Register - mot de passe court (400) | US-01 | 400 |
 | 6 | Register - date invalide (400) | US-01 | 400 |
-| 7 | Login - champ manquant (400) | US-02 | 400 |
-| 8 | Login - e-mail inconnu (401) | US-02 | 401 et message générique |
-| 9 | Login - mauvais mot de passe (401) | US-02 | 401 et **même** message qu'en 8 |
-| 10 | Login - OK (200) | US-02 | 200 et token JWT présent |
-| 11 | Users - me sans token (401) | US-03 | 401 sans en-tête `Authorization` |
-| 12 | Users - me token invalide (401) | US-03 | 401 avec un token falsifié |
-| 13 | Users - me OK (200) | US-03, US-04 | 200, profil de l'utilisateur du token, sans mot de passe, date de naissance `2000-01-15` |
-| 14 | Users - modifier OK (200) | US-04 | 200, nom et date modifiés, revenus renvoyés en nombres |
-| 15 | Users - modifier champ manquant (400) | US-04 | 400 |
-| 16 | Users - modifier e-mail invalide (400) | US-04 | 400 |
-| 17 | Users - modifier date impossible (400) | US-04 | 400 avec le 30 février (pas 500) |
-| 18 | Users - modifier date future (400) | US-04 | 400 |
-| 19 | Users - modifier revenu négatif (400) | US-04 | 400 |
-| 20 | Users - modifier revenu non numérique (400) | US-04 | 400 |
-| 21 | Register - 2e utilisateur (201) | US-04 | 201, prépare le test 409 |
-| 22 | Users - modifier e-mail déjà utilisé (409) | US-04 | 409 avec l'e-mail du 2e utilisateur |
-| 23 | Users - modifier sans token (401) | US-03 | 401 |
+| 7 | Register - 2e utilisateur (201) | US-01 | 201, 2e compte pour les tests 409 et 404 des dossiers suivants |
+| 8 | Login - champ manquant (400) | US-02 | 400 |
+| 9 | Login - e-mail inconnu (401) | US-02 | 401 et message générique |
+| 10 | Login - mauvais mot de passe (401) | US-02 | 401 et **même** message qu'en 8 |
+| 11 | Login - OK (200) | US-02 | 200 et token JWT présent |
+| 12 | Login - 2e utilisateur (200) | US-02 | 200, token du 2e utilisateur |
+
+#### 2 - Profil (US-03, US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 13 | Users - me sans token (401) | US-03 | 401 sans en-tête `Authorization` |
+| 14 | Users - me token invalide (401) | US-03 | 401 avec un token falsifié |
+| 15 | Users - me OK (200) | US-03, US-04 | 200, profil de l'utilisateur du token, sans mot de passe, date de naissance `2000-01-15` |
+| 16 | Users - modifier OK (200) | US-04 | 200, nom et date modifiés, revenus renvoyés en nombres |
+| 17 | Users - modifier champ manquant (400) | US-04 | 400 |
+| 18 | Users - modifier e-mail invalide (400) | US-04 | 400 |
+| 19 | Users - modifier date impossible (400) | US-04 | 400 avec le 30 février (pas 500) |
+| 20 | Users - modifier date future (400) | US-04 | 400 |
+| 21 | Users - modifier revenu négatif (400) | US-04 | 400 |
+| 22 | Users - modifier revenu non numérique (400) | US-04 | 400 |
+| 23 | Users - modifier e-mail déjà utilisé (409) | US-04 | 409 avec l'e-mail du 2e utilisateur |
+| 24 | Users - modifier sans token (401) | US-03 | 401 |
+
+#### 3 - Catégories (US-05)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 25 | Categories - créer OK (201) | US-05 | 201, nom et type renvoyés |
+| 26 | Categories - créer 2e catégorie (201) | US-05 | 201 |
+| 27 | Categories - créer champ manquant (400) | US-05 | 400 |
+| 28 | Categories - créer type invalide (400) | US-05 | 400 avec un type autre que `need` / `want` |
+| 29 | Categories - créer nom trop long (400) | US-05 | 400 avec 101 caractères (pas 500) |
+| 30 | Categories - créer nom déjà utilisé (409) | US-05 | 409 |
+| 31 | Categories - créer sans token (401) | US-03 | 401 |
+| 32 | Categories - même nom chez un autre utilisateur (201) | US-05 | 201 : deux utilisateurs peuvent avoir le même nom |
+| 33 | Categories - liste OK (200) | US-05 | 200, **seulement** mes 2 catégories |
+| 34 | Categories - détail OK (200) | US-05 | 200, la bonne catégorie |
+| 35 | Categories - détail d'un autre utilisateur (404) | US-05 | 404 |
+| 36 | Categories - détail inexistant (404) | US-05 | 404 |
+| 37 | Categories - modifier OK (200) | US-05 | 200, nom modifié |
+| 38 | Categories - modifier nom déjà utilisé (409) | US-05 | 409 |
+| 39 | Categories - modifier type invalide (400) | US-05 | 400 |
+| 40 | Categories - modifier d'un autre utilisateur (404) | US-05 | 404 |
+| 41 | Categories - supprimer d'un autre utilisateur (404) | US-05 | 404 |
+| 42 | Categories - supprimer OK (200) | US-05 | 200 sur une catégorie vide |
+| 43 | Categories - supprimer déjà supprimée (404) | US-05 | 404 |
+
+#### 4 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 44 | Users - supprimer sans token (401) | US-03 | 401 |
+| 45 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 46 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 47 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
 - **L'ordre compte.** `Register - OK (201)` inscrit un utilisateur avec un e-mail aléatoire (`{{$randomEmail}}`) et le garde dans la variable de collection `emailCree`. Les requêtes 409 et Login réutilisent cet e-mail, avec le mot de passe `motdepasse123`.
 - `Login - OK (200)` enregistre le token reçu dans la variable de collection `token`, pour les routes protégées (`Authorization: Bearer {{token}}`).
 - `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
-- Chaque exécution crée deux utilisateurs de test dans la base. Pour repartir d'une base vide, relancer `backend/database/schema.sql`.
+- Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
+- **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
+- La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.
 - Le hachage du mot de passe (bcrypt) se vérifie dans la base : la colonne `users.password` commence par `$2b$10$`.
 
 ## Arborescence

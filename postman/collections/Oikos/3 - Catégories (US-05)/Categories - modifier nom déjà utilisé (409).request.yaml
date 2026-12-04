@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Renomme « Loyer » en « Loisirs », déjà pris par une autre de mes catégories : doit renvoyer 409 (US-05).
+url: http://localhost:3000/categories/{{categorieId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Loisirs",
+        "type": "need"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 14000

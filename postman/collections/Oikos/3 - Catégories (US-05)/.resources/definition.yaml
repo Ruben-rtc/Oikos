@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  CRUD des catégories. Le 2e utilisateur a sa propre catégorie (categorieAutreId) : elle doit rester invisible et intouchable (404) pour le 1er.
+order: 3000

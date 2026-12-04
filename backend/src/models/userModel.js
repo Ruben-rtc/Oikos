@@ -8,8 +8,6 @@
 // Import de la base de données
 const db = require("../config/db");
 
-// TODO : findByEmail, findById, create, update, remove
-
 // Trouver l'email
 async function findByEmail(email) {
   const [rows] = await db.query("SELECT * FROM users WHERE email=?", [email]);
@@ -59,4 +57,10 @@ async function update(
   return result.affectedRows > 0;
 }
 
-module.exports = { findByEmail, create, findById, update };
+// Supprimer un utilisateur
+async function remove(id) {
+  const [result] = await db.query("DELETE FROM users WHERE id=?", [id]);
+  return result.affectedRows > 0;
+}
+
+module.exports = { findByEmail, create, findById, update, remove };

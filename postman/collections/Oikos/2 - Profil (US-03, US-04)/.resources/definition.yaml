@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Middleware JWT (401 sans token ou avec un token falsifié), lecture et modification du profil de l'utilisateur connecté.
+order: 2000

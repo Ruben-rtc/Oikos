@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Modification avec le 30 février : doit renvoyer 400 et non 500 (US-04).
+url: http://localhost:3000/users/me
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Modifié",
+        "email": "{{emailCree}}",
+        "birthdate": "2023-02-30",
+        "monthly_net_income": 5200.5,
+        "annual_gross_income": 78000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 7000

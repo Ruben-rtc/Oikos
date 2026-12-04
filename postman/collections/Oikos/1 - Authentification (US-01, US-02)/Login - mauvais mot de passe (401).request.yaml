@@ -21,4 +21,4 @@ scripts:
           pm.expect(pm.response.json().message).to.eql("E-mail ou mot de passe incorrect.");
       });
     language: text/javascript
-order: 9000
+order: 10000

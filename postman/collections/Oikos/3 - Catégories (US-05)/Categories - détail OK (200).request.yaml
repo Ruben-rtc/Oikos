@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Détail de ma catégorie « Logement » : doit renvoyer 200 (US-05).
+url: http://localhost:3000/categories/{{categorieId}}
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("C'est la bonne catégorie", function () {
+          pm.expect(pm.response.json().name).to.eql("Logement");
+      });
+    language: text/javascript
+order: 10000
