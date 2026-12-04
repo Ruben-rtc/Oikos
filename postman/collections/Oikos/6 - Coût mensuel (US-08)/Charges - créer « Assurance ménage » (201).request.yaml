@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Charge de 335 par an → 27.9166… arrondi à 27.92 par mois (catégorie need, US-08).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Assurance ménage",
+        "amount": 335,
+        "frequency_months": 12,
+        "reference_date": "2026-12-01",
+        "category_id": {{categorieNeedId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 7000

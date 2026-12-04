@@ -20,7 +20,8 @@
 | 04.12.2026 | | US-07 · CRUD des charges : validation (montant, fréquence 1/3/6/12, date), 404, 409 | US-07 (#13) | `JOIN` avec `categories`, car la table des charges n'a pas de `user_id` |
 | 04.12.2026 | | US-06 · Nombre de charges sur `GET` et `DELETE /categories/:id` | US-06 (#12) | Compté **avant** la suppression, sinon la cascade a déjà tout effacé |
 | 04.12.2026 | | Tests Postman des charges et de la suppression d'une catégorie avec charges | US-06, US-07 | 75 requêtes, 95 assertions, 0 échec |
-| 04.12.2026 | | US-08 · Coût mensuel des charges : service de calcul et tests unitaires (en cours) | US-08 (#14) | |
+| 04.12.2026 | | US-08 · `GET /charges/mensuel` : coût mensuel de chaque charge, total du mois et par type | US-08 (#14) | Totaux arrondis **après** la somme (3 × 8.33 = 24.99, mais 3 × 100/12 = 25) |
+| 04.12.2026 | | Tests unitaires du calcul (`node:test`, 7 tests) et tests Postman de l'US-08 | US-08 (#14), T-11 (#24) | Tests unitaires écrits par l'IA à ma demande ; collection : 88 requêtes, 118 assertions, 0 échec |
 
 ## Difficultés
 
@@ -44,6 +45,6 @@
 *(à compléter le 11.12)*
 
 - **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07.
-- **En cours :** US-08.
+- **En cours :** US-08 (tout est fait, reste à commiter).
 - **Reporté :**
 - **Ressenti / ce que je ferais autrement :**

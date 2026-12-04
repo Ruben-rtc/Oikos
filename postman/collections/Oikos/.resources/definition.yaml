@@ -12,3 +12,5 @@ variables:
   chargeId: ""
   chargeId2: ""
   chargeAutreId: ""
+  categorieNeedId: ""
+  categorieWantId: ""

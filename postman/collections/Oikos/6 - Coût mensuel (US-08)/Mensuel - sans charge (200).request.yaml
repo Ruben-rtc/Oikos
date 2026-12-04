@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  L'utilisateur n'a encore aucune charge : la route doit renvoyer des totaux à 0 et une liste vide, pas une erreur (US-08).
+url: http://localhost:3000/charges/mensuel
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Liste vide et totaux à 0", function () {
+          const resume = pm.response.json();
+          pm.expect(resume.charges).to.have.lengthOf(0);
+          pm.expect(resume.total).to.eql(0);
+          pm.expect(resume.total_need).to.eql(0);
+          pm.expect(resume.total_want).to.eql(0);
+      });
+    language: text/javascript
+order: 1000

@@ -73,7 +73,7 @@ Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `back
 postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **75 requêtes, 95 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **88 requêtes, 118 assertions, 0 échec** (colonne *failed* à 0).
 - `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
 Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
@@ -85,7 +85,7 @@ Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire 
 Avec l'application **Postman Desktop** (version 12 ou plus récente) :
 
 1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
-2. En vue **Local**, la collection **Oikos** apparaît avec ses 75 requêtes, rangées en 6 dossiers (un par groupe de user stories).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 88 requêtes, rangées en 7 dossiers (un par groupe de user stories).
 3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
 
 Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
@@ -94,7 +94,7 @@ Chaque requête peut aussi être envoyée une par une avec **Send**. Le résulta
 
 ### 4. Ce que la collection vérifie
 
-Les requêtes sont rangées en 6 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+Les requêtes sont rangées en 7 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
 
 #### 1 - Authentification (US-01, US-02)
 
@@ -192,14 +192,34 @@ Les requêtes sont rangées en 6 dossiers, exécutés dans cet ordre (champ `ord
 | 70 | Charges - charge supprimée avec sa catégorie (404) | US-06 | 404 : supprimée par la cascade |
 | 71 | Charges - liste vide après suppression (200) | US-06 | 200, liste vide |
 
-#### 6 - Suppression du compte (US-04)
+#### 6 - Coût mensuel (US-08)
+
+Au début de ce dossier, le 1er utilisateur n'a plus aucune charge (supprimées au dossier 5). On crée 2 catégories et 7 charges aux fréquences 1, 3, 6 et 12 mois.
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
-| 72 | Users - supprimer sans token (401) | US-03 | 401 |
-| 73 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
-| 74 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
-| 75 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
+| 72 | Mensuel - sans charge (200) | US-08 | 200, liste vide et totaux à 0 (pas d'erreur) |
+| 73 | Mensuel - sans token (401) | US-03 | 401 |
+| 74 | Categories - créer une catégorie need (201) | US-08 | 201, « Habitation » (`categorieNeedId`) |
+| 75 | Categories - créer une catégorie want (201) | US-08 | 201, « Sorties » (`categorieWantId`) |
+| 76 | Charges - créer « Loyer » (201) | US-08 | 1500 chaque mois |
+| 77 | Charges - créer « Impôts » (201) | US-08 | 600 tous les 6 mois |
+| 78 | Charges - créer « Assurance ménage » (201) | US-08 | 335 par an |
+| 79 | Charges - créer « Abonnement train » (201) | US-08 | 240 tous les 3 mois |
+| 80 | Charges - créer « Cotisation sport » (201) | US-08 | 100 par an |
+| 81 | Charges - créer « Cotisation musique » (201) | US-08 | 100 par an |
+| 82 | Charges - créer « Cotisation lecture » (201) | US-08 | 100 par an |
+| 83 | Mensuel - coût de chaque charge (200) | US-08 | **seulement** mes 7 charges ; 1500 → 1500, 240 / 3 → 80, 600 / 6 → 100, 335 / 12 → 27.92 |
+| 84 | Mensuel - totaux du mois et par type (200) | US-08 | `total_need` 1627.92, `total_want` 105 (pas 104.99), `total` 1732.92 : arrondis **après** la somme |
+
+#### 7 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 85 | Users - supprimer sans token (401) | US-03 | 401 |
+| 86 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 87 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 88 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
@@ -208,6 +228,7 @@ Les requêtes sont rangées en 6 dossiers, exécutés dans cet ordre (champ `ord
 - `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
 - Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
 - Les charges gardent leurs id dans `chargeId`, `chargeId2` et `chargeAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404).
+- Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`.
 - **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
 - La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories et charges, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.
 - Le hachage du mot de passe (bcrypt) se vérifie dans la base : la colonne `users.password` commence par `$2b$10$`.

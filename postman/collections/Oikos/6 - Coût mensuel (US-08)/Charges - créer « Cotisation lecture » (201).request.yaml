@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Charge de 100 par an → 8.333… par mois (catégorie want, US-08).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Cotisation lecture",
+        "amount": 100,
+        "frequency_months": 12,
+        "reference_date": "2026-12-01",
+        "category_id": {{categorieWantId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 11000

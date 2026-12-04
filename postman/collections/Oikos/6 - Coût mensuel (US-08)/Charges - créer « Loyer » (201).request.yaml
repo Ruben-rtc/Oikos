@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Charge de 1500 chaque mois → 1500.00 par mois (catégorie need, US-08).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer",
+        "amount": 1500,
+        "frequency_months": 1,
+        "reference_date": "2026-12-01",
+        "category_id": {{categorieNeedId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 5000

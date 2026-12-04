@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Total du mois et total par type (need / want), calculés AVANT l'arrondi (US-08).
+  need : 1500 + 100 + 27.9166… = 1627.92
+  want : 80 + 3 × 8.333… = 105 (si on additionnait les lignes déjà arrondies : 80 + 3 × 8.33 = 104.99, faux)
+  total : 1732.92 (et non 1732.91)
+url: http://localhost:3000/charges/mensuel
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resume = pm.response.json();
+
+      pm.test("Total des besoins (need) = 1627.92", function () {
+          pm.expect(resume.total_need).to.eql(1627.92);
+      });
+
+      pm.test("Total des envies (want) = 105, arrondi après la somme (pas 104.99)", function () {
+          pm.expect(resume.total_want).to.eql(105);
+      });
+
+      pm.test("Total du mois = 1732.92, arrondi après la somme (pas 1732.91)", function () {
+          pm.expect(resume.total).to.eql(1732.92);
+      });
+    language: text/javascript
+order: 13000

@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  Chaque charge est ramenée à son coût mensuel = montant ÷ nombre de mois, arrondi à 2 décimales.
+  Exemples des critères d'acceptation : 240 / 3 mois → 80.00 ; 600 / 6 mois → 100.00 ; 335 / 12 mois → 27.92 (US-08).
+url: http://localhost:3000/charges/mensuel
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const resume = pm.response.json();
+      // Retrouver une charge de la réponse par son libellé
+      const cout = (label) => resume.charges.find((c) => c.label === label).monthly_cost;
+
+      pm.test("Seulement mes 7 charges (pas celles du 2e utilisateur)", function () {
+          pm.expect(resume.charges).to.have.lengthOf(7);
+          const ids = resume.charges.map((c) => c.id);
+          pm.expect(ids).to.not.include(Number(pm.collectionVariables.get("chargeAutreId")));
+      });
+
+      pm.test("Mensuelle : 1500 / 1 mois = 1500", function () {
+          pm.expect(cout("Loyer")).to.eql(1500);
+      });
+
+      pm.test("Trimestrielle : 240 / 3 mois = 80", function () {
+          pm.expect(cout("Abonnement train")).to.eql(80);
+      });
+
+      pm.test("Semestrielle : 600 / 6 mois = 100", function () {
+          pm.expect(cout("Impôts")).to.eql(100);
+      });
+
+      pm.test("Annuelle : 335 / 12 mois = 27.92 (arrondi à 2 décimales)", function () {
+          pm.expect(cout("Assurance ménage")).to.eql(27.92);
+      });
+
+      pm.test("Chaque ligne garde sa catégorie et son type", function () {
+          const loyer = resume.charges.find((c) => c.label === "Loyer");
+          pm.expect(loyer.category_name).to.eql("Habitation");
+          pm.expect(loyer.category_type).to.eql("need");
+      });
+    language: text/javascript
+order: 12000

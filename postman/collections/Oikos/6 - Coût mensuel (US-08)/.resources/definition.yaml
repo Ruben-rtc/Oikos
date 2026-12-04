@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  Coût mensuel des charges (GET /charges/mensuel). Chaque charge est ramenée à un mois (montant ÷ nombre de mois), avec le total du mois et le total par type (need / want).
+  Le 1er utilisateur n'a plus aucune charge au début de ce dossier (supprimées en US-06) : on part de 0, puis on crée 2 catégories et 7 charges aux fréquences différentes.
+order: 6000
