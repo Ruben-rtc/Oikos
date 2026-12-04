@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  CRUD des charges. Une charge appartient à une catégorie, qui appartient à un utilisateur : le 2e utilisateur a sa propre charge (chargeAutreId), invisible et intouchable (404) pour le 1er.
+order: 4000

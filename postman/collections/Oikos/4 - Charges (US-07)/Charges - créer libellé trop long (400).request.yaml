@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Création avec un libellé de 51 caractères (la colonne en accepte 50) : doit renvoyer 400 et non 500 (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "amount": 1500,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 4000

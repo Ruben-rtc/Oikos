@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Le 2e utilisateur crée une charge dans sa catégorie : doit renvoyer 201. Garde son id dans chargeAutreId, pour vérifier les 404 (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token2}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Leasing",
+        "amount": 300,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieAutreId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("chargeAutreId", pm.response.json().id);
+    language: text/javascript
+order: 12000

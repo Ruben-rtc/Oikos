@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Création sans la fréquence : doit renvoyer 400 (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Serafe",
+        "amount": 335,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Le loyer passe à 1550 CHF : doit renvoyer 200 et la charge à jour (US-07).
+url: http://localhost:3000/charges/{{chargeId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer",
+        "amount": 1550,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Le montant est modifié", function () {
+          pm.expect(pm.response.json().amount).to.eql(1550);
+      });
+    language: text/javascript
+order: 16000

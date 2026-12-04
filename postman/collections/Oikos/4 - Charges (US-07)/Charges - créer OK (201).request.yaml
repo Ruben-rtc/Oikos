@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Crée la charge « Loyer » (1500 CHF par mois) dans ma catégorie categorieId : doit renvoyer 201. Garde son id dans chargeId (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer",
+        "amount": 1500,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("La charge est renvoyée avec ses valeurs", function () {
+          const c = pm.response.json();
+          pm.expect(c.label).to.eql("Loyer");
+          pm.expect(c.amount).to.eql(1500);
+          pm.expect(c.frequency_months).to.eql(1);
+      });
+
+      pm.collectionVariables.set("chargeId", pm.response.json().id);
+    language: text/javascript
+order: 1000

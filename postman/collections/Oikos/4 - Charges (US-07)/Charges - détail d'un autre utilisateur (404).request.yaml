@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Détail de la charge du 2e utilisateur : doit renvoyer 404, elle ne m'appartient pas (US-07).
+url: http://localhost:3000/charges/{{chargeAutreId}}
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 15000

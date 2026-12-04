@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Remet une 2e charge dans la catégorie categorieId, qui contient alors « Loyer » et « Serafe » : doit renvoyer 201 (US-06).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Serafe",
+        "amount": 335,
+        "frequency_months": 12,
+        "reference_date": "2026-03-01",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 1000

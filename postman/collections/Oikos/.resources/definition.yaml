@@ -9,3 +9,6 @@ variables:
   categorieId: ""
   categorieId2: ""
   categorieAutreId: ""
+  chargeId: ""
+  chargeId2: ""
+  chargeAutreId: ""

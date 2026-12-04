@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  ⚠️ Supprimer une catégorie supprime aussi toutes ses charges (clé étrangère ON DELETE CASCADE). GET /categories/:id indique le nombre de charges (expense_count) pour prévenir l'utilisateur avant, et DELETE indique combien de charges ont été supprimées.
+order: 5000

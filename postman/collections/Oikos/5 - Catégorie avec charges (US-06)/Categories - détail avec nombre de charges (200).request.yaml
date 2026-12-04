@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Détail de la catégorie avant suppression : doit indiquer 2 charges (expense_count), pour pouvoir prévenir l'utilisateur (US-06).
+url: http://localhost:3000/categories/{{categorieId}}
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("La catégorie contient 2 charges", function () {
+          pm.expect(pm.response.json().expense_count).to.eql(2);
+      });
+    language: text/javascript
+order: 2000

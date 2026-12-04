@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Détail de ma charge « Loyer » : doit renvoyer 200, avec le nom de sa catégorie (US-07).
+url: http://localhost:3000/charges/{{chargeId}}
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("C'est la bonne charge, avec sa catégorie", function () {
+          pm.expect(pm.response.json().label).to.eql("Loyer");
+          pm.expect(pm.response.json()).to.have.property("category_name");
+      });
+    language: text/javascript
+order: 14000

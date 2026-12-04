@@ -1,4 +1,4 @@
 $kind: collection
 description: |-
   Toujours en dernier : supprime les deux utilisateurs de test et leurs données (cascade).
-order: 4000
+order: 6000

@@ -41,7 +41,7 @@ npm run dev
 
 ## Tester l'API avec Postman
 
-La collection Postman est enregistrée **dans le dépôt**, au format Postman Native Git : un fichier YAML par requête, rangé en 4 dossiers dans [`postman/collections/Oikos/`](postman/collections/Oikos/). Il n'y a rien à importer.
+La collection Postman est enregistrée **dans le dépôt**, au format Postman Native Git : un fichier YAML par requête, rangé en 6 dossiers dans [`postman/collections/Oikos/`](postman/collections/Oikos/). Il n'y a rien à importer.
 
 Les tests se lancent **depuis un terminal** (par exemple celui de VS Code) avec le Postman CLI. L'application Postman n'a **pas besoin d'être ouverte** : elle sert seulement à lire ou modifier les requêtes.
 
@@ -73,7 +73,7 @@ Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `back
 postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **47 requêtes, 60 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **75 requêtes, 95 assertions, 0 échec** (colonne *failed* à 0).
 - `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
 Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
@@ -85,7 +85,7 @@ Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire 
 Avec l'application **Postman Desktop** (version 12 ou plus récente) :
 
 1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
-2. En vue **Local**, la collection **Oikos** apparaît avec ses 47 requêtes, rangées en 4 dossiers (un par groupe de user stories).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 75 requêtes, rangées en 6 dossiers (un par groupe de user stories).
 3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
 
 Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
@@ -94,7 +94,7 @@ Chaque requête peut aussi être envoyée une par une avec **Send**. Le résulta
 
 ### 4. Ce que la collection vérifie
 
-Les requêtes sont rangées en 4 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+Les requêtes sont rangées en 6 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
 
 #### 1 - Authentification (US-01, US-02)
 
@@ -154,14 +154,52 @@ Les requêtes sont rangées en 4 dossiers, exécutés dans cet ordre (champ `ord
 | 42 | Categories - supprimer OK (200) | US-05 | 200 sur une catégorie vide |
 | 43 | Categories - supprimer déjà supprimée (404) | US-05 | 404 |
 
-#### 4 - Suppression du compte (US-04)
+#### 4 - Charges (US-07)
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
-| 44 | Users - supprimer sans token (401) | US-03 | 401 |
-| 45 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
-| 46 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
-| 47 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
+| 44 | Charges - créer OK (201) | US-07 | 201, libellé, montant et fréquence renvoyés |
+| 45 | Charges - créer 2e charge (201) | US-07 | 201 |
+| 46 | Charges - créer champ manquant (400) | US-07 | 400 |
+| 47 | Charges - créer libellé trop long (400) | US-07 | 400 avec 51 caractères (pas 500) |
+| 48 | Charges - créer montant négatif (400) | US-07 | 400 |
+| 49 | Charges - créer montant non numérique (400) | US-07 | 400 avec `"335"` (texte) |
+| 50 | Charges - créer fréquence invalide (400) | US-07 | 400 avec 5 mois (seuls 1, 3, 6, 12) |
+| 51 | Charges - créer date impossible (400) | US-07 | 400 avec le 31 février (pas 500) |
+| 52 | Charges - créer dans la catégorie d'un autre utilisateur (404) | US-07 | 404 |
+| 53 | Charges - créer doublon (409) | US-07 | 409 : même libellé dans la même catégorie (index `UniqueExpense`, pas 500) |
+| 54 | Charges - créer sans token (401) | US-03 | 401 |
+| 55 | Charges - créer chez un autre utilisateur (201) | US-07 | 201, charge du 2e utilisateur pour les tests 404 |
+| 56 | Charges - liste OK (200) | US-07 | 200, **seulement** mes 2 charges |
+| 57 | Charges - détail OK (200) | US-07 | 200, avec le nom de la catégorie |
+| 58 | Charges - détail d'un autre utilisateur (404) | US-07 | 404 |
+| 59 | Charges - modifier OK (200) | US-07 | 200, montant modifié |
+| 60 | Charges - modifier montant invalide (400) | US-07 | 400 |
+| 61 | Charges - modifier vers la catégorie d'un autre utilisateur (404) | US-07 | 404 : la charge ne change pas de propriétaire |
+| 62 | Charges - modifier d'un autre utilisateur (404) | US-07 | 404 |
+| 63 | Charges - modifier doublon (409) | US-07 | 409 |
+| 64 | Charges - supprimer d'un autre utilisateur (404) | US-07 | 404 |
+| 65 | Charges - supprimer OK (200) | US-07 | 200 |
+| 66 | Charges - supprimer déjà supprimée (404) | US-07 | 404 |
+
+#### 5 - Catégorie avec charges (US-06)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 67 | Charges - ajouter une 2e charge à la catégorie (201) | US-06 | 201 |
+| 68 | Categories - détail avec nombre de charges (200) | US-06 | 200, `expense_count` = 2 |
+| 69 | Categories - supprimer avec ses charges (200) | US-06 | ⚠️ 200, catégorie **et** charges supprimées, `expense_count` = 2 |
+| 70 | Charges - charge supprimée avec sa catégorie (404) | US-06 | 404 : supprimée par la cascade |
+| 71 | Charges - liste vide après suppression (200) | US-06 | 200, liste vide |
+
+#### 6 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 72 | Users - supprimer sans token (401) | US-03 | 401 |
+| 73 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 74 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 75 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
@@ -169,8 +207,9 @@ Les requêtes sont rangées en 4 dossiers, exécutés dans cet ordre (champ `ord
 - `Login - OK (200)` enregistre le token reçu dans la variable de collection `token`, pour les routes protégées (`Authorization: Bearer {{token}}`).
 - `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
 - Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
+- Les charges gardent leurs id dans `chargeId`, `chargeId2` et `chargeAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404).
 - **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
-- La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.
+- La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories et charges, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.
 - Le hachage du mot de passe (bcrypt) se vérifie dans la base : la colonne `users.password` commence par `$2b$10$`.
 
 ## Arborescence

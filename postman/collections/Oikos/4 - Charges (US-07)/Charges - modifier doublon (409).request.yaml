@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Renommer « Électricité » en « Loyer » dans la même catégorie : doit renvoyer 409 (US-07).
+url: http://localhost:3000/charges/{{chargeId2}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer",
+        "amount": 240,
+        "frequency_months": 3,
+        "reference_date": "2026-01-15",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+    language: text/javascript
+order: 20000

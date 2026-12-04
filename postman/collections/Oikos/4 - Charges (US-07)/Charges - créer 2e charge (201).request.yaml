@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Crée la charge « Électricité » (trimestrielle) dans la même catégorie : doit renvoyer 201. Garde son id dans chargeId2 (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Électricité",
+        "amount": 240,
+        "frequency_months": 3,
+        "reference_date": "2026-01-15",
+        "category_id": {{categorieId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("chargeId2", pm.response.json().id);
+    language: text/javascript
+order: 2000

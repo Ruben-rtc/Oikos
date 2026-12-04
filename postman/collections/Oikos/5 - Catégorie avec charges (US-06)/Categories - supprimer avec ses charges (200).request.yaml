@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  ⚠️ Supprime la catégorie ET ses 2 charges : doit renvoyer 200 et le nombre de charges supprimées (expense_count) (US-06).
+url: http://localhost:3000/categories/{{categorieId}}
+method: DELETE
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("2 charges supprimées avec la catégorie", function () {
+          pm.expect(pm.response.json().expense_count).to.eql(2);
+      });
+    language: text/javascript
+order: 3000

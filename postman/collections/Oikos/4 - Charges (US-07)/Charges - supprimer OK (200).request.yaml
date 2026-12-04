@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Suppression de ma charge « Électricité » : doit renvoyer 200 (US-07).
+url: http://localhost:3000/charges/{{chargeId2}}
+method: DELETE
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 22000

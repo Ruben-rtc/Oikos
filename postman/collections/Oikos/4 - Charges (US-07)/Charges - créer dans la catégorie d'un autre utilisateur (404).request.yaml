@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Création dans la catégorie du 2e utilisateur (categorieAutreId) : doit renvoyer 404 (US-07).
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Serafe",
+        "amount": 1500,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieAutreId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 9000

@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Déplacer ma charge dans la catégorie du 2e utilisateur : doit renvoyer 404, la charge ne doit pas changer de propriétaire (US-07).
+url: http://localhost:3000/charges/{{chargeId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Loyer",
+        "amount": 1500,
+        "frequency_months": 1,
+        "reference_date": "2026-01-01",
+        "category_id": {{categorieAutreId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 18000
