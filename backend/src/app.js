@@ -43,5 +43,9 @@ app.use("/categories", categoryRoutes);
 const chargeRoutes = require("./routes/chargeRoutes");
 app.use("/charges", chargeRoutes);
 
+// brancher les routes du budget
+const budgetRoutes = require("./routes/budgetRoutes");
+app.use("/budget", budgetRoutes);
+
 // Exporter l'application
 module.exports = app;
