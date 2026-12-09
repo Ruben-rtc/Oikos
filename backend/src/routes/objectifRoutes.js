@@ -7,13 +7,27 @@
 
 const express = require('express');
 const router = express.Router();
+const auth = require('../middlewares/auth');
+const objectifController = require('../controllers/objectifController');
 
-// TODO : protéger toutes les routes avec le middleware auth
-// TODO : GET    /objectifs
-// TODO : GET    /objectifs/:id
-// TODO : GET    /objectifs/:id/projection
-// TODO : POST   /objectifs
-// TODO : PUT    /objectifs/:id
-// TODO : DELETE /objectifs/:id
+// Toutes les routes des objectifs sont protégées
+router.use(auth);
+
+// Lister mes objectifs (le principal en premier) + alerte de capacité d'épargne
+router.get('/', objectifController.getAll);
+
+// TODO : GET /objectifs/:id/projection (US-12)
+
+// Afficher un de mes objectifs
+router.get('/:id', objectifController.getById);
+
+// Créer un objectif
+router.post('/', objectifController.create);
+
+// Modifier un de mes objectifs
+router.put('/:id', objectifController.put);
+
+// Supprimer un de mes objectifs
+router.delete('/:id', objectifController.delete);
 
 module.exports = router;

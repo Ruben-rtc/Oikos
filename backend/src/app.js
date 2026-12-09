@@ -47,5 +47,9 @@ app.use("/charges", chargeRoutes);
 const budgetRoutes = require("./routes/budgetRoutes");
 app.use("/budget", budgetRoutes);
 
+// brancher les routes des objectifs
+const objectifRoutes = require("./routes/objectifRoutes");
+app.use("/objectif", objectifRoutes);
+
 // Exporter l'application
 module.exports = app;
