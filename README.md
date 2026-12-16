@@ -73,7 +73,7 @@ Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `back
 postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **122 requêtes, 185 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **150 requêtes, 246 assertions, 0 échec** (colonne *failed* à 0).
 - `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
 Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
@@ -85,7 +85,7 @@ Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire 
 Avec l'application **Postman Desktop** (version 12 ou plus récente) :
 
 1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
-2. En vue **Local**, la collection **Oikos** apparaît avec ses 122 requêtes, rangées en 9 dossiers (un par groupe de user stories).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 150 requêtes, rangées en 10 dossiers (un par groupe de user stories).
 3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
 
 Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
@@ -94,7 +94,7 @@ Chaque requête peut aussi être envoyée une par une avec **Send**. Le résulta
 
 ### 4. Ce que la collection vérifie
 
-Les requêtes sont rangées en 9 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+Les requêtes sont rangées en 10 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
 
 #### 1 - Authentification (US-01, US-02)
 
@@ -260,14 +260,49 @@ On supprime d'abord la catégorie de l'US-09 (et ses charges) pour repartir de z
 | 117 | Users - revenu net 3500 (200) | US-04 | 200 |
 | 118 | Repartition - dépenses supérieures au revenu (200) | US-10 | épargne −500 (−14.29 %) et message d'alerte |
 
-#### 9 - Suppression du compte (US-04)
+#### 9 - Objectifs (US-11)
+
+Le revenu net passe à 6000 ; les charges de l'US-10 restent (besoins 2800, envies 1200) : la capacité d'épargne est de **2000 CHF**. Le 2e utilisateur a son propre objectif (`objectifAutreId`) pour les tests 404.
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
-| 119 | Users - supprimer sans token (401) | US-03 | 401 |
-| 120 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
-| 121 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
-| 122 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
+| 119 | Users - revenu net 6000 pour les objectifs (200) | US-04 | 200 ; capacité d'épargne = 6000 − 2800 − 1200 = 2000 |
+| 120 | Objectifs - liste vide (200) | US-11 | liste vide, total 0, capacité 2000, pas d'alerte |
+| 121 | Objectifs - créer sans token (401) | US-03 | 401 |
+| 122 | Objectifs - créer OK principal (201) | US-11 | 201, champs renvoyés, `is_main` = `true` (booléen, pas 1) |
+| 123 | Objectifs - créer épargne actuelle à 0 (201) | US-11 | 201 avec 0 CHF d'épargne actuelle ; sans `is_main` → pas principal |
+| 124 | Objectifs - créer champ manquant (400) | US-11 | 400 sans épargne mensuelle |
+| 125 | Objectifs - créer prix à 0 (400) | US-11 | 400 |
+| 126 | Objectifs - créer prix non numérique (400) | US-11 | 400 avec `"1000"` (texte) |
+| 127 | Objectifs - créer épargne négative (400) | US-11 | 400 |
+| 128 | Objectifs - créer épargne mensuelle négative (400) | US-11 | 400 |
+| 129 | Objectifs - créer is_main invalide (400) | US-11 | 400 avec `"oui"` |
+| 130 | Objectifs - créer libellé trop long (400) | US-11 | 400 avec 51 caractères (pas 500) |
+| 131 | Objectifs - créer libellé déjà utilisé (409) | US-11 | 409 |
+| 132 | Objectifs - même libellé chez un autre utilisateur (201) | US-11 | 201 : libellé unique **par utilisateur** (`objectifAutreId`) |
+| 133 | Objectifs - créer un 2e principal (201) | US-11 | 201, « Voiture » principale |
+| 134 | Objectifs - liste, principal en premier et alerte (200) | US-11 | **seulement** mes 3 objectifs ; « Voiture » en premier, **un seul** principal ; total 2300 > capacité 2000 → alerte avec l'écart (300 CHF) |
+| 135 | Objectifs - détail OK (200) | US-11 | 200, « Maison » n'est plus principale |
+| 136 | Objectifs - détail d'un autre utilisateur (404) | US-11 | 404 |
+| 137 | Objectifs - détail inexistant (404) | US-11 | 404 |
+| 138 | Objectifs - modifier OK et marquer principal (200) | US-11 | 200, même libellé accepté, prix modifié, principale |
+| 139 | Objectifs - modifier libellé déjà utilisé (409) | US-11 | 409 |
+| 140 | Objectifs - modifier montant invalide (400) | US-11 | 400 |
+| 141 | Objectifs - modifier d'un autre utilisateur (404) | US-11 | 404 |
+| 142 | Objectifs - liste après changement de principal (200) | US-11 | « Maison » en premier, seule principale |
+| 143 | Objectifs - supprimer d'un autre utilisateur (404) | US-11 | 404 |
+| 144 | Objectifs - supprimer OK (200) | US-11 | 200 |
+| 145 | Objectifs - supprimer déjà supprimé (404) | US-11 | 404 |
+| 146 | Objectifs - liste sans alerte (200) | US-11 | total 1800 ≤ capacité 2000 : pas d'alerte |
+
+#### 10 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 147 | Users - supprimer sans token (401) | US-03 | 401 |
+| 148 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 149 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 150 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
@@ -277,6 +312,7 @@ On supprime d'abord la catégorie de l'US-09 (et ses charges) pour repartir de z
 - Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
 - Les charges gardent leurs id dans `chargeId`, `chargeId2` et `chargeAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404).
 - Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`, celle des factures à venir dans `categorieEcheancesId`, celles de la répartition dans `categorieBesoinsId` et `categorieEnviesId`.
+- Les objectifs gardent leurs id dans `objectifId`, `objectifId2`, `objectifId3` et `objectifAutreId` (celui du 2e utilisateur, qui sert à vérifier les 404).
 - Les dates de l'US-09 (`aujourdhui`, `dans10Jours`, `dans30Jours`, `dans45Jours`, `dans60Jours`, `loyerReference`, `loyerEcheance`) sont recalculées à chaque exécution.
 - **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
 - La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories et charges, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.

@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  « Voiture » marquée principale : elle prend la marque, « Maison » la perd (vérifié dans la requête suivante). Garde son id dans objectifId3 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Voiture",
+        "price": 30000,
+        "current_savings": 2000,
+        "monthly_savings": 500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Marquée principale", function () {
+          pm.expect(pm.response.json().is_main).to.eql(true);
+      });
+
+      pm.collectionVariables.set("objectifId3", pm.response.json().id);
+    language: text/javascript
+order: 15000

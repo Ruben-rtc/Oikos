@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  is_main vaut "oui" au lieu de true / false : doit renvoyer 400 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Vélo",
+        "price": 1000,
+        "current_savings": 0,
+        "monthly_savings": 50,
+        "is_main": "oui"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : is_main doit valoir true ou false", function () {
+          pm.expect(pm.response.json().message).to.eql("is_main doit valoir true ou false");
+      });
+    language: text/javascript
+order: 11000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Sans en-tête Authorization : le middleware auth doit bloquer avec 401 (US-03).
+url: http://localhost:3000/objectifs
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": 800000,
+        "current_savings": 50000,
+        "monthly_savings": 1500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 401", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 3000

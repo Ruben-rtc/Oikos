@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Modifier l'objectif du 2e utilisateur : 404 (US-11).
+url: http://localhost:3000/objectifs/{{objectifAutreId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Pirate",
+        "price": 1,
+        "current_savings": 0,
+        "monthly_savings": 0
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Message : Objectif introuvable", function () {
+          pm.expect(pm.response.json().message).to.eql("Objectif introuvable");
+      });
+    language: text/javascript
+order: 23000

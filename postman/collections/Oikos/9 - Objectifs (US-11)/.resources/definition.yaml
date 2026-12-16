@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  CRUD des objectifs (la maison, un voyage…). Un seul objectif principal par utilisateur, affiché en premier.
+  GET /objectifs prévient, sans bloquer, quand la somme des épargnes mensuelles dépasse la capacité d'épargne (revenu net − besoins − envies, comme l'épargne de l'US-10). Ici : revenu 6000 − 2800 − 1200 = 2000 CHF.
+  Le 2e utilisateur a son propre objectif (objectifAutreId), invisible et intouchable (404) pour le 1er.
+order: 9000

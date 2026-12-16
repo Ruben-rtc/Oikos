@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Mes 3 objectifs seulement, le principal (« Voiture ») en premier, puis par libellé.
+  Épargnes mensuelles : 500 + 1500 + 300 = 2300 CHF, pour une capacité de 2000 : alerte avec l'écart de 300 CHF, sans bloquer (US-11).
+url: http://localhost:3000/objectifs
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+      const labels = r.goals.map((o) => o.label);
+
+      pm.test("Seulement mes 3 objectifs (pas celui du 2e utilisateur)", function () {
+          pm.expect(r.goals).to.have.lengthOf(3);
+          pm.expect(r.goals.map((o) => o.id)).to.not.include(Number(pm.collectionVariables.get("objectifAutreId")));
+      });
+
+      pm.test("Le principal en premier, puis par libellé", function () {
+          pm.expect(labels).to.eql(["Voiture", "Maison", "Voyage"]);
+      });
+
+      pm.test("Un seul objectif principal", function () {
+          const principaux = r.goals.filter((o) => o.is_main === true);
+          pm.expect(principaux).to.have.lengthOf(1);
+          pm.expect(principaux[0].label).to.eql("Voiture");
+      });
+
+      pm.test("Total des épargnes mensuelles : 2300, capacité : 2000", function () {
+          pm.expect(r.total_monthly_savings).to.eql(2300);
+          pm.expect(r.savings_capacity).to.eql(2000);
+      });
+
+      pm.test("Alerte avec l'écart en CHF (300)", function () {
+          pm.expect(r.warning).to.eql("Tes objectifs demandent 2300 CHF par mois, soit 300 CHF de plus que ta capacité d'épargne (2000 CHF)");
+      });
+    language: text/javascript
+order: 16000

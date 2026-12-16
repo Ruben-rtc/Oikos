@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Épargne actuelle de −100 : doit renvoyer 400 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Vélo",
+        "price": 1000,
+        "current_savings": -100,
+        "monthly_savings": 50
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Les épargnes doivent être des nombres positifs ou nuls", function () {
+          pm.expect(pm.response.json().message).to.eql("Les épargnes doivent être des nombres positifs ou nuls");
+      });
+    language: text/javascript
+order: 9000

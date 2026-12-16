@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Crée l'objectif « Maison », marqué principal : doit renvoyer 201 et l'objectif complet. Garde son id dans objectifId (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": 800000,
+        "current_savings": 50000,
+        "monthly_savings": 1500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      const o = pm.response.json();
+
+      pm.test("Libellé, prix et épargnes renvoyés", function () {
+          pm.expect(o.label).to.eql("Maison");
+          pm.expect(o.price).to.eql(800000);
+          pm.expect(o.current_savings).to.eql(50000);
+          pm.expect(o.monthly_savings).to.eql(1500);
+      });
+
+      pm.test("Marqué principal (true, pas 1)", function () {
+          pm.expect(o.is_main).to.eql(true);
+      });
+
+      pm.collectionVariables.set("objectifId", o.id);
+    language: text/javascript
+order: 4000

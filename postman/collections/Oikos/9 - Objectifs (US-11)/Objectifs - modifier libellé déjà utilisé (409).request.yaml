@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Renommer « Maison » en « Voyage », le libellé d'un autre de mes objectifs : 409 (US-11).
+url: http://localhost:3000/objectifs/{{objectifId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Voyage",
+        "price": 850000,
+        "current_savings": 50000,
+        "monthly_savings": 1500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+
+      pm.test("Message : Objectif déjà existant", function () {
+          pm.expect(pm.response.json().message).to.eql("Objectif déjà existant");
+      });
+    language: text/javascript
+order: 21000

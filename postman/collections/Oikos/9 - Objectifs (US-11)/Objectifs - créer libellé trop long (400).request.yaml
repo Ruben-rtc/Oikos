@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Libellé de 51 caractères (la colonne en accepte 50) : doit renvoyer 400 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "price": 1000,
+        "current_savings": 0,
+        "monthly_savings": 50
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Le libellé ne doit pas dépasser 50 caractères", function () {
+          pm.expect(pm.response.json().message).to.eql("Le libellé ne doit pas dépasser 50 caractères");
+      });
+    language: text/javascript
+order: 12000

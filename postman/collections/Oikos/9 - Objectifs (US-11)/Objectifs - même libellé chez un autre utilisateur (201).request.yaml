@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Le 2e utilisateur crée sa propre « Maison » : 201, le libellé est unique par utilisateur. Garde son id dans objectifAutreId, pour les tests 404 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token2}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": 600000,
+        "current_savings": 10000,
+        "monthly_savings": 800,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("objectifAutreId", pm.response.json().id);
+    language: text/javascript
+order: 14000

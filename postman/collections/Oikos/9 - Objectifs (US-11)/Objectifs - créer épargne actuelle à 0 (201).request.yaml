@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  « Voyage » avec 0 CHF d'épargne actuelle (on commence à zéro) et sans is_main : 201, pas principal. Garde son id dans objectifId2 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Voyage",
+        "price": 5000,
+        "current_savings": 0,
+        "monthly_savings": 300
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      const o = pm.response.json();
+
+      pm.test("0 CHF d'épargne actuelle accepté", function () {
+          pm.expect(o.current_savings).to.eql(0);
+      });
+
+      pm.test("Sans is_main : pas principal", function () {
+          pm.expect(o.is_main).to.eql(false);
+      });
+
+      pm.collectionVariables.set("objectifId2", o.id);
+    language: text/javascript
+order: 5000

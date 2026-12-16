@@ -24,3 +24,7 @@ variables:
   loyerReference: ""
   categorieBesoinsId: ""
   categorieEnviesId: ""
+  objectifId: ""
+  objectifId2: ""
+  objectifId3: ""
+  objectifAutreId: ""

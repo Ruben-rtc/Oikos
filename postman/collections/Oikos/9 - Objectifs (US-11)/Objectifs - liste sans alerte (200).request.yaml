@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Sans « Voiture » : 1500 + 300 = 1800 CHF par mois, sous la capacité de 2000 : plus d'alerte (US-11).
+url: http://localhost:3000/objectifs
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+
+      pm.test("2 objectifs, total 1800", function () {
+          pm.expect(r.goals).to.have.lengthOf(2);
+          pm.expect(r.total_monthly_savings).to.eql(1800);
+      });
+
+      pm.test("Sous la capacité : pas d'alerte", function () {
+          pm.expect(r.warning).to.eql(null);
+      });
+    language: text/javascript
+order: 28000

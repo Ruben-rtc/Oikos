@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Détail de « Maison » : 200. Elle n'est plus principale depuis la création de « Voiture » (US-11).
+url: http://localhost:3000/objectifs/{{objectifId}}
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Le bon objectif, plus principal", function () {
+          pm.expect(pm.response.json().label).to.eql("Maison");
+          pm.expect(pm.response.json().is_main).to.eql(false);
+      });
+    language: text/javascript
+order: 17000

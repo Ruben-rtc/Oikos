@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  « Maison » garde son libellé (pas de 409), change de prix et redevient principale : 200 et l'objectif à jour (US-11).
+url: http://localhost:3000/objectifs/{{objectifId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": 850000,
+        "current_savings": 50000,
+        "monthly_savings": 1500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Prix modifié, principal", function () {
+          pm.expect(pm.response.json().price).to.eql(850000);
+          pm.expect(pm.response.json().is_main).to.eql(true);
+      });
+    language: text/javascript
+order: 20000

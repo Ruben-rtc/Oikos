@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  « Maison » existe déjà chez moi : doit renvoyer 409 (US-11).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": 500000,
+        "current_savings": 0,
+        "monthly_savings": 1000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 409", function () {
+          pm.response.to.have.status(409);
+      });
+
+      pm.test("Message : Objectif déjà existant", function () {
+          pm.expect(pm.response.json().message).to.eql("Objectif déjà existant");
+      });
+    language: text/javascript
+order: 13000

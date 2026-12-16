@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  « Maison » est de nouveau principale : elle passe en premier, et « Voiture » perd sa marque (US-11).
+url: http://localhost:3000/objectifs
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+
+      pm.test("Maison en premier, seule principale", function () {
+          pm.expect(r.goals.map((o) => o.label)).to.eql(["Maison", "Voiture", "Voyage"]);
+          pm.expect(r.goals.filter((o) => o.is_main === true)).to.have.lengthOf(1);
+          pm.expect(r.goals[0].is_main).to.eql(true);
+      });
+    language: text/javascript
+order: 24000

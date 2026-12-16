@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Prix négatif : 400, avec la même validation que POST (US-11).
+url: http://localhost:3000/objectifs/{{objectifId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Maison",
+        "price": -1,
+        "current_savings": 50000,
+        "monthly_savings": 1500,
+        "is_main": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Le prix doit être un nombre positif", function () {
+          pm.expect(pm.response.json().message).to.eql("Le prix doit être un nombre positif");
+      });
+    language: text/javascript
+order: 22000
