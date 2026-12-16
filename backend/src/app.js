@@ -1,7 +1,7 @@
 /**
  * Fichier     : backend/src/app.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 16.12.2026
  * Description : Configuration de l'application Express : middlewares, routes et gestion des erreurs.
  */
 
@@ -49,7 +49,7 @@ app.use("/budget", budgetRoutes);
 
 // brancher les routes des objectifs
 const objectifRoutes = require("./routes/objectifRoutes");
-app.use("/objectif", objectifRoutes);
+app.use("/objectifs", objectifRoutes);
 
 // Exporter l'application
 module.exports = app;

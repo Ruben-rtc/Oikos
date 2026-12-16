@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Besoin : 3600 par an → 300 par mois. (US-10)
+url: http://localhost:3000/charges
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Assurance maladie",
+        "amount": 3600,
+        "frequency_months": 12,
+        "reference_date": "2026-12-01",
+        "category_id": {{categorieBesoinsId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 12000

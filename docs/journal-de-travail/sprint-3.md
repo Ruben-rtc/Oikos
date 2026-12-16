@@ -25,6 +25,9 @@
 | 04.12.2026 | | US-09 · Service `echeances` : prochaine échéance calculée depuis la date de référence, fins de mois, 29 février | US-09 (#15) | Toujours repartir de la date de **référence** (référence + n × fréquence), sinon une charge au 31 reste bloquée au 28 après février |
 | 04.12.2026 | | US-09 · `GET /charges/echeances?jours=30` : `req.query`, 30 par défaut, 400 si négatif, décimal, texte ou > 365 | US-09 (#15) | |
 | 04.12.2026 | | Tests unitaires (14 tests) et tests Postman de l'US-09 | US-09 (#15), T-11 (#24) | Tests unitaires écrits par l'IA à ma demande ; dates Postman calculées depuis le jour même ; collection : 105 requêtes, 152 assertions, 0 échec |
+| 09.12.2026 | | US-10 · Service `repartition` : besoins, envies et épargne en CHF et en % du revenu net, comparés à 50/30/20 | US-10 (#16) | L'épargne est ce qui reste ; réutilise `resumeMensuel` de l'US-08 (coûts mensuels) |
+| 09.12.2026 | | US-10 · `GET /budget/repartition` : 400 sans revenu net (ou 0), alerte si les dépenses dépassent le revenu ; routes du budget branchées dans `app.js` | US-10 (#16) | Besoins et envies inversés dans l'appel du service : l'ordre des arguments compte |
+| 09.12.2026 | | Tests unitaires (9 tests) et tests Postman de l'US-10 | US-10 (#16), T-11 (#24) | Tests unitaires écrits par l'IA à ma demande ; collection : 122 requêtes, 185 assertions, 0 échec |
 
 ## Difficultés
 
@@ -45,11 +48,13 @@
 - Tests unitaires avec `node:test` : passer la date du jour en paramètre pour que le résultat ne change pas d'un jour à l'autre.
 - Calculs de dates : `Date.UTC`, le « jour 0 » d'un mois pour trouver son dernier jour, comparer des dates texte `AAAA-MM-JJ` avec `<` et `<=`.
 - `req.query` pour les paramètres après le `?` dans l'URL (toujours du texte, comme `req.params`).
+- JavaScript associe les arguments d'une fonction **par position** : inverser deux valeurs ne donne aucune erreur, mais un résultat faux (d'où l'intérêt des tests).
+- Majuscules et minuscules comptent : `req.UserId` n'est pas `req.userId`.
 
 ## Revue de sprint
 
 *(à compléter le 11.12)*
 
-- **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09.
+- **Terminé :** US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09, US-10.
 - **Reporté :**
 - **Ressenti / ce que je ferais autrement :**

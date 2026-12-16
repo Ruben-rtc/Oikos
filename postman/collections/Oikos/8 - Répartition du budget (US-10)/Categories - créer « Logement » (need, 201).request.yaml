@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Crée la catégorie « Logement » (need). Garde son id dans categorieBesoinsId (US-10).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Logement",
+        "type": "need"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("categorieBesoinsId", pm.response.json().id);
+    language: text/javascript
+order: 9000

@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  Répartition du revenu net mensuel en besoins, envies et épargne, comparée à l'idéal 50/30/20 (GET /budget/repartition).
+  L'épargne est ce qui reste : revenu net − besoins − envies. Les charges comptent pour leur coût MENSUEL (US-08) : une assurance de 3600 par an compte pour 300 par mois.
+order: 8000

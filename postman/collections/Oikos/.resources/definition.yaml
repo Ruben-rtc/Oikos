@@ -22,3 +22,5 @@ variables:
   dans60Jours: ""
   loyerEcheance: ""
   loyerReference: ""
+  categorieBesoinsId: ""
+  categorieEnviesId: ""

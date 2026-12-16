@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Revenu net à 0 : on ne peut pas diviser par 0, même 400 qu'un revenu absent (US-10).
+url: http://localhost:3000/budget/repartition
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message exact de l'issue #16", function () {
+          pm.expect(pm.response.json().message).to.eql("Renseigne ton revenu net pour calculer la répartition");
+      });
+    language: text/javascript
+order: 6000

@@ -1,15 +1,11 @@
 /**
  * Fichier     : backend/src/models/objectifModel.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 16.12.2026
  * Description : Requêtes SQL sur la table des objectifs (filtrées par utilisateur).
  */
 
-// const db = require('../config/db');
-
-// TODO : findAllByUser, findById, create, update, remove
-
-const db = require("..config/db");
+const db = require("../config/db");
 
 // MySQL is_main en 0 /1 : on le transforme en false / true pour l'API
 // ({ ...objectif } copie toutes les propriétés de l'objectif, puis on remplace is_main)

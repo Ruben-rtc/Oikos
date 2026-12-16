@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Sans revenu net, on ne peut pas calculer de pourcentage : 400 avec le message « Renseigne ton revenu net pour calculer la répartition » (US-10).
+url: http://localhost:3000/budget/repartition
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message exact de l'issue #16", function () {
+          pm.expect(pm.response.json().message).to.eql("Renseigne ton revenu net pour calculer la répartition");
+      });
+    language: text/javascript
+order: 3000

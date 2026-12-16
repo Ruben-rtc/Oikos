@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Revenu net de 6000 CHF par mois (US-04, US-10)
+url: http://localhost:3000/users/me
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Modifié",
+        "email": "{{emailCree}}",
+        "birthdate": "1999-05-20",
+        "monthly_net_income": 6000,
+        "annual_gross_income": 78000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Revenu net enregistré", function () {
+          pm.expect(pm.response.json().monthly_net_income).to.eql(6000);
+      });
+    language: text/javascript
+order: 7000

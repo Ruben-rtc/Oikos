@@ -73,7 +73,7 @@ Dans un **deuxième terminal**, à la **racine du dépôt** (`Oikos/`, pas `back
 postman collection run "postman/collections/Oikos" -r cli,html --reporter-html-export rapport-tests.html
 ```
 
-- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **105 requêtes, 152 assertions, 0 échec** (colonne *failed* à 0).
+- `cli` affiche le résultat dans le terminal. Résultat attendu dans le tableau final : **122 requêtes, 185 assertions, 0 échec** (colonne *failed* à 0).
 - `html` crée en plus le rapport `rapport-tests.html`, à ouvrir dans un navigateur : un résumé (onglet **Summary**) et le détail de chaque requête (onglet **All Requests**). Ce fichier est ignoré par Git.
 
 Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire `"../postman/collections/Oikos"`.
@@ -85,7 +85,7 @@ Le chemin de la collection est relatif : depuis `backend/`, il faudrait écrire 
 Avec l'application **Postman Desktop** (version 12 ou plus récente) :
 
 1. Dans la barre de gauche, cliquer sur l'icône **Local Files** (dossier), puis **Open Folder**, et choisir le dossier racine du dépôt (`Oikos/`).
-2. En vue **Local**, la collection **Oikos** apparaît avec ses 105 requêtes, rangées en 8 dossiers (un par groupe de user stories).
+2. En vue **Local**, la collection **Oikos** apparaît avec ses 122 requêtes, rangées en 9 dossiers (un par groupe de user stories).
 3. Ouvrir le terminal intégré de Postman (barre du bas, **Terminal**) et lancer la même commande qu'au point 2. Ce terminal fonctionne sans installer le Postman CLI.
 
 Chaque requête peut aussi être envoyée une par une avec **Send**. Le résultat des tests s'affiche alors dans l'onglet **Test Results**. Dans ce cas, envoyer les requêtes dans l'ordre, en commençant par `Register - OK (201)` (voir ci-dessous).
@@ -94,7 +94,7 @@ Chaque requête peut aussi être envoyée une par une avec **Send**. Le résulta
 
 ### 4. Ce que la collection vérifie
 
-Les requêtes sont rangées en 8 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
+Les requêtes sont rangées en 9 dossiers, exécutés dans cet ordre (champ `order` de chaque fichier) :
 
 #### 1 - Authentification (US-01, US-02)
 
@@ -236,14 +236,38 @@ On supprime d'abord les catégories de l'US-08 (et leurs charges, par cascade) p
 | 100 | Echeances - 60 jours (200) | US-09 | 5 factures, celle dans 45 jours en dernier ; total 2410 |
 | 101 | Echeances - 0 jour, seulement aujourd'hui (200) | US-09 | 1 facture, total 20 |
 
-#### 8 - Suppression du compte (US-04)
+#### 8 - Répartition du budget (US-10)
+
+On supprime d'abord la catégorie de l'US-09 (et ses charges) pour repartir de zéro, puis on change le revenu net du profil entre les requêtes.
 
 | # | Requête | Story | Ce qui est vérifié |
 |---|---------|-------|--------------------|
-| 102 | Users - supprimer sans token (401) | US-03 | 401 |
-| 103 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
-| 104 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
-| 105 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
+| 102 | Categories - supprimer « Factures » (nettoyage, 200) | US-09 | 200, nettoyage |
+| 103 | Users - retirer le revenu net (200) | US-04 | 200, revenu net `null` |
+| 104 | Repartition - sans revenu net (400) | US-10 | 400 et le message exact « Renseigne ton revenu net pour calculer la répartition » |
+| 105 | Repartition - sans token (401) | US-03 | 401 |
+| 106 | Users - revenu net à 0 (200) | US-04 | 200 |
+| 107 | Repartition - revenu net à 0 (400) | US-10 | 400, même message (pas de division par 0) |
+| 108 | Users - revenu net 6000 (200) | US-04 | 200 |
+| 109 | Repartition - aucune charge (200) | US-10 | besoins et envies à 0, épargne 6000 = 100 % |
+| 110 | Categories - créer « Logement » (need, 201) | US-10 | 201 (`categorieBesoinsId`) |
+| 111 | Categories - créer « Loisirs » (want, 201) | US-10 | 201 (`categorieEnviesId`) |
+| 112 | Charges - créer « Loyer » (201) | US-10 | besoin, 2500 par mois |
+| 113 | Charges - créer « Assurance maladie » (201) | US-10 | besoin, 3600 par an = 300 par mois |
+| 114 | Charges - créer « Voyage » (201) | US-10 | envie, 1200 tous les 3 mois = 400 par mois |
+| 115 | Charges - créer « Restaurants » (201) | US-10 | envie, 800 par mois |
+| 116 | Repartition - revenu 6000 (200) | US-10 | besoins 2800 (46.67 %), envies 1200 (20 %), épargne 2000 (33.33 %) ; idéal 50/30/20 en % et en CHF ; les 3 parts font le revenu ; pas d'alerte |
+| 117 | Users - revenu net 3500 (200) | US-04 | 200 |
+| 118 | Repartition - dépenses supérieures au revenu (200) | US-10 | épargne −500 (−14.29 %) et message d'alerte |
+
+#### 9 - Suppression du compte (US-04)
+
+| # | Requête | Story | Ce qui est vérifié |
+|---|---------|-------|--------------------|
+| 119 | Users - supprimer sans token (401) | US-03 | 401 |
+| 120 | Users - supprimer OK (204) | US-04 | 204, compte et catégories supprimés |
+| 121 | Users - me après suppression (404) | US-04 | 404 : le compte n'existe plus |
+| 122 | Users - supprimer le 2e utilisateur (204) | US-04 | 204, nettoie la base |
 
 ### Bon à savoir
 
@@ -252,7 +276,7 @@ On supprime d'abord les catégories de l'US-08 (et leurs charges, par cascade) p
 - `Register - 2e utilisateur (201)` garde l'e-mail d'un deuxième compte dans `emailAutre`, pour vérifier qu'on ne peut pas prendre l'e-mail d'un autre (409).
 - Les catégories gardent leurs id dans `categorieId`, `categorieId2` et `categorieAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404). `Login - 2e utilisateur (200)` garde le token du 2e utilisateur dans `token2`.
 - Les charges gardent leurs id dans `chargeId`, `chargeId2` et `chargeAutreId` (celle du 2e utilisateur, qui sert à vérifier les 404).
-- Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`, celle des factures à venir dans `categorieEcheancesId`.
+- Les catégories du calcul mensuel gardent leurs id dans `categorieNeedId` et `categorieWantId`, celle des factures à venir dans `categorieEcheancesId`, celles de la répartition dans `categorieBesoinsId` et `categorieEnviesId`.
 - Les dates de l'US-09 (`aujourdhui`, `dans10Jours`, `dans30Jours`, `dans45Jours`, `dans60Jours`, `loyerReference`, `loyerEcheance`) sont recalculées à chaque exécution.
 - **Les suppressions de compte sont à la fin**, puisqu'elles effacent les utilisateurs dont les autres requêtes se servent.
 - La collection supprime à la fin les deux utilisateurs qu'elle a créés (et leurs catégories et charges, par cascade). Si une exécution s'arrête avant la fin, des utilisateurs de test peuvent rester : relancer `backend/database/schema.sql` pour repartir d'une base vide.

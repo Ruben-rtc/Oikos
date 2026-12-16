@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Revenu 3500 pour 4000 de dépenses : épargne de −500 (−14.29 %) et message d'alerte clair (US-10).
+url: http://localhost:3000/budget/repartition
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+
+      pm.test("Épargne négative : −500 CHF = −14.29 %", function () {
+          pm.expect(r.savings.amount).to.eql(-500);
+          pm.expect(r.savings.percent).to.eql(-14.29);
+      });
+
+      pm.test("Message d'alerte clair", function () {
+          pm.expect(r.warning).to.eql("Tes dépenses dépassent ton revenu net de 500 CHF par mois");
+      });
+    language: text/javascript
+order: 17000

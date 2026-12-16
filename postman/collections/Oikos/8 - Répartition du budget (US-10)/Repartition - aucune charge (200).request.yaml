@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Revenu de 6000 et aucune charge : tout le revenu peut être épargné (100 %) (US-10).
+url: http://localhost:3000/budget/repartition
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+
+      pm.test("Besoins et envies à 0", function () {
+          pm.expect(r.needs.amount).to.eql(0);
+          pm.expect(r.wants.amount).to.eql(0);
+      });
+
+      pm.test("Épargne : 6000 = 100 % du revenu", function () {
+          pm.expect(r.savings.amount).to.eql(6000);
+          pm.expect(r.savings.percent).to.eql(100);
+      });
+    language: text/javascript
+order: 8000

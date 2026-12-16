@@ -1,0 +1,52 @@
+$kind: http-request
+description: |-
+  Revenu 6000. Besoins : 2500 + 300 = 2800 (46.67 %). Envies : 400 + 800 = 1200 (20 %). Épargne : 6000 − 2800 − 1200 = 2000 (33.33 %). Idéal : 3000 / 1800 / 1200 CHF (US-10).
+  Les totaux exacts prouvent aussi que les charges du 2e utilisateur ne sont pas comptées.
+url: http://localhost:3000/budget/repartition
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+
+      pm.test("Revenu net de 6000", function () {
+          pm.expect(r.monthly_net_income).to.eql(6000);
+      });
+
+      pm.test("Besoins : 2800 CHF = 46.67 % (idéal 50 % = 3000 CHF)", function () {
+          pm.expect(r.needs.amount).to.eql(2800);
+          pm.expect(r.needs.percent).to.eql(46.67);
+          pm.expect(r.needs.ideal_percent).to.eql(50);
+          pm.expect(r.needs.ideal_amount).to.eql(3000);
+      });
+
+      pm.test("Envies : 1200 CHF = 20 % (idéal 30 % = 1800 CHF)", function () {
+          pm.expect(r.wants.amount).to.eql(1200);
+          pm.expect(r.wants.percent).to.eql(20);
+          pm.expect(r.wants.ideal_percent).to.eql(30);
+          pm.expect(r.wants.ideal_amount).to.eql(1800);
+      });
+
+      pm.test("Épargne = ce qui reste : 2000 CHF = 33.33 % (idéal 20 % = 1200 CHF)", function () {
+          pm.expect(r.savings.amount).to.eql(2000);
+          pm.expect(r.savings.percent).to.eql(33.33);
+          pm.expect(r.savings.ideal_percent).to.eql(20);
+          pm.expect(r.savings.ideal_amount).to.eql(1200);
+      });
+
+      pm.test("Les trois parts font le revenu net", function () {
+          pm.expect(r.needs.amount + r.wants.amount + r.savings.amount).to.eql(6000);
+      });
+
+      pm.test("Pas d'alerte", function () {
+          pm.expect(r.warning).to.eql(null);
+      });
+    language: text/javascript
+order: 15000

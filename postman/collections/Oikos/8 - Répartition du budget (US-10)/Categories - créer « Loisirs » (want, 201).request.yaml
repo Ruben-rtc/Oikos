@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Crée la catégorie « Loisirs » (want). Garde son id dans categorieEnviesId (US-10).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "Loisirs",
+        "type": "want"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("categorieEnviesId", pm.response.json().id);
+    language: text/javascript
+order: 10000
