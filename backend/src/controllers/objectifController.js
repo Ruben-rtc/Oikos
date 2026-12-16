@@ -11,7 +11,7 @@ const chargeModel = require("../models/chargeModel");
 const { resumeMensuel, arrondir } = require("../services/mensualisation");
 const { calculerRepartition } = require("../services/repartition");
 
-// Plus grand montant possible pour une colonne decimal(10,2)
+// Plus grand montant possible pour une colonne decimal(10,2).
 const MONTANT_MAX = 99999999.99;
 
 // Un montant est invalide s'il n'est pas un nombre, s'il est négatif ou trop grand
