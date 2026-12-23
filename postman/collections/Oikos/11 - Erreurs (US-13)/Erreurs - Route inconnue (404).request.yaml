@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Route inconnue : 404 et un JSON { message } (US-13).
+url: http://localhost:3000/nexiste-pas
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Message : Route introuvable", function () {
+          pm.expect(pm.response.json().message).to.eql("Route introuvable");
+      });
+
+      pm.test("Aucun détail technique (pile d'appels, SQL)", function () {
+          pm.expect(Object.keys(pm.response.json())).to.eql(["message"]);
+      });
+    language: text/javascript
+order: 1000

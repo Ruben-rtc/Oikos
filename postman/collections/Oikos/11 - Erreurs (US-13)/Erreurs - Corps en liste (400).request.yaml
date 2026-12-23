@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Corps en liste : 400 et un JSON { message } (US-13).
+url: http://localhost:3000/auth/login
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    []
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Le corps de la requête doit être un objet JSON", function () {
+          pm.expect(pm.response.json().message).to.eql("Le corps de la requête doit être un objet JSON");
+      });
+
+      pm.test("Aucun détail technique (pile d'appels, SQL)", function () {
+          pm.expect(Object.keys(pm.response.json())).to.eql(["message"]);
+      });
+    language: text/javascript
+order: 5000

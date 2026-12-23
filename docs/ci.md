@@ -91,3 +91,7 @@ Il vérifie que l'application Vue **se construit** sans erreur (`npm run build`)
 
 - **Colonne « En test » :** une user story y passe quand le code est écrit. Elle va dans **Terminé** quand tous ses critères d'acceptation ont leur test **et** que la CI est verte.
 - **Dans les messages de commit ou de pull request :** écris `Closes #13` pour fermer automatiquement l'issue n° 13 au moment du merge.
+
+## Publication du site
+
+Le workflow [`pages.yml`](../.github/workflows/pages.yml) construit `frontend/` et le publie sur GitHub Pages à chaque push sur `main` qui touche le frontend. Il faut avoir choisi **GitHub Actions** dans Settings → Pages → Source.

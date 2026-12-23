@@ -5,9 +5,6 @@
  * Description : Logique de l'inscription (bcrypt) et de la connexion (JWT).
  */
 
-// TODO : register -> valider, hacher le mot de passe (bcrypt), créer l'utilisateur
-// TODO : login    -> vérifier e-mail + mot de passe, générer le token JWT
-
 // Le fichier "cerveau" des données sql
 
 // Import de userModel

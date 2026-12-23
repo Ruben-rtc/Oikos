@@ -10,7 +10,6 @@ const router = express.Router();
 const auth = require('../middlewares/auth');
 const categoryController = require('../controllers/categoryController');
 
-// TODO : protéger toutes les routes avec le middleware auth, le token
 router.use(auth);
 
 // Créer une catégorie pour l'utilisateur connecté

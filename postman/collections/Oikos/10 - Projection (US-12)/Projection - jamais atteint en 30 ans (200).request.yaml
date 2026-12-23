@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Année null dans les 3 scénarios, avec un message (US-12).
+url: http://localhost:3000/objectifs/{{objectifLoinId}}/projection
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+      const an = new Date().getFullYear();
+
+      pm.test("Année null et message", function () {
+          for (const s of Object.values(r.scenarios)) {
+              pm.expect(s.equity_year).to.eql(null);
+              pm.expect(s.purchase_year).to.eql(null);
+              pm.expect(s.message).to.include("30 ans");
+          }
+      });
+    language: text/javascript
+order: 7000

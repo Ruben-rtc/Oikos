@@ -28,3 +28,5 @@ variables:
   objectifId2: ""
   objectifId3: ""
   objectifAutreId: ""
+  objectifProjectionId: ""
+  objectifLoinId: ""

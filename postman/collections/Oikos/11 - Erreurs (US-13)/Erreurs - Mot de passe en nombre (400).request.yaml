@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Mot de passe en nombre : 400 et un JSON { message } (US-13).
+url: http://localhost:3000/auth/login
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    { "email": "test@test.ch", "password": 12345678 }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Le champ « password » doit être un texte", function () {
+          pm.expect(pm.response.json().message).to.eql("Le champ « password » doit être un texte");
+      });
+
+      pm.test("Aucun détail technique (pile d'appels, SQL)", function () {
+          pm.expect(Object.keys(pm.response.json())).to.eql(["message"]);
+      });
+    language: text/javascript
+order: 7000

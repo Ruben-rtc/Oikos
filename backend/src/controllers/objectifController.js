@@ -1,12 +1,13 @@
 /**
  * Fichier     : backend/src/controllers/objectifController.js
  * Auteur      : Ruben ten Cate
- * Date        : 16.12.2026
+ * Date        : 23.12.2026
  * Description : CRUD des objectifs et appel de la projection.
  */
 
 const objectifModel = require("../models/objectifModel");
 const userModel = require("../models/userModel");
+const { projeterObjectif } = require("../services/projection");
 const chargeModel = require("../models/chargeModel");
 const { resumeMensuel, arrondir } = require("../services/mensualisation");
 const { calculerRepartition } = require("../services/repartition");
@@ -205,6 +206,18 @@ async function remove(req, res) {
   return res.status(200).json({ message: "Objectif supprimé" });
 }
 
-// TODO : getProjection -> utilise services/projection (US-12)
+// Projeter un de mes objectifs : année d'achat possible selon 3 scénarios et 3 placements (US-12)
+// Écrit avec l'IA (Claude) ; les placements sont hors périmètre
+async function getProjection(req, res) {
+  const objectif = await objectifModel.findById(req.params.id, req.userId);
+  if (!objectif) {
+    return res.status(404).json({ message: "Objectif introuvable" });
+  }
 
-module.exports = { getAll, getById, create, update, remove };
+  // Le profil donne le revenu brut (règle du tiers) et la date de naissance (âge)
+  const user = await userModel.findById(req.userId);
+  const anneeEnCours = new Date().getFullYear();
+  return res.status(200).json(projeterObjectif(objectif, user, anneeEnCours));
+}
+
+module.exports = { getAll, getById, create, update, remove, getProjection };

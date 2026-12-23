@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Les fonds propres sont atteints, mais l'achat est signalé comme impossible (US-12).
+url: http://localhost:3000/objectifs/{{objectifProjectionId}}/projection
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+      const an = new Date().getFullYear();
+
+      pm.test("Fonds propres atteints, achat impossible", function () {
+          pm.expect(r.scenarios.realiste.equity_year).to.eql(an + 5);
+          pm.expect(r.scenarios.realiste.third_rule_ok).to.eql(false);
+          pm.expect(r.scenarios.realiste.purchase_year).to.eql(null);
+      });
+
+      pm.test("Message sur la règle du tiers", function () {
+          pm.expect(r.scenarios.realiste.message).to.include("un tiers de ton revenu brut");
+      });
+    language: text/javascript
+order: 5000

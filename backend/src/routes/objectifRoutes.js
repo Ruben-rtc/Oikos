@@ -1,7 +1,7 @@
 /**
  * Fichier     : backend/src/routes/objectifRoutes.js
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 23.12.2026
  * Description : Routes CRUD des objectifs et route de projection.
  */
 
@@ -16,7 +16,8 @@ router.use(auth);
 // Lister mes objectifs (le principal en premier) + alerte de capacité d'épargne
 router.get("/", objectifController.getAll);
 
-// TODO : GET /objectifs/:id/projection (US-12)
+// Projection de l'achat en 3 scénarios (US-12)
+router.get("/:id/projection", objectifController.getProjection);
 
 // Afficher un de mes objectifs
 router.get("/:id", objectifController.getById);

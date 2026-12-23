@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Compte bancaire (0 %), obligations (3 à 5 %) et actions (6 à 12 %) : rendement le plus bas, moyen et le plus haut. Hors périmètre, généré par l'IA (Claude).
+url: http://localhost:3000/objectifs/{{objectifProjectionId}}/projection
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const { compte, obligations, actions } = pm.response.json().investments;
+      const an = new Date().getFullYear();
+      const taux = (p) => [p.low.rate_percent, p.middle.rate_percent, p.high.rate_percent];
+
+      pm.test("Rendements de chaque placement", function () {
+          pm.expect(taux(compte)).to.eql([0, 0, 0]);
+          pm.expect(taux(obligations)).to.eql([3, 4, 5]);
+          pm.expect(taux(actions)).to.eql([6, 9, 12]);
+      });
+
+      pm.test("Compte + 7 ans, obligations + 5 à 4 ans, actions + 4 à 3 ans", function () {
+          pm.expect(compte.middle.equity_year).to.eql(an + 7);
+          pm.expect(obligations.low.equity_year).to.eql(an + 5);
+          pm.expect(obligations.high.equity_year).to.eql(an + 4);
+          pm.expect(actions.low.equity_year).to.eql(an + 4);
+          pm.expect(actions.high.equity_year).to.eql(an + 3);
+      });
+    language: text/javascript
+order: 3500

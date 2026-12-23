@@ -1,14 +1,300 @@
 /**
  * Fichier     : frontend/src/assets/styles/base.css
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
- * Description : Styles globaux : reset, typographie de base, texture, focus, mouvement réduit.
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
+ * Note        : Hors périmètre du module, généré par l'IA (Claude)
+ * Description : Styles globaux : reset, typographie, mise en page bento, focus et mouvement réduit.
+ *               Toutes les valeurs viennent des tokens (tokens.css, docs/design.md).
  */
 
-/* TODO : reset (box-sizing, marges)
-   TODO : body : police var(--font-sans), 16px / 1.5, couleur var(--text), fond var(--bg)
-   TODO : classe .num (Inter, chiffres tabulaires) pour les montants (docs/design.md 3.4)
-   TODO : échelle typographique (docs/design.md 3.2)
-   TODO : texture : grain mat + papier en thème clair (docs/design.md 2.6)
-   TODO : :focus-visible (docs/design.md 6.2)
-   TODO : @media (prefers-reduced-motion: reduce) (docs/design.md 5.4) */
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font: 400 16px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* ---------- Typographie (docs/design.md 3.2) ---------- */
+
+/* Montants : Inter avec chiffres tabulaires (3.4) */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+  letter-spacing: -0.01em;
+}
+
+/* Un ou deux mots d'émotion en italique serif */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+/* Titre d'accueil */
+.display {
+  font: 600 clamp(30px, 3.6vw, 44px) / 1.1 var(--font-title);
+  letter-spacing: -0.03em;
+}
+
+.display .serif {
+  font-size: 1.08em;
+  padding-right: 0.08em;
+}
+
+/* Titre de page (plus petit que le titre d'accueil) */
+.page-title {
+  font: 600 clamp(30px, 3.6vw, 44px) / 1.1 var(--font-title);
+  letter-spacing: -0.03em;
+}
+
+.page-title .serif {
+  font-size: 1.08em;
+}
+
+.h2 {
+  font: 600 18px/1.3 var(--font-title);
+  letter-spacing: -0.01em;
+}
+
+.h3 {
+  font: 600 18px/1.3 var(--font-title);
+  letter-spacing: -0.01em;
+}
+
+/* Grand chiffre d'une tuile (total du mois, pourcentage) */
+.amount-xl {
+  font: 700 clamp(34px, 3.4vw, 42px) / 1 var(--font-title);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Étiquette de tuile : petit texte gris ; un point de couleur seulement si la tuile parle d'un type de dépense (6.4) */
+.label {
+  font: 500 14px/1.2 var(--font-sans);
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.label .sw {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* Pastille d'information (date du jour, prix du bien) (6.5) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--soft);
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.chip.num {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- Mise en page (4.3) ---------- */
+
+/* Conteneur centré, largeur maximale 1240 px */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-8) var(--space-16);
+}
+
+/* En-tête de page : titre à gauche, action ou pastille à droite */
+.page-head {
+  padding: var(--space-12) 0 var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.page-head p {
+  color: var(--mute);
+  max-width: 34em;
+  margin-top: var(--space-3);
+}
+
+/* Grille bento : 12 colonnes */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: dense; /* une petite tuile remonte combler un trou */
+  gap: 10px;
+}
+
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+/* Formulaire : une colonne, 480 px maximum */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+/* Message d'erreur général d'un formulaire ou d'une page */
+.alert {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--alerte-ink) 40%, transparent);
+  color: var(--alerte-ink);
+  font-size: 15px;
+}
+
+/* Conseil (capacité d'épargne dépassée…) : bien visible mais neutre, ce n'est pas une erreur */
+.alert.attention {
+  border-color: var(--line-2);
+  color: var(--text);
+  background: var(--soft);
+}
+
+/* Bloc de chargement à la forme du contenu (skeleton, 6.8) */
+.skeleton {
+  border-radius: var(--radius-lg);
+  background: var(--soft);
+  min-height: 48px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Apparition des tuiles : montée de 8 px + fondu (5.4) */
+.rise {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rise var(--duration-slow) var(--ease) forwards;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Focus (6.2) : visible au clavier, jamais supprimé ---------- */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ---------- Écrans plus petits ---------- */
+@media (max-width: 1079px) {
+  .span-3,
+  .span-4,
+  .span-5,
+  .span-6 { grid-column: span 6; }
+  .span-7,
+  .span-8,
+  .large-tablette { grid-column: span 12; }
+}
+
+@media (max-width: 719px) {
+  .wrap { padding: 0 var(--space-4) var(--space-12); }
+  .span-3,
+  .span-4,
+  .span-5,
+  .span-6,
+  .span-7,
+  .span-8 { grid-column: span 12; }
+  .page-head { padding: var(--space-8) 0 var(--space-5); }
+}
+
+/* ---------- Mouvement réduit (5.4) : tout s'affiche directement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+}

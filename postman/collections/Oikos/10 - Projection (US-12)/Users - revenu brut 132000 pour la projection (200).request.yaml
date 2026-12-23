@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Revenu brut de 132000 : un tiers = 44000 CHF par an (US-04, US-12).
+url: http://localhost:3000/users/me
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname": "Test",
+        "lastname": "Modifié",
+        "email": "{{emailCree}}",
+        "birthdate": "1999-05-20",
+        "monthly_net_income": 6000,
+        "annual_gross_income": 132000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 1000

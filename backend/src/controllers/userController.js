@@ -5,8 +5,6 @@
  * Description : Lecture, modification et suppression du compte connecté.
  */
 
-// TODO : getMe, updateMe, deleteMe
-
 const userModel = require("../models/userModel");
 
 const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -1,0 +1,2 @@
+# Les scripts Windows gardent leurs fins de ligne CRLF, meme dans le ZIP de GitHub
+*.bat text eol=crlf

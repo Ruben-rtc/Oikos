@@ -1,31 +1,34 @@
 /**
  * Fichier     : backend/src/app.js
  * Auteur      : Ruben ten Cate
- * Date        : 16.12.2026
+ * Date        : 23.12.2026
  * Description : Configuration de l'application Express : middlewares, routes et gestion des erreurs.
  */
 
-// TODO : créer l'application Express
-// TODO : activer la lecture du JSON (express.json())
-// TODO : monter les routes :
-//   /auth        -> routes/authRoutes
-//   /users       -> routes/userRoutes
-//   /categories  -> routes/categoryRoutes
-//   /charges     -> routes/chargeRoutes
-//   /objectifs   -> routes/objectifRoutes
-//   /budget      -> routes/budgetRoutes
-// TODO : réponse 404 pour les routes inconnues
-// TODO : brancher le middleware de gestion des erreurs (en dernier)
-// TODO : exporter l'application
-
 // Import de express depuis package.json
 const express = require("express");
+const cors = require("cors");
+const { routeInconnue, errorHandler } = require("./middlewares/errorHandler");
+const { verifierCorps } = require("./utils/validation");
 
 // Créer l'application
 const app = express();
 
+// HORS PÉRIMÈTRE, généré par l'IA (Claude) : utile seulement à l'interface web.
+// CORS : par défaut, un navigateur refuse qu'un site appelle une API d'une autre adresse.
+// On autorise seulement le frontend Oikos : en local (Vite) et publié sur GitHub Pages.
+const ORIGINES_AUTORISEES = [
+  "http://localhost:5173",
+  "http://localhost:4173",
+  "https://ruben-rtc.github.io",
+];
+app.use(cors({ origin: ORIGINES_AUTORISEES }));
+
 // Lire le JSON
 app.use(express.json());
+
+// Vérifier le corps des requêtes (objet JSON, valeurs simples)
+app.use(verifierCorps);
 
 // Brancher les routes d'authentification
 const authRoutes = require("./routes/authRoutes");
@@ -50,6 +53,10 @@ app.use("/budget", budgetRoutes);
 // brancher les routes des objectifs
 const objectifRoutes = require("./routes/objectifRoutes");
 app.use("/objectifs", objectifRoutes);
+
+// Toujours en dernier : route inconnue (404), puis gestion de toutes les erreurs
+app.use(routeInconnue);
+app.use(errorHandler);
 
 // Exporter l'application
 module.exports = app;

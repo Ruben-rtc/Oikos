@@ -1,8 +1,15 @@
 /**
  * Fichier     : backend/src/utils/HttpError.js
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
- * Description : Classe d'erreur avec un code HTTP, utilisée par les contrôleurs.
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
+ * Description : Erreur avec un code HTTP, traitée ensuite par middlewares/errorHandler.js.
  */
 
-// TODO : classe qui étend Error avec une propriété status
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+module.exports = HttpError;

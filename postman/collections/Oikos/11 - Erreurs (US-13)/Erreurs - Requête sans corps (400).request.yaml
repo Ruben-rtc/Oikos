@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Requête sans corps : 400 et un JSON { message } (US-13).
+url: http://localhost:3000/categories
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message : Champs obligatoires manquants", function () {
+          pm.expect(pm.response.json().message).to.eql("Champs obligatoires manquants");
+      });
+
+      pm.test("Aucun détail technique (pile d'appels, SQL)", function () {
+          pm.expect(Object.keys(pm.response.json())).to.eql(["message"]);
+      });
+    language: text/javascript
+order: 4000

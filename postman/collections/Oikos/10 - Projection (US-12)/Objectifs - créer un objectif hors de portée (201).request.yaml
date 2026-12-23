@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  1000 CHF épargnés et rien par mois (US-12).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Château",
+        "price": 2000000,
+        "current_savings": 1000,
+        "monthly_savings": 0,
+        "is_main": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("objectifLoinId", pm.response.json().id);
+    language: text/javascript
+order: 6000

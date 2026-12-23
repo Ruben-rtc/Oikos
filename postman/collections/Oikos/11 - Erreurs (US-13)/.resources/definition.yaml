@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Toutes les erreurs renvoient un JSON { message } avec le bon code, sans détail technique.
+order: 11000

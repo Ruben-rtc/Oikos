@@ -7,8 +7,6 @@
 
 const db = require('../config/db');
 
-// TODO : findAllByUser, findById, create, update, remove
-
 // Créer une charge dans une catégorie
 async function create(label, amount, frequencyMonths, referenceDate, categoryId) {
     const [result] = await db.query(

@@ -1,71 +1,67 @@
 /**
  * Fichier     : frontend/src/assets/styles/tokens.css
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
- * Description : Tokens de design Oikos, thèmes clair (papier) et sombre (graphite). Source : docs/design.md, section 10.
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
+ * Note        : Hors périmètre du module, généré par l'IA (Claude)
+ * Description : Tokens de design Oikos, thèmes sombre et clair. Source : docs/design.md, section 10.
  */
 
-/* Thème sombre : graphite mat */
+/* Thème sombre (par défaut) : tuiles gris neutre sur fond presque noir */
 :root,
 [data-theme="sombre"] {
-  --bg: #121212;  --card: #1B1B1B;  --tile-bg: #1B1B1B;
-  --text: #F2F2F2;  --mute: #A3A3A3;  --dim: #8A8A8A;
-  --stroke: rgb(255 255 255 / .08);  --soft: rgb(255 255 255 / .05);
-  --track: rgb(255 255 255 / .08);  --bar: rgb(255 255 255 / .12);  --grid: rgb(255 255 255 / .07);
-  --orange: #FF5A1F;  --orange-ink: #FF5A1F;
-  --amber: #FFB020;   --amber-ink: #FFB020;
-  --lime: #C6F432;    --lime-ink: #C6F432;
-  --red: #FF5C7A;     --red-ink: #FF5C7A;
-  --on-accent: #121212;  --on-red: #121212;
-  --grad-a: #FF5A1F;  --grad-b: #FFB020;
-  --ring-a: #C6F432;  --ring-b: #8FE04A;
-  --line-2: #8A8A8A;
-  --seg-bg: rgb(0 0 0 / .35);  --knob: #F2F2F2;  --knob-text: #121212;
-  --nav-bg: rgb(27 27 27 / .92);
-  --grain-op: .03;  --paper: none;
+  --bg: #0A0A0B;  --card: #1A1A1C;  --tile-bg: #1A1A1C;
+  --text: #F5F5F7;  --mute: #A1A1A6;  --dim: #8E8E93;
+  --stroke: rgb(255 255 255 / .07);  --soft: rgb(255 255 255 / .06);
+  --track: rgb(255 255 255 / .1);  --grid: rgb(255 255 255 / .06);
+  /* Où va l'argent : les seules couleurs de l'interface */
+  --besoin: #4CA8FF;  --envie: #FFC72E;
+  --epargne: #34C77B;  --epargne-ink: #34C77B;  --on-epargne: #0A0A0B;
+  /* Un problème, et rien d'autre */
+  --alerte: #FF5A5F;  --alerte-ink: #FF6B70;  --on-alerte: #0A0A0B;
+  /* Bouton principal : neutre, très contrasté */
+  --action: #F5F5F7;  --on-action: #0A0A0B;
+  --line-2: #8E8E93;
+  --seg-bg: rgb(255 255 255 / .06);  --knob: #48484C;  --knob-text: #FFFFFF;
+  --nav-bg: rgb(26 26 28 / .92);
   color-scheme: dark;
 }
 
-/* Thème clair : papier crème mat */
+/* Thème clair : tuiles blanches sur gris très clair */
 [data-theme="clair"] {
-  --bg: #F2EFE9;  --card: #FBFAF7;  --tile-bg: rgb(251 250 247 / .82);
-  --text: #1A1918;  --mute: #5F5B55;  --dim: #6B665F;
-  --stroke: rgb(26 25 24 / .1);  --soft: rgb(26 25 24 / .05);
-  --track: rgb(26 25 24 / .08);  --bar: rgb(26 25 24 / .1);  --grid: rgb(26 25 24 / .08);
-  --orange: #FF5A1F;  --orange-ink: #C2410C;
-  --amber: #FFB020;   --amber-ink: #A15C00;
-  --lime: #C6F432;    --lime-ink: #3F7A0E;
-  --red: #C8243F;     --red-ink: #C8243F;
-  --on-accent: #1A1918;  --on-red: #FFFFFF;
-  --grad-a: #D9480F;  --grad-b: #C77700;
-  --ring-a: #3F7A0E;  --ring-b: #8CC21A;
-  --line-2: #8C877F;
-  --seg-bg: rgb(26 25 24 / .06);  --knob: #1A1918;  --knob-text: #FBFAF7;
-  --nav-bg: rgb(251 250 247 / .9);
-  --grain-op: .06;  --paper: block;
+  --bg: #DFDFE4;  --card: #FFFFFF;  --tile-bg: #FFFFFF;
+  --text: #1A1A1C;  --mute: #47474C;  --dim: #55555A;
+  --stroke: rgb(0 0 0 / .14);  --soft: rgb(0 0 0 / .07);
+  --track: rgb(0 0 0 / .15);  --grid: rgb(0 0 0 / .13);
+  --besoin: #1F78E0;  --envie: #F2AE00;
+  --epargne: #12874F;  --epargne-ink: #0A6B3C;  --on-epargne: #FFFFFF;
+  --alerte: #C7263A;  --alerte-ink: #C7263A;  --on-alerte: #FFFFFF;
+  --action: #1A1A1C;  --on-action: #FFFFFF;
+  --line-2: #6E6E73;
+  --seg-bg: rgb(0 0 0 / .09);  --knob: #1A1A1C;  --knob-text: #FFFFFF;
+  --nav-bg: rgb(255 255 255 / .92);
   color-scheme: light;
 }
 
 /* Valeurs communes */
 :root {
-  /* Typographie */
-  --font-display: "Unbounded", system-ui, sans-serif;
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  /* Typographie : Inter Tight pour les titres et les grands chiffres, Inter pour le reste */
+  --font-title: "Inter Tight", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-num: "Inter", system-ui, sans-serif;
 
   /* Espacements (base 4 px) */
   --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
   --space-5: 20px;  --space-6: 24px;  --space-7: 28px;  --space-8: 32px;
-  --space-12: 48px; --space-16: 64px; --space-18: 72px;
+  --space-12: 48px; --space-16: 64px;
 
-  /* Rayons */
-  --radius-sm: 8px;  --radius-md: 14px;  --radius-lg: 18px;
-  --radius-xl: 28px; --radius-full: 9999px;
+  /* Rayons : tuile 18, contenu d'une tuile 10 */
+  --radius-sm: 4px;  --radius-md: 10px;  --radius-lg: 12px;
+  --radius-xl: 18px; --radius-full: 9999px;
 
   /* Mouvement */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --duration-fast: 200ms;
   --duration-base: 450ms;
-  --duration-slow: 800ms;
+  --duration-slow: 600ms;
 }
