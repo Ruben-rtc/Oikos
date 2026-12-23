@@ -1,11 +1,18 @@
 /**
  * Fichier     : frontend/src/services/objectifService.js
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
- * Description : Appels API des objectifs et de la projection.
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
+ * Description : Appels API des objectifs d'achat.
  */
 
-// import { get, post, put, del } from './api';
+import { get, post, put, del } from "./api";
 
-// TODO : getAll, getById, create, update, remove -> /objectifs
-// TODO : getProjection(id) -> GET /objectifs/:id/projection
+// → { goals, total_monthly_savings, savings_capacity, warning }
+export const getAll = () => get("/objectifs");
+export const getById = (id) => get(`/objectifs/${id}`);
+export const create = (objectif) => post("/objectifs", objectif);
+export const update = (id, objectif) => put(`/objectifs/${id}`, objectif);
+export const remove = (id) => del(`/objectifs/${id}`);
+
+// Année d'achat selon 3 scénarios → { start_year, equity_target, scenarios: { prudent, realiste, favorable } }
+export const getProjection = (id) => get(`/objectifs/${id}/projection`);

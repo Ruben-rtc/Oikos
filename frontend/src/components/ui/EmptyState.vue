@@ -1,18 +1,37 @@
 <!--
   Fichier     : frontend/src/components/ui/EmptyState.vue
-  Auteur      : Ruben ten Cate
-  Date        : 11.11.2026
+  Auteur      : Ruben ten Cate, avec l'IA (Claude)
+  Date        : 23.12.2026
   Description : État vide : phrase d'explication + action (docs/design.md 6.8).
 -->
 
 <script setup>
-// TODO : props message, actionLabel ; emit action
+import BaseButton from "./BaseButton.vue";
+
+defineProps({
+  message: { type: String, required: true },
+  actionLabel: { type: String, default: "" },
+});
+const emit = defineEmits(["action"]);
 </script>
 
 <template>
-  <!-- TODO : message + BaseButton -->
+  <div class="vide">
+    <p>{{ message }}</p>
+    <BaseButton v-if="actionLabel" variant="secondaire" @click="emit('action')">{{ actionLabel }}</BaseButton>
+  </div>
 </template>
 
 <style scoped>
-/* Utiliser les tokens de assets/styles/tokens.css (var(--...)) */
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) 0 0;
+  color: var(--mute);
+}
+p {
+  max-width: 34em;
+}
 </style>

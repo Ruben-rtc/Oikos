@@ -1,7 +1,7 @@
 /**
  * Fichier     : frontend/src/assets/styles/tokens.css
  * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Date        : 23.12.2026
  * Description : Tokens de design Oikos, thèmes clair (papier) et sombre (graphite). Source : docs/design.md, section 10.
  */
 
@@ -14,11 +14,11 @@
   --track: rgb(255 255 255 / .08);  --bar: rgb(255 255 255 / .12);  --grid: rgb(255 255 255 / .07);
   --orange: #FF5A1F;  --orange-ink: #FF5A1F;
   --amber: #FFB020;   --amber-ink: #FFB020;
-  --lime: #C6F432;    --lime-ink: #C6F432;
+  --blue: #7CC4E8;    --blue-ink: #7CC4E8;
   --red: #FF5C7A;     --red-ink: #FF5C7A;
   --on-accent: #121212;  --on-red: #121212;
   --grad-a: #FF5A1F;  --grad-b: #FFB020;
-  --ring-a: #C6F432;  --ring-b: #8FE04A;
+  --ring-a: #7CC4E8;  --ring-b: #4FA8D1;
   --line-2: #8A8A8A;
   --seg-bg: rgb(0 0 0 / .35);  --knob: #F2F2F2;  --knob-text: #121212;
   --nav-bg: rgb(27 27 27 / .92);
@@ -34,11 +34,11 @@
   --track: rgb(26 25 24 / .08);  --bar: rgb(26 25 24 / .1);  --grid: rgb(26 25 24 / .08);
   --orange: #FF5A1F;  --orange-ink: #C2410C;
   --amber: #FFB020;   --amber-ink: #A15C00;
-  --lime: #C6F432;    --lime-ink: #3F7A0E;
+  --blue: #7CC4E8;    --blue-ink: #0F5F86;
   --red: #C8243F;     --red-ink: #C8243F;
   --on-accent: #1A1918;  --on-red: #FFFFFF;
   --grad-a: #D9480F;  --grad-b: #C77700;
-  --ring-a: #3F7A0E;  --ring-b: #8CC21A;
+  --ring-a: #0F5F86;  --ring-b: #4FA8D1;
   --line-2: #8C877F;
   --seg-bg: rgb(26 25 24 / .06);  --knob: #1A1918;  --knob-text: #FBFAF7;
   --nav-bg: rgb(251 250 247 / .9);
@@ -50,7 +50,8 @@
 :root {
   /* Typographie */
   --font-display: "Unbounded", system-ui, sans-serif;
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-title: "Inter Tight", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-num: "Inter", system-ui, sans-serif;
 

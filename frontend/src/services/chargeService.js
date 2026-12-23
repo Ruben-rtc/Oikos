@@ -1,12 +1,20 @@
 /**
  * Fichier     : frontend/src/services/chargeService.js
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
  * Description : Appels API des charges et des calculs mensuel / échéances.
  */
 
-// import { get, post, put, del } from './api';
+import { get, post, put, del } from "./api";
 
-// TODO : getAll, getById, create, update, remove -> /charges
-// TODO : getMensuel   -> GET /charges/mensuel
-// TODO : getEcheances(jours) -> GET /charges/echeances?jours=
+export const getAll = () => get("/charges");
+export const getById = (id) => get(`/charges/${id}`);
+export const create = (charge) => post("/charges", charge);
+export const update = (id, charge) => put(`/charges/${id}`, charge);
+export const remove = (id) => del(`/charges/${id}`);
+
+// Coût mensuel de chaque charge → { charges, total, total_need, total_want }
+export const getMensuel = () => get("/charges/mensuel");
+
+// Factures des prochains jours → { from, to, charges, total }
+export const getEcheances = (jours = 30) => get(`/charges/echeances?jours=${jours}`);

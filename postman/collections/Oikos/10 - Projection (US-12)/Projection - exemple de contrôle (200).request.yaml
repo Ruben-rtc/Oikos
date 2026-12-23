@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  Fonds propres atteints dans 6, 5 et 4 ans (2032, 2031 et 2030 en partant de 2026), règle du tiers remplie, âge et série année par année (US-12).
+url: http://localhost:3000/objectifs/{{objectifProjectionId}}/projection
+method: GET
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const r = pm.response.json();
+      const an = new Date().getFullYear();
+
+      pm.test("20 % du prix = 144000", function () {
+          pm.expect(r.equity_target).to.eql(144000);
+      });
+
+      pm.test("Prudent + 6 ans, réaliste + 5 ans, favorable + 4 ans", function () {
+          pm.expect(r.scenarios.prudent.equity_year).to.eql(an + 6);
+          pm.expect(r.scenarios.realiste.equity_year).to.eql(an + 5);
+          pm.expect(r.scenarios.favorable.equity_year).to.eql(an + 4);
+      });
+
+      pm.test("Règle du tiers remplie : achat la même année", function () {
+          pm.expect(r.scenarios.realiste.third_rule_ok).to.eql(true);
+          pm.expect(r.scenarios.realiste.purchase_year).to.eql(an + 5);
+      });
+
+      pm.test("Âge l'année de l'achat", function () {
+          pm.expect(r.scenarios.realiste.age).to.eql(an + 5 - 1999);
+          pm.expect(r.scenarios.realiste.at_retirement_age).to.eql(false);
+      });
+
+      pm.test("Série : épargne = versements + intérêts", function () {
+          const ligne = r.scenarios.realiste.series[1];
+          pm.expect(ligne).to.eql({ year: an + 1, savings: 103160, contributions: 100400, interest: 2760 });
+          pm.expect(r.scenarios.realiste.series).to.have.lengthOf(31);
+      });
+    language: text/javascript
+order: 3000

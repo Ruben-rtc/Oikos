@@ -1,7 +1,7 @@
 /**
  * Fichier     : backend/src/app.js
  * Auteur      : Ruben ten Cate
- * Date        : 16.12.2026
+ * Date        : 23.12.2026
  * Description : Configuration de l'application Express : middlewares, routes et gestion des erreurs.
  */
 
@@ -20,9 +20,19 @@
 
 // Import de express depuis package.json
 const express = require("express");
+const cors = require("cors");
 
 // Créer l'application
 const app = express();
+
+// CORS : par défaut, un navigateur refuse qu'un site appelle une API d'une autre adresse.
+// On autorise seulement le frontend Oikos : en local (Vite) et publié sur GitHub Pages.
+const ORIGINES_AUTORISEES = [
+  "http://localhost:5173",
+  "http://localhost:4173",
+  "https://ruben-rtc.github.io",
+];
+app.use(cors({ origin: ORIGINES_AUTORISEES }));
 
 // Lire le JSON
 app.use(express.json());

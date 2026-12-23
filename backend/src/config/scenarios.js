@@ -1,9 +1,29 @@
 /**
  * Fichier     : backend/src/config/scenarios.js
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
- * Description : Taux de rendement des 3 scénarios de projection (pessimiste, réaliste, optimiste).
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
+ * Description : Constantes de la projection (US-12) : 3 scénarios de rendement et règles des banques suisses.
  */
 
 // Les scénarios ne sont pas une entité : ce sont des constantes fixées dans le code.
-// TODO : définir les 3 taux de rendement annuels et les exporter
+// Rendement annuel de l'épargne, capitalisé une fois par an.
+const SCENARIOS = {
+  prudent: 0.01,
+  realiste: 0.03,
+  favorable: 0.05,
+};
+
+// Règles de financement usuelles en Suisse (sources : UBS et PostFinance, « capacité financière »)
+const REGLES = {
+  partFondsPropres: 0.2, // fonds propres : au moins 20 % du prix
+  partRevenuMax: 1 / 3, // charges théoriques : au plus un tiers du revenu brut
+  tauxTheorique: 0.05, // intérêt théorique de l'hypothèque (plus haut que le taux du marché)
+  tauxEntretien: 0.01, // entretien et frais : 1 % du prix par an
+  partPremierRang: 2 / 3, // la dette au-dessus de 2/3 du prix doit être remboursée…
+  dureeAmortissement: 15, // … en 15 ans
+};
+
+const DUREE_MAX = 30; // on projette sur 30 ans au maximum
+const AGE_RETRAITE = 65; // les banques revérifient le financement à la retraite
+
+module.exports = { SCENARIOS, REGLES, DUREE_MAX, AGE_RETRAITE };

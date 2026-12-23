@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  L'exemple de l'issue US-12 : prix 720000, 92000 épargnés, 700 par mois (US-12).
+url: http://localhost:3000/objectifs
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+        "label": "Appartement",
+        "price": 720000,
+        "current_savings": 92000,
+        "monthly_savings": 700,
+        "is_main": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.collectionVariables.set("objectifProjectionId", pm.response.json().id);
+    language: text/javascript
+order: 2000

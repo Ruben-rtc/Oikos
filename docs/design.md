@@ -3,6 +3,7 @@
 Charte graphique d'Oikos : couleurs, typographie, espacements, formes et composants. Elle s'applique au frontend (bonus), aux documents du projet et aux supports de présentation.
 
 - **Maquette de référence :** [maquettes/maquette-proposition.html](maquettes/maquette-proposition.html). Elle montre les deux thèmes, avec un bouton Clair / Sombre.
+- **Écarts avec la maquette :** depuis le 23.12.2026, le citron est devenu bleu et les titres sont en Inter Tight. En cas de différence, ce document fait foi.
 - **Ancienne direction :** [maquettes/maquette-charte.html](maquettes/maquette-charte.html), fond blanc et orange `#EA5202`, gardée pour archive.
 - **Tokens :** [`frontend/src/assets/styles/tokens.css`](../frontend/src/assets/styles/tokens.css) reprend les valeurs de la section 10.
 
@@ -55,7 +56,7 @@ Contrastes mesurés sur `--card`.
 
 Chaque couleur vive existe en deux variantes :
 
-- **aplat** (`--orange`, `--amber`, `--lime`, `--red`) : fonds de boutons, barres, badges, avec du texte `--on-accent` dessus ;
+- **aplat** (`--orange`, `--amber`, `--blue`, `--red`) : fonds de boutons, barres, badges, avec du texte `--on-accent` dessus ;
 - **encre** (`--*-ink`) : texte et traits posés directement sur une carte.
 
 En sombre, l'aplat et l'encre sont identiques. En clair, l'encre est plus foncée pour rester lisible sur le papier.
@@ -64,18 +65,18 @@ En sombre, l'aplat et l'encre sont identiques. En clair, l'encre est plus foncé
 |---|---|---|---|---|
 | Orange | `#FF5A1F` | `#C2410C` (5.0:1) | `#FF5A1F` (5.5:1) | `--on-accent` (5.6 / 6.0:1) |
 | Ambre | `#FFB020` | `#A15C00` (5.0:1) | `#FFB020` (9.4:1) | `--on-accent` (9.6 / 10.2:1) |
-| Citron | `#C6F432` | `#3F7A0E` (5.0:1) | `#C6F432` (13.4:1) | `--on-accent` (13.7 / 14.6:1) |
+| Bleu | `#7CC4E8` | `#0F5F86` (6.7:1) | `#7CC4E8` (9.0:1) | `--on-accent` (9.1 / 9.7:1) |
 | Rouge | clair `#C8243F`, sombre `#FF5C7A` | `#C8243F` (5.3:1) | `#FF5C7A` (5.8:1) | `--on-red` : blanc en clair (5.6:1), `#121212` en sombre (6.3:1) |
 
-`--on-accent` vaut `#1A1918` en clair et `#121212` en sombre. **Jamais de texte blanc sur l'orange, l'ambre ou le citron** : le blanc sur `#FF5A1F` ne fait que 3.1:1.
+`--on-accent` vaut `#1A1918` en clair et `#121212` en sombre. **Jamais de texte blanc sur l'orange, l'ambre ou le bleu** : le blanc sur `#FF5A1F` ne fait que 3.1:1.
 
 ### 2.3 Une couleur, un sens
 
 | Couleur | Sens |
 |---|---|
 | **Orange** | La maison et les actions : bouton principal, objectif immobilier, seuil des 20 %. Aussi les **besoins** dans la règle 50/30/20. |
-| **Ambre** | Les **envies** et l'attention (facture dans 7 jours ou moins). |
-| **Citron** | L'**épargne** et l'objectif : fonds propres, scénario réaliste, moyenne lissée. |
+| **Ambre** | Les **envies** et l'attention (factures à venir, mois de pic, règle non remplie). |
+| **Bleu** | L'**épargne** : fonds propres, projection. Complémentaire de l'orange, il a remplacé un citron qui jurait avec lui. |
 | **Rouge** | Les **alertes uniquement** : facture en retard, erreur, suppression. |
 
 - **Une dépense n'est pas une alerte :** elle s'affiche en `--text` avec un signe −, jamais en rouge.
@@ -105,7 +106,7 @@ Il n'est jamais utilisé sur du texte courant ni sur un fond.
 | `--line-2` | `#8C877F` (3.4:1) | `#8A8A8A` (5.0:1) | Scénarios secondaires, bordure des champs |
 | `--bar` | `#1A1918` à 10 % | `#FFFFFF` à 12 % | Barres neutres |
 | `--grid` | `#1A1918` à 8 % | `#FFFFFF` à 7 % | Quadrillage |
-| `--ring-a` → `--ring-b` | `#3F7A0E` → `#8CC21A` | `#C6F432` → `#8FE04A` | Anneau des fonds propres |
+| `--ring-a` → `--ring-b` | `#0F5F86` → `#4FA8D1` | `#7CC4E8` → `#4FA8D1` | Anneau des fonds propres |
 
 ### 2.6 Texture
 
@@ -125,9 +126,9 @@ Quatre familles, chacune avec un rôle unique, toutes sur Google Fonts sous lice
 | Famille | Rôle | Graisses |
 |---|---|---|
 | **[Unbounded](https://fonts.google.com/specimen/Unbounded)** | Très grands chiffres : année, pourcentage, total du mois, logo | 800, 900 |
-| **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** | Interface : titres, texte, boutons, libellés | 400, 500, 600, 700 |
+| **[Inter Tight](https://fonts.google.com/specimen/Inter+Tight)** | Titres de page et de tuile | 500, 600, 700 |
 | **[Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif)** *italique* | Un ou deux mots d'émotion par titre (« *approche.* », « *une maison.* ») | 400 |
-| **[Inter](https://fonts.google.com/specimen/Inter)** | **Montants et chiffres** dans le texte, tableaux, axes de graphique | 400, 500, 600, 700 |
+| **[Inter](https://fonts.google.com/specimen/Inter)** | Texte, boutons, libellés, **montants**, tableaux, axes de graphique | 400, 500, 600, 700 |
 
 > Les montants courants utilisent **Inter avec chiffres tabulaires** (`font-variant-numeric: tabular-nums`). Une police à chasse fixe (*monospace*) a été écartée : elle est trop peu lisible pour des montants avec apostrophes.
 
@@ -136,14 +137,14 @@ Quatre familles, chacune avec un rôle unique, toutes sur Google Fonts sous lice
 | Style | Famille | Taille / interlignage | Graisse | Approche | Usage |
 |---|---|---|---|---|---|
 | `year` | Unbounded | 120 → 248 px / 0.82 | 900 | −0.07em | L'année d'achat (dégradé) |
-| `display` | Bricolage | 40 → 76 px / 1.0 | 700, largeur 85 % | −0.045em | Titre d'accueil |
+| `display` | Inter Tight | 38 → 72 px / 1.04 | 600 | −0.045em | Titre d'accueil |
 | `amount-xl` | Unbounded | 44 → 64 px / 1.0 | 800 | −0.055em | Total du mois, pourcentage de l'anneau |
-| `h2` | Bricolage | 26 px / 1.2 | 500 | −0.02em | Question principale d'une tuile |
-| `h3` | Bricolage | 24 px / 1.2 | 600 | −0.02em | Titre de tuile |
-| `body` | Bricolage | 16 px / 1.5 | 400 | 0 | Texte courant (**jamais moins pour un paragraphe**) |
-| `small` | Bricolage | 14–15 px / 1.4 | 400–500 | 0 | Textes secondaires, navigation |
-| `label` | Bricolage | 13 px / 1.0 | 600, MAJUSCULES | +0.08em | Étiquette de tuile (« FONDS PROPRES ») |
-| `tag` | Bricolage | 11 px / 1.0 | 700, MAJUSCULES | +0.04em | Badges (« EN RETARD ») |
+| `h2` | Inter Tight | 26 px / 1.2 | 500 | −0.02em | Question principale d'une tuile |
+| `h3` | Inter Tight | 24 px / 1.2 | 600 | −0.02em | Titre de tuile |
+| `body` | Inter | 16 px / 1.5 | 400 | 0 | Texte courant (**jamais moins pour un paragraphe**) |
+| `small` | Inter | 14–15 px / 1.4 | 400–500 | 0 | Textes secondaires, navigation |
+| `label` | Inter | 13 px / 1.0 | 600, MAJUSCULES | +0.08em | Étiquette de tuile (« FONDS PROPRES ») |
+| `tag` | Inter | 11 px / 1.0 | 700, MAJUSCULES | +0.04em | Badges (« EN RETARD ») |
 | `num` | Inter | 15–20 px | 500–600 | −0.01em | Montants, valeurs |
 | `axis` | Inter | 11 px | 400 | 0 | Axes de graphique |
 
@@ -160,7 +161,7 @@ Les tailles « A → B » sont fluides (`clamp()`) entre mobile et desktop.
 
 - **Police :** Inter avec chiffres tabulaires (`.num`). Unbounded uniquement pour les montants géants.
 - **Toujours signés :**
-  - **+1’250.00 CHF** pour un revenu ou un gain, en `--lime-ink` ;
+  - **+1’250.00 CHF** pour un revenu ou un gain, en `--blue-ink` ;
   - **−1’250.00 CHF** pour une dépense, en `--text`.
 
   Le signe porte le sens, pas la couleur seule : c'est ce qui rend les montants lisibles par les personnes daltoniennes.
@@ -263,12 +264,14 @@ Avec `prefers-reduced-motion: reduce`, toutes les animations sont désactivées 
 | Principal | `--orange` | `--on-accent` | — | luminosité +8 % |
 | Secondaire | `--soft` | `--text` | 1 px `--stroke` | bordure `--line-2` |
 | Discret | transparent | `--orange-ink` | — | fond `--soft` |
+| Discret danger | transparent | `--red-ink` | — | fond `--soft` |
 | Danger | `--red` | `--on-red` | — | luminosité −8 % |
 
-- **Dimensions :** hauteur 48 px (44 px dans la navigation), espacement horizontal 20–24 px, `--radius-full`. Texte Bricolage 15–16 px, graisse 700.
+- **Dimensions :** hauteur 48 px (44 px dans la navigation), espacement horizontal 20–24 px, `--radius-full`. Texte Inter 15–16 px, graisse 700.
 - **Zone cliquable :** 44 × 44 px minimum.
 - **Un seul bouton principal par écran.**
-- **Danger :** uniquement dans une confirmation de suppression.
+- **Discret danger :** le lien « Supprimer », qui ouvre la confirmation.
+- **Danger :** uniquement dans cette confirmation.
 
 ### 6.2 Focus et sélecteurs
 
@@ -300,9 +303,10 @@ Avec `prefers-reduced-motion: reduce`, toutes les animations sont désactivées 
 - **Forme :** fond `--tile-bg`, bordure 1 px `--stroke`, `--radius-xl`. Espacement interne 28 px (20 px sur mobile).
 - **Étiquette :** en haut de chaque tuile, une étiquette `label` précédée d'un carré de 8 px de la couleur du sujet :
   - orange pour la maison ;
-  - citron pour l'épargne ;
-  - ambre pour 50/30/20 ;
-  - rouge pour les échéances.
+  - bleu pour l'épargne ;
+  - ambre pour les factures à venir ;
+  - neutre (`--text`) quand la tuile ne parle d'aucun de ces sujets, ou de tous (charges, 50/30/20) ;
+  - rouge seulement pour une erreur.
 - **Tuile héros :**
   - l'année en `year` avec le dégradé ;
   - la phrase d'explication en `--mute` avec les valeurs clés en gras `--text` ;
@@ -320,7 +324,7 @@ Avec `prefers-reduced-motion: reduce`, toutes les animations sont désactivées 
 - **Carré de catégorie :** 8 px, rayon 2 px, de la couleur du type :
   - besoin = orange ;
   - envie = ambre ;
-  - épargne = citron.
+  - épargne = bleu.
 
 ### 6.6 Barre de progression et anneau
 
@@ -330,7 +334,7 @@ Avec `prefers-reduced-motion: reduce`, toutes les animations sont désactivées 
   - la valeur est **toujours** écrite en texte au-dessus (« 59 % idéal 50 »).
 - **Anneau des fonds propres :**
   - trait de 16 px, piste `--track`, arc en dégradé `--ring-a` → `--ring-b`, extrémités arrondies ;
-  - au centre, le pourcentage en `amount-xl`, le signe % en `--lime-ink` ;
+  - au centre, le pourcentage en `amount-xl`, le signe % en `--blue-ink` ;
   - sous l'anneau : épargné / objectif en Inter.
 
 ### 6.7 Factures à venir
@@ -372,8 +376,8 @@ Chaque facture est une ligne sur fond `--soft` en `--radius-lg` :
 
 - **Barres :** 12 barres verticales, une par mois, pour les sorties réelles.
   - Les mois « normaux » sont en `--bar`.
-  - Les **pics** (plus de 10 % au-dessus de la moyenne) sont en dégradé orange vertical.
-- **Moyenne lissée :** une ligne pointillée de 2 px en `--lime-ink` la marque, avec l'étiquette « moyenne lissée » en pastille citron.
+  - Les **pics** (plus de 10 % au-dessus de la moyenne) sont en dégradé ambre vertical (attention).
+- **Moyenne lissée :** une ligne pointillée de 2 px en `--text` la marque, avec l'étiquette « moyenne lissée » en pastille `--knob`.
 - **Message :** les factures tombent en pics, Oikos les lisse.
 
 ### 7.2 Règle 50/30/20
@@ -381,21 +385,21 @@ Chaque facture est une ligne sur fond `--soft` en `--radius-lg` :
 - **Trois barres de progression** (6.6) :
   - besoins en orange ;
   - envies en ambre ;
-  - épargne en citron.
+  - épargne en bleu.
 - **Repère :** chaque barre porte son repère « idéal » (50, 30, 20).
 - **Valeurs :** pourcentage réel en gras et idéal en `--mute`, écrits au-dessus.
 
 ### 7.3 Projection en 3 scénarios
 
 - **Réaliste**, le scénario mis en avant :
-  - ligne pleine de 3.5 px en `--lime-ink` ;
-  - zone dessous en dégradé `--lime`, de 35 % à 0 %.
+  - ligne pleine de 3.5 px en `--blue-ink` ;
+  - zone dessous en dégradé `--blue`, de 35 % à 0 %.
 - **Prudent et favorable :** lignes de 1.5 px en `--line-2`, pointillées 4/5.
 - **Sélecteur :** le scénario choisi dans la tuile héros passe en couleur, les autres en gris.
 - **Seuil des 20 % :** ligne pointillée 6/6 de 1.5 px en `--orange-ink`, libellée « 20 % du prix · 144k ».
 - **Année d'atteinte :**
-  - point de 7 px en `--lime` cerclé de `--lime-ink` ;
-  - au-dessus, une pastille citron avec l'année en `--on-accent`.
+  - point de 7 px en `--blue` cerclé de `--blue-ink` ;
+  - au-dessus, une pastille bleu avec l'année en `--on-accent`.
 - **Étiquetage direct** en bout de ligne (« Prudent », « Réaliste » en gras, « Favorable »), sans légende séparée.
 
 ### 7.4 Règles communes
@@ -404,7 +408,7 @@ Chaque facture est une ligne sur fond `--soft` en `--radius-lg` :
 - **Axes :** Inter 11 px en `--dim`. Montants abrégés (« 120k »), une année sur deux.
 - **Interdits :** pas de 3D, pas d'ombre, pas de lueur.
 - **Titre :** chaque graphique a un titre qui dit **la conclusion**, pas seulement le sujet. Il a aussi une alternative en texte (`aria-label` ou tableau) pour les lecteurs d'écran.
-- **Couleurs des données en JavaScript :** les tracés lisent les tokens (`getComputedStyle(...).getPropertyValue('--lime-ink')`) et sont redessinés au changement de thème.
+- **Couleurs des données en JavaScript :** les tracés lisent les tokens (`getComputedStyle(...).getPropertyValue('--blue-ink')`) et sont redessinés au changement de thème.
 
 ---
 
@@ -427,10 +431,10 @@ Chaque facture est une ligne sur fond `--soft` en `--radius-lg` :
 | Texte principal sur carte | 16.8:1 | 15.4:1 |
 | Texte secondaire `--mute` sur carte | 6.5:1 | 6.8:1 |
 | Texte tertiaire `--dim` sur carte | 5.5:1 | 5.0:1 |
-| Encre orange / ambre / citron sur carte | 5.0 / 5.0 / 5.0:1 | 5.5 / 9.4 / 13.4:1 |
+| Encre orange / ambre / bleu sur carte | 5.0 / 5.0 / 6.7:1 | 5.5 / 9.4 / 9.0:1 |
 | Rouge (texte) sur carte | 5.3:1 | 5.8:1 |
 | Texte sur bouton orange | 5.6:1 | 6.0:1 |
-| Texte sur badge ambre / citron | 9.6 / 13.7:1 | 10.2 / 14.6:1 |
+| Texte sur badge ambre / bleu | 9.6 / 9.1:1 | 10.2 / 9.7:1 |
 | Texte sur badge rouge | 5.6:1 | 6.3:1 |
 | Dégradé de l'année (grand texte) | ≥ 3.0:1 | ≥ 5.5:1 |
 | Trait secondaire `--line-2` (élément d'interface) | 3.4:1 | 5.0:1 |
@@ -463,11 +467,11 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `clair` (par d�
   --track: rgb(255 255 255 / .08);  --bar: rgb(255 255 255 / .12);  --grid: rgb(255 255 255 / .07);
   --orange: #FF5A1F;  --orange-ink: #FF5A1F;
   --amber: #FFB020;   --amber-ink: #FFB020;
-  --lime: #C6F432;    --lime-ink: #C6F432;
+  --blue: #7CC4E8;    --blue-ink: #7CC4E8;
   --red: #FF5C7A;     --red-ink: #FF5C7A;
   --on-accent: #121212;  --on-red: #121212;
   --grad-a: #FF5A1F;  --grad-b: #FFB020;
-  --ring-a: #C6F432;  --ring-b: #8FE04A;
+  --ring-a: #7CC4E8;  --ring-b: #4FA8D1;
   --line-2: #8A8A8A;
   --seg-bg: rgb(0 0 0 / .35);  --knob: #F2F2F2;  --knob-text: #121212;
   --nav-bg: rgb(27 27 27 / .92);
@@ -483,11 +487,11 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `clair` (par d�
   --track: rgb(26 25 24 / .08);  --bar: rgb(26 25 24 / .1);  --grid: rgb(26 25 24 / .08);
   --orange: #FF5A1F;  --orange-ink: #C2410C;
   --amber: #FFB020;   --amber-ink: #A15C00;
-  --lime: #C6F432;    --lime-ink: #3F7A0E;
+  --blue: #7CC4E8;    --blue-ink: #0F5F86;
   --red: #C8243F;     --red-ink: #C8243F;
   --on-accent: #1A1918;  --on-red: #FFFFFF;
   --grad-a: #D9480F;  --grad-b: #C77700;
-  --ring-a: #3F7A0E;  --ring-b: #8CC21A;
+  --ring-a: #0F5F86;  --ring-b: #4FA8D1;
   --line-2: #8C877F;
   --seg-bg: rgb(26 25 24 / .06);  --knob: #1A1918;  --knob-text: #FBFAF7;
   --nav-bg: rgb(251 250 247 / .9);
@@ -499,7 +503,8 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `clair` (par d�
 :root {
   /* Typographie */
   --font-display: "Unbounded", system-ui, sans-serif;
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-title: "Inter Tight", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-num: "Inter", system-ui, sans-serif;
 
@@ -523,5 +528,5 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `clair` (par d�
 Polices à charger (dans `frontend/index.html`) :
 
 ```
-https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=Unbounded:wght@400..900&display=swap
+https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500..700&family=Inter:opsz,wght@14..32,400..700&family=Unbounded:wght@400..900&display=swap
 ```

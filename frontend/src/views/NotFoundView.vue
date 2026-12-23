@@ -1,18 +1,15 @@
 <!--
   Fichier     : frontend/src/views/NotFoundView.vue
-  Auteur      : Ruben ten Cate
-  Date        : 11.11.2026
-  Description : Page 404.
+  Auteur      : Ruben ten Cate, avec l'IA (Claude)
+  Date        : 23.12.2026
+  Description : Page introuvable (404).
 -->
 
-<script setup>
-
-</script>
-
 <template>
-  <!-- TODO : message + lien vers le tableau de bord -->
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Cette page n’a pas <span class="serif">de toit.</span></h1>
+      <p>L’adresse n’existe pas ou plus. <RouterLink to="/">Retour à l’aperçu</RouterLink></p>
+    </div>
+  </div>
 </template>
-
-<style scoped>
-/* Utiliser les tokens de assets/styles/tokens.css (var(--...)) */
-</style>

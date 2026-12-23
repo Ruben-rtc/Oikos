@@ -1,10 +1,12 @@
 /**
  * Fichier     : frontend/src/services/userService.js
- * Auteur      : Ruben ten Cate
- * Date        : 11.11.2026
+ * Auteur      : Ruben ten Cate, avec l'IA (Claude)
+ * Date        : 23.12.2026
  * Description : Appels API du compte connecté.
  */
 
-// import { get, post, put, del } from './api';
+import { get, put, del } from "./api";
 
-// TODO : getMe, updateMe, deleteMe -> /users/me
+export const getMe = () => get("/users/me");
+export const updateMe = (profil) => put("/users/me", profil);
+export const deleteMe = () => del("/users/me");

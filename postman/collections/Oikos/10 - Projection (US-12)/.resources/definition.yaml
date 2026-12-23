@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  Projection d'un achat en 3 scénarios (1 %, 3 %, 5 % par an) : 20 % de fonds propres et charges théoriques d'au plus un tiers du revenu brut.
+  Les années attendues sont calculées depuis l'année en cours : les tests restent valables dans le temps.
+order: 10000
