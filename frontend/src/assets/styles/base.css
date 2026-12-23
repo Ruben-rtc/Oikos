@@ -76,6 +76,7 @@ select {
 }
 
 .display .serif {
+  color: var(--marque-ink);
   font-size: 1.08em;
   padding-right: 0.08em;
 }
@@ -87,6 +88,7 @@ select {
 }
 
 .page-title .serif {
+  color: var(--marque-ink);
   font-size: 1.08em;
 }
 

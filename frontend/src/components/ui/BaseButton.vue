@@ -41,8 +41,8 @@ defineProps({
   cursor: not-allowed;
 }
 .principal {
-  background: var(--action);
-  color: var(--on-action);
+  background: var(--marque);
+  color: var(--on-marque);
 }
 .principal:hover:not(:disabled) {
   opacity: 0.88;

@@ -17,6 +17,7 @@
 | 23.12.2026 | ≈ 5 min | US-13 · Erreurs claires : route inconnue, JSON mal formé, vérification du corps des requêtes, erreur 500 sans détail | US-13 (#19) | **Écrit par l'IA à ma demande**, avec 7 tests unitaires et 8 requêtes Postman. 525 requêtes invalides envoyées à l'API : plus aucune erreur 500 |
 | 23.12.2026 | ≈ 2 min | Suppression des commentaires TODO terminés | T-09 | Les fichiers ne gardent que des commentaires utiles |
 | 23.12.2026 | ≈ 10 min | README refait, journal complété, contrôle de la checklist de rendu | T-10 (#23), T-06 (#6) | Collection : 169 requêtes, 293 assertions, 0 échec ; 51 tests unitaires |
+| 23.12.2026 | ≈ 10 min | Documentation Swagger générée depuis les commentaires `@openapi` des routes (`/docs`), corrections d'en-tête et commentaires | Hors périmètre | **Généré par l'IA à ma demande.** 24 routes documentées sur `http://localhost:3000/docs`, vérifié avec les tests unitaires et Postman |
 
 ## Décisions pour l'US-12
 

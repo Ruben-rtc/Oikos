@@ -8,6 +8,8 @@
 // Import de express depuis package.json
 const express = require("express");
 const cors = require("cors");
+const swaggerUi = require("swagger-ui-express");
+const documentation = require("./config/swagger");
 const { routeInconnue, errorHandler } = require("./middlewares/errorHandler");
 const { verifierCorps } = require("./utils/validation");
 
@@ -29,6 +31,9 @@ app.use(express.json());
 
 // Vérifier le corps des requêtes (objet JSON, valeurs simples)
 app.use(verifierCorps);
+
+// HORS PÉRIMÈTRE, généré par l'IA (Claude) : page de documentation, créée depuis les commentaires des routes
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(documentation, { customSiteTitle: "API Oikos" }));
 
 // Brancher les routes d'authentification
 const authRoutes = require("./routes/authRoutes");

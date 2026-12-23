@@ -3,7 +3,7 @@
   Auteur      : Ruben ten Cate, avec l'IA (Claude)
   Date        : 23.12.2026
   Note        : Hors périmètre du module, généré par l'IA (Claude)
-  Description : Logo « oikos » suivi d'un point (docs/design.md 3.3).
+  Description : Logo « oikos » suivi d'un point orange (docs/design.md 3.3).
 -->
 
 <template>
@@ -22,6 +22,6 @@ b {
   height: 7px;
   margin-left: 3px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--marque);
 }
 </style>

@@ -57,5 +57,6 @@ Ces parties ne sont pas demandées par le module (backend). Elles sont **génér
 | Placements de l'épargne : compte, obligations, actions | `PLACEMENTS` dans `config/scenarios.js`, `investments` dans `services/projection.js`, 3 tests unitaires et 1 requête Postman |
 | CORS, pour que l'interface puisse appeler l'API | `backend/src/app.js` |
 | Publication sur GitHub Pages | `.github/workflows/pages.yml` |
+| Documentation interactive de l'API (Swagger / OpenAPI) | `backend/src/config/swagger.js`, `/docs` dans `backend/src/app.js` et commentaires `@openapi` dans `backend/src/routes/` |
 | Diagrammes d'architecture C4 | `docs/architecture/` |
 | Lanceur Windows | `demarrer-oikos.bat` |

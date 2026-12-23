@@ -14,7 +14,7 @@ Charte graphique d'Oikos : couleurs, typographie, espacements, formes et composa
 ## 1. Principes
 
 1. **Des tuiles compactes.** Une tuile, une réponse. Peu de marge, peu de texte.
-2. **La couleur montre où va l'argent.** Bleu, jaune, vert : besoins, envies, épargne. Tout le reste est neutre (section 2.3).
+2. **La couleur montre où va l'argent.** Bleu, jaune, vert : besoins, envies, épargne. L'orange est la marque Oikos, jamais une donnée. Tout le reste est neutre (section 2.3).
 3. **Les chiffres d'abord.** Le chiffre est grand et neutre, son libellé petit et gris.
 4. **À plat.** Pas de dégradé, de texture, d'ombre ni de lueur.
 5. **Deux thèmes, mêmes règles.** Sombre par défaut, clair au choix. Toutes les couleurs passent WCAG AA dans les deux.
@@ -56,6 +56,8 @@ Contrastes mesurés sur `--card`.
 | Jaune | `--envie` | `#FFC72E` | `#F2AE00` | Aplat : barre, point |
 | Vert | `--epargne` | `#34C77B` | `#12874F` | Aplat : barre, anneau |
 | Vert (traits, texte) | `--epargne-ink` | `#34C77B` (7.9:1) | `#0A6B3C` (6.6:1) | Courbe, signe %, objectif par mois |
+| Orange | `--marque` | `#FF5A1F` | `#FF5A1F` | Point du logo, bouton principal |
+| Orange (texte) | `--marque-ink` | `#FF6B35` | `#C2410C` | Mot en italique des titres |
 | Rouge | `--alerte` | `#FF5A5F` | `#C7263A` | Badge « En retard », bouton de suppression |
 | Rouge (texte) | `--alerte-ink` | `#FF6B70` (6.3:1) | `#C7263A` (5.6:1) | Message d'erreur |
 
@@ -73,14 +75,15 @@ Chaque franc du revenu a une destination, et chaque destination a sa couleur, pa
 | **Jaune** | Envies | Répartition du revenu, barres des mois, point de catégorie |
 | **Vert** | Épargne | Répartition du revenu, anneau et barre des fonds propres, objectif par mois, courbe |
 | **Rouge** | Problème | Facture en retard, erreur, confirmation de suppression |
-| **Neutre** | Tout le reste | Titres, boutons, liens, navigation, repères, badges d'information |
+| **Orange** | La marque Oikos | Point du logo, mot en italique des titres, bouton principal. Jamais dans une donnée |
+| **Neutre** | Tout le reste | Autres textes et boutons, liens, navigation, repères, badges d'information |
 
 - **Une dépense n'est pas un problème :** son montant est en `--text` avec un signe −, jamais en rouge.
 - **Test :** si on ne peut pas dire « c'est bleu parce que c'est un besoin », l'élément doit être neutre.
 
 ### 2.4 Accent de titre
 
-Le dernier mot d'un titre est en Instrument Serif italique, dans la même couleur que le reste.
+Le dernier mot du titre d'une page est en Instrument Serif italique, en `--marque-ink`. Dans une tuile, il garde la couleur du texte.
 
 ### 2.5 Neutres de graphique
 
@@ -122,7 +125,7 @@ Le dernier mot d'un titre est en Instrument Serif italique, dans la même couleu
 - **Une seule accentuation serif par titre**, toujours à la fin : « Tes objectifs *d'achat.* ».
 - **Casse :** casse de phrase partout, étiquettes et badges compris.
 - **Longueur de ligne :** 45 à 75 caractères (`max-width: 30em` pour les textes de tuile).
-- **Logo :** `oikos` en minuscules, Inter Tight 700, suivi d'un point de 7 px de la même couleur.
+- **Logo :** `oikos` en minuscules, Inter Tight 700, suivi d'un point orange de 7 px (`--marque`).
 
 ### 3.4 Montants
 
@@ -227,7 +230,7 @@ Avec `prefers-reduced-motion: reduce`, toutes les animations sont désactivées 
 
 | Variante | Fond | Texte | Bordure | Survol |
 |---|---|---|---|---|
-| Principal | `--action` | `--on-action` | — | opacité 88 % |
+| Principal | `--marque` | `--on-marque` | — | opacité 88 % |
 | Secondaire | `--soft` | `--text` | — | bordure `--line-2` |
 | Discret | transparent | `--text` | — | fond `--soft` |
 | Discret danger | transparent | `--mute` | — | texte `--alerte-ink`, fond `--soft` |
@@ -396,7 +399,8 @@ Le total des 30 jours d'abord, puis les six premières factures. Chaque facture 
 | Texte tertiaire `--dim` sur carte | 7.4:1 | 5.3:1 |
 | Vert `--epargne-ink` sur carte | 6.6:1 | 7.9:1 |
 | Rouge (texte) sur carte | 5.6:1 | 6.3:1 |
-| Texte sur bouton principal | 17.4:1 | 18.2:1 |
+| Texte blanc sur bouton principal (gras) | 3.1:1 | 3.1:1 |
+| Titre en `--marque-ink` sur fond | 3.9:1 | 7.0:1 |
 | Texte sur badge rouge | 5.6:1 | 6.5:1 |
 | Trait secondaire `--line-2` (élément d'interface) | 5.1:1 | 5.3:1 |
 
@@ -426,13 +430,13 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `sombre` (par d
   --text: #F5F5F7;  --mute: #A1A1A6;  --dim: #8E8E93;
   --stroke: rgb(255 255 255 / .07);  --soft: rgb(255 255 255 / .06);
   --track: rgb(255 255 255 / .1);  --grid: rgb(255 255 255 / .06);
-  /* Où va l'argent : les seules couleurs de l'interface */
+  /* Où va l'argent : les couleurs des données */
   --besoin: #4CA8FF;  --envie: #FFC72E;
   --epargne: #34C77B;  --epargne-ink: #34C77B;  --on-epargne: #0A0A0B;
   /* Un problème, et rien d'autre */
   --alerte: #FF5A5F;  --alerte-ink: #FF6B70;  --on-alerte: #0A0A0B;
-  /* Bouton principal : neutre, très contrasté */
-  --action: #F5F5F7;  --on-action: #0A0A0B;
+  /* L'orange d'Oikos : logo, titres et bouton principal, jamais dans les données */
+  --marque: #FF5A1F;  --marque-ink: #FF6B35;  --on-marque: #FFFFFF;
   --line-2: #8E8E93;
   --seg-bg: rgb(255 255 255 / .06);  --knob: #48484C;  --knob-text: #FFFFFF;
   --nav-bg: rgb(26 26 28 / .92);
@@ -448,7 +452,7 @@ Le thème se choisit avec l'attribut `data-theme` sur `<html>` : `sombre` (par d
   --besoin: #1F78E0;  --envie: #F2AE00;
   --epargne: #12874F;  --epargne-ink: #0A6B3C;  --on-epargne: #FFFFFF;
   --alerte: #C7263A;  --alerte-ink: #C7263A;  --on-alerte: #FFFFFF;
-  --action: #1A1A1C;  --on-action: #FFFFFF;
+  --marque: #FF5A1F;  --marque-ink: #C2410C;  --on-marque: #FFFFFF;
   --line-2: #6E6E73;
   --seg-bg: rgb(0 0 0 / .09);  --knob: #1A1A1C;  --knob-text: #FFFFFF;
   --nav-bg: rgb(255 255 255 / .92);

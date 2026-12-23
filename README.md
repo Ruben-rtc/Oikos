@@ -68,6 +68,8 @@ Toutes les routes demandent un en-tête `Authorization: Bearer <token>`, sauf `/
 
 Toutes les erreurs renvoient un JSON `{ "message": "…" }` avec le bon code : 400, 401, 404, 409 ou 500.
 
+Une documentation interactive (Swagger), générée depuis les commentaires `@openapi` des routes, est accessible sur http://localhost:3000/docs quand l'API est lancée.
+
 ## Tests
 
 ```bash
@@ -85,6 +87,7 @@ Les deux sont aussi lancés à chaque push par GitHub Actions ([détails](docs/c
 
 ## Documentation
 
+- **API (Swagger) :** http://localhost:3000/docs (générée depuis les commentaires `@openapi` des routes, quand l'API tourne)
 - **Architecture :** [diagrammes C4](docs/architecture/README.md)
 - **Base de données :** [MCD](docs/mcd/oikos-mcd.pdf) · [MLD](docs/mld/oikos-mld.pdf) · [script SQL](backend/database/schema.sql)
 - **Projet :** [cahier des charges](<docs/Cahier des charges — Oikos.pdf>) · [journal de travail](docs/journal-de-travail/README.md) · [GitHub Project](https://github.com/users/Ruben-rtc/projects/1)
@@ -93,6 +96,6 @@ Les deux sont aussi lancés à chaque push par GitHub Actions ([détails](docs/c
 ## Auteur
 
 Ruben ten Cate, SI-CA2a. Projet Backend du CPNV (module 295), novembre et décembre 2026.
-Une partie du code a été écrite avec l'IA. Tout ce qui sort du périmètre du module (interface web, objectif d'épargne, placements, lanceur) a été généré par l'IA et porte la mention « Hors périmètre » : le détail est dans le [journal de travail](docs/journal-de-travail/README.md#utilisation-de-lia).
+Une partie du code a été écrite avec l'IA. Tout ce qui sort du périmètre du module (interface web, objectif d'épargne, placements, documentation Swagger, lanceur) a été généré par l'IA et porte la mention « Hors périmètre » : le détail est dans le [journal de travail](docs/journal-de-travail/README.md#utilisation-de-lia).
 
 Licence : voir [LICENSE](LICENSE).
